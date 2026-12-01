@@ -150,9 +150,10 @@ async function main(){
 
  function shadows(focus){if(!dirtyShadows&&focus.distanceToSquared(sunFocus)<2500)return;sunFocus.copy(focus);const a=(day-6)/14*PI;sun.position.set(focus.x-550*Math.cos(a),focus.y+Math.max(40,Math.sin(a)*700),focus.z-300);sun.target.position.copy(focus);sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=true;dirtyShadows=false;}
 
- const query=new URLSearchParams(location.search),initial=groups.find(r=>r.site.id===query.get('site'))||selected;focus(initial,true);$('#projects').hidden=true;if(query.get('mode')==='walk'||(!query.has('mode')&&!query.has('site')))setMode('walk');
+ const query=new URLSearchParams(location.search),initial=groups.find(r=>r.site.id===query.get('site'))||selected;focus(initial,true);$('#projects').hidden=true;
 
- if(query.get('view')==='masterplan')masterplan();
+ if(query.get('view')==='masterplan'||(!query.has('mode')&&!query.has('site')))masterplan();
+ else if(query.get('mode')==='walk'||query.get('mode')==='fly')setMode(query.get('mode'));
 
  let lastShadowAnimation=0,lastList=0;const lastGroundFocus=new T.Vector3();function frame(now){requestAnimationFrame(frame);const frameStart=performance.now();let dt=Math.min((now-last)/1000,.04);last=now;if(document.hidden)return;time+=dt;
 
