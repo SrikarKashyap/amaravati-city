@@ -1,11 +1,11 @@
 import * as T from 'three';
 import {HDRLoader} from 'three/addons/HDRLoader.js';
 
-export async function createMaterials(renderer,scene){
- const loader=new T.TextureLoader(),max=Math.min(8,renderer.capabilities.getMaxAnisotropy());
- const tex=async(name,color=false)=>{const t=await loader.loadAsync('./realistic-assets/'+name+'.webp');if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=max;return t};
- const maps={};await Promise.all(['grass','concrete','paving','asphalt','bark'].map(async n=>{maps[n]=await Promise.all([tex(n+'-color',true),tex(n+'-normal')])}));
- const pbr=(name,color,repeat=1)=>{const [map,normalMap]=maps[name].map(t=>t.clone());map.repeat.setScalar(repeat);normalMap.repeat.setScalar(repeat);map.needsUpdate=normalMap.needsUpdate=true;return new T.MeshStandardMaterial({map,normalMap,normalScale:new T.Vector2(.4,.4),color,roughness:.88})};
+export async function createMaterials(renderer,scene,{mobile=false}={}){
+ const loader=new T.TextureLoader(),max=Math.min(mobile?2:8,renderer.capabilities.getMaxAnisotropy()),assetRoot=mobile?'./realistic-assets/mobile/':'./realistic-assets/';
+ const tex=async(name,color=false)=>{const t=await loader.loadAsync(assetRoot+name+'.webp');if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=max;return t};
+ const maps={};await Promise.all(['grass','concrete','paving','asphalt','bark'].map(async n=>{maps[n]=await Promise.all(mobile?[tex(n+'-color',true)]:[tex(n+'-color',true),tex(n+'-normal')])}));
+ const pbr=(name,color,repeat=1)=>{const map=maps[name][0].clone(),normalMap=maps[name][1]?.clone()||null;map.repeat.setScalar(repeat);map.needsUpdate=true;if(normalMap){normalMap.repeat.setScalar(repeat);normalMap.needsUpdate=true;}return new T.MeshStandardMaterial({map,normalMap,normalScale:new T.Vector2(.4,.4),color,roughness:.88})};
  const m={
   concrete:pbr('concrete',0xeeeae0),stone:pbr('paving',0xd9d5c9),grass:pbr('grass',0xa7c68e),asphalt:pbr('asphalt',0xaeb1b0),bark:pbr('bark',0xc4bba5,2),
   ivory:new T.MeshStandardMaterial({color:0xe8e6dd,roughness:.55,side:T.DoubleSide}),silver:new T.MeshStandardMaterial({color:0xbac9cc,roughness:.33,metalness:.65}),
@@ -25,8 +25,8 @@ export async function createMaterials(renderer,scene){
  m.stone.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.52),.68);\nvec2 slabP=vMapUv*vec2(5.,3.333);vec2 slabF=fract(slabP);float seam=max(smoothstep(.975,.995,slabF.x),smoothstep(.975,.995,slabF.y));float slabTone=fract(sin(dot(floor(slabP),vec2(12.9898,78.233)))*43758.5453);diffuseColor.rgb*=mix(.94+slabTone*.09,.48,seam);');};m.stone.customProgramCacheKey=()=> 'civic-stone-slabs-v2';
  m.leaf=new T.MeshStandardMaterial({map:await tex('leaf-single',true),color:0xf2f5df,alphaTest:.42,side:T.DoubleSide,roughness:.8});m.leaf.map.wrapS=m.leaf.map.wrapT=T.ClampToEdgeWrapping;
  m.water.userData.time={value:0};m.water.onBeforeCompile=shader=>{shader.uniforms.uWaterTime=m.water.userData.time;shader.vertexShader='varying vec3 vWaterWorld;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWaterWorld=(modelMatrix*vec4(transformed,1.)).xyz;');shader.fragmentShader='varying vec3 vWaterWorld;\nuniform float uWaterTime;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(normal+vec3(sin(vWaterWorld.x*1.8+uWaterTime)*.035,cos(vWaterWorld.z*2.1+uWaterTime*.7)*.035,0.));');};m.water.customProgramCacheKey=()=> 'amaravati-lake-ripples-v1';
- const env=await new HDRLoader().loadAsync('./realistic-assets/daylight-1k.hdr');env.mapping=T.EquirectangularReflectionMapping;const gen=new T.PMREMGenerator(renderer);scene.environment=gen.fromEquirectangular(env).texture;scene.background=env;scene.backgroundBlurriness=.03;scene.environmentIntensity=.65;gen.dispose();
- m.roadAtlas=await loader.loadAsync('./realistic-assets/road-atlas.png?v=single-surface');m.roadAtlas.wrapS=m.roadAtlas.wrapT=T.ClampToEdgeWrapping;m.roadAtlas.anisotropy=max;
+ let env;if(mobile){const sky=document.createElement('canvas');sky.width=64;sky.height=32;const c=sky.getContext('2d'),g=c.createLinearGradient(0,0,0,32);g.addColorStop(0,'#66879d');g.addColorStop(.5,'#bfc6bf');g.addColorStop(1,'#77846a');c.fillStyle=g;c.fillRect(0,0,64,32);env=new T.CanvasTexture(sky);env.colorSpace=T.SRGBColorSpace;env.mapping=T.EquirectangularReflectionMapping;m.silver.metalness=.08;m.glass.metalness=.05;m.water.metalness=0;}else{env=await new HDRLoader().loadAsync('./realistic-assets/daylight-1k.hdr');env.mapping=T.EquirectangularReflectionMapping;const gen=new T.PMREMGenerator(renderer);scene.environment=gen.fromEquirectangular(env).texture;gen.dispose();}scene.background=env;scene.backgroundBlurriness=.03;scene.environmentIntensity=.65;
+ m.roadAtlas=await loader.loadAsync(assetRoot+'road-atlas.png?v=single-surface');m.roadAtlas.wrapS=m.roadAtlas.wrapT=T.ClampToEdgeWrapping;m.roadAtlas.anisotropy=max;
  m.grass.userData.landscape=true;
  return m;
 }

@@ -1,3 +1,4 @@
+import {getRenderProfile} from './realistic/profile.js?v=a998e5e167';
 import {placeType,placeDescription,statusLabel,placeName,imageCredit} from './place-copy.js?v=af99eae557';
 
 import * as T from 'three';
@@ -6,7 +7,7 @@ import {OrbitControls} from 'three/addons/OrbitControls.js';
 
 import {CityStream} from './stream.js';
 
-import {setupCityBuildings} from './city-buildings.js?v=spatial-9';
+import {setupCityBuildings} from './city-buildings.js?v=42f96a009c';
 
 import {contextMaterials} from './context.js';
 
@@ -20,6 +21,7 @@ import {buildGraphicActivity} from './graphic-activity.js';
 
 import {contains,sourceDate,safeUrl} from './geo.js';
 
+const profile=getRenderProfile({userAgent:navigator.userAgent,touchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia('(pointer: coarse)').matches,deviceMemory:navigator.deviceMemory,forceMobile:new URLSearchParams(location.search).get('quality')==='mobile'});
 const $=s=>document.querySelector(s),status=$('#load-status');
 
 async function unzip(url,json=true){const r=await fetch(url);if(!r.ok)throw Error(url+' '+r.status);let b=new Uint8Array(await r.arrayBuffer());if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());return json?JSON.parse(new TextDecoder().decode(b)):b}
@@ -30,11 +32,11 @@ async function main(){
 
  status.textContent='Opening the capital map…';
 
- const [data,manifest,meta,terrainBytes]=await Promise.all([fetch('./data/catalog.json').then(r=>r.json()),fetch('./data/city-manifest.json').then(r=>r.json()),unzip('./data/city-metadata.json.gz'),unzip('./data/overview.bin.gz',false)]);
+ const [data,manifest,meta,terrainBytes]=await Promise.all([fetch('./data/catalog.json').then(r=>r.json()),fetch('./data/city-manifest.json').then(r=>r.json()),unzip('./data/city-metadata.json.gz'),unzip(profile.terrain,false)]);
 
  const scene=new T.Scene();scene.background=new T.Color('#e5eef1');
 
- const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.25));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace;renderer.setClearColor('#e5eef1');$('#map').append(renderer.domElement);
+ const renderer=new T.WebGLRenderer({antialias:profile.antialias,powerPreference:profile.mobile?'low-power':'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,profile.mobile?1:1.25));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace;renderer.setClearColor('#e5eef1');$('#map').append(renderer.domElement);
 
  const camera=new T.OrthographicCamera(-1000,1000,800,-800,1,100000),controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.12;controls.enableRotate=false;controls.screenSpacePanning=false;controls.minZoom=.1;controls.maxZoom=18;controls.mouseButtons={LEFT:T.MOUSE.PAN,MIDDLE:T.MOUSE.DOLLY,RIGHT:T.MOUSE.PAN};controls.touches={ONE:T.TOUCH.PAN,TWO:T.TOUCH.DOLLY_PAN};
 
@@ -52,7 +54,7 @@ async function main(){
 
  const operational=data.sites.filter(p=>p.status==='operational'&&p.polygons.length);city.modelHint=(x,z,h)=>operational.some(p=>contains(p,x,z))?(h>28?'apartment':'institution'):null;
 
- status.textContent='Opening Amaravati…';const buildings=await setupCityBuildings(city,scene);const activity=buildConstruction(scene,city,data.sites);const crews=buildGraphicActivity(scene,data.sites,activity.graphicsBySite);city.generation++;
+ status.textContent='Opening Amaravati…';const buildings=await setupCityBuildings(city,scene,profile);const activity=buildConstruction(scene,city,data.sites);const crews=buildGraphicActivity(scene,data.sites,activity.graphicsBySite);city.generation++;
 
  const outlineMaterial=new T.LineBasicMaterial({color:'#6c9585',transparent:true,opacity:.65});for(const poly of data.capitalBoundary)for(const ring of poly){const points=ring.map(([x,z])=>new T.Vector3(x,(city.ground(x,z)||0)+1,z));scene.add(new T.Line(new T.BufferGeometry().setFromPoints(points),outlineMaterial))}
 

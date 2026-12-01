@@ -1,3 +1,5 @@
+import {getRenderProfile} from './profile.js?v=a998e5e167';
+import {installMobileTrees} from './mobile-trees.js?v=f3b673909c';
 import {placeType,placeDescription,statusLabel} from '../place-copy.js?v=af99eae557';
 
 import * as T from 'three';
@@ -8,7 +10,7 @@ import {Reflector} from 'three/addons/Reflector.js';
 
 import {CityStream} from '../stream.js';
 
-import {setupCityBuildings} from '../city-buildings.js';
+import {setupCityBuildings} from '../city-buildings.js?v=42f96a009c';
 
 import {contextMaterials} from '../context.js';
 
@@ -16,9 +18,9 @@ import {createRoadMaterials} from '../road-materials.js';
 
 import {chunkTerrain} from '../terrain-chunks.js';
 
-import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=6dacef953a';
+import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=fd1870f46c';
 
-import {buildCompletedCity} from './buildings.js?v=98ee20abcf';
+import {buildCompletedCity} from './buildings.js?v=39c40c09d6';
 
 import {buildLandscape} from './landscape.js?v=a4c9409856';
 
@@ -30,10 +32,12 @@ import {installBotanical} from './botanical.js?v=db6fc23b95';
 
 import {buildAtmosphere} from './atmosphere.js?v=64d1365145';
 
-import {buildPlannedUrban} from './urban.js?v=0f74223391';
+import {buildPlannedUrban} from './urban.js?v=bf5b525510';
 
+const profile=getRenderProfile({userAgent:navigator.userAgent,touchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia('(pointer: coarse)').matches,deviceMemory:navigator.deviceMemory,forceMobile:new URLSearchParams(location.search).get('quality')==='mobile'});
 const PI=Math.PI,$=s=>document.querySelector(s),message=$('#load-message');
 
+const yieldStartup=()=>profile.mobile?new Promise(resolve=>setTimeout(resolve,0)):Promise.resolve();
 const json=async url=>{const r=await fetch(url);if(!r.ok)throw Error(`${url}: ${r.status}`);return r.json()};
 
 async function unzip(url,parse=true){const r=await fetch(url);if(!r.ok)throw Error(`${url}: ${r.status}`);let b=new Uint8Array(await r.arrayBuffer());if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());return parse?JSON.parse(new TextDecoder().decode(b)):b;}
@@ -42,11 +46,11 @@ try{await main()}catch(e){console.error(e);message.textContent='The city could n
 
 async function main(){
 
- const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=T.PCFSoftShadowMap;$('#world').append(renderer.domElement);
+ const renderer=new T.WebGLRenderer({antialias:profile.antialias,powerPreference:profile.mobile?'low-power':'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,profile.pixelRatio));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=profile.shadows;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=T.PCFSoftShadowMap;$('#world').append(renderer.domElement);
 
  const scene=new T.Scene();scene.fog=new T.FogExp2(0xc8c7b1,.00015);const camera=new T.PerspectiveCamera(56,innerWidth/innerHeight,.3,28000);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.09;controls.minDistance=10;controls.maxDistance=14000;controls.maxPolarAngle=PI/2-.025;
 
- const [data,extra,manifest,meta,terrainBytes,m,urbanData]=await Promise.all([json('./data/catalog.json'),json('./data/completed-projects.json'),json('./data/city-manifest.json'),unzip('./data/city-metadata.json.gz'),unzip('./data/overview.bin.gz',false),createMaterials(renderer,scene),unzip('./data/planned-urban.json.gz')]);
+ const [data,extra,manifest,meta,terrainBytes,m,urbanData]=await Promise.all([json('./data/catalog.json'),json('./data/completed-projects.json'),json('./data/city-manifest.json'),unzip('./data/city-metadata.json.gz'),unzip(profile.terrain,false),createMaterials(renderer,scene,profile),unzip('./data/planned-urban.json.gz')]);
 
  message.textContent='Opening Amaravati…';
 
@@ -60,19 +64,19 @@ async function main(){
 
  for(let i=0;i<materials.length;i++)materials[i]=withRoadAtlas(withLakeMask(materials[i],assembly.world[0],assembly.world[1]),m.roadAtlas);
 
- const headerLength=new DataView(terrainBytes.buffer,terrainBytes.byteOffset).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(terrainBytes.subarray(4,4+headerLength))),floats=new Float32Array(terrainBytes.buffer,terrainBytes.byteOffset+4+headerLength),buffer=new T.InterleavedBuffer(floats,6),groundGeo=new T.BufferGeometry();groundGeo.setAttribute('position',new T.InterleavedBufferAttribute(buffer,3,0));groundGeo.setAttribute('normal',new T.InterleavedBufferAttribute(buffer,3,3));for(const[idx,start,count]of head.groups)groundGeo.addGroup(start,count,idx);groundGeo.computeBoundingSphere();const terrain=chunkTerrain(groundGeo,materials);terrain.traverse(o=>{if(o.isMesh)o.receiveShadow=true});scene.add(terrain);
+ const headerLength=new DataView(terrainBytes.buffer,terrainBytes.byteOffset).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(terrainBytes.subarray(4,4+headerLength))),floats=new Float32Array(terrainBytes.buffer,terrainBytes.byteOffset+4+headerLength),buffer=new T.InterleavedBuffer(floats,6),groundGeo=new T.BufferGeometry();groundGeo.setAttribute('position',new T.InterleavedBufferAttribute(buffer,3,0));groundGeo.setAttribute('normal',new T.InterleavedBufferAttribute(buffer,3,3));for(const[idx,start,count]of head.groups)groundGeo.addGroup(start,count,idx);groundGeo.computeBoundingSphere();const terrain=chunkTerrain(groundGeo,materials);terrain.traverse(o=>{if(o.isMesh)o.receiveShadow=true});scene.add(terrain);await yieldStartup();
 
  const city=new CityStream(scene,materials,manifest);for(const[key,value]of Object.entries(meta.tiles))city.loaded.set(key,{meta:value,lod:'high',style:'variants',collisions:[],group:new T.Group(),pilot:{count:value.boxes.length}});city.update=(x,z)=>{city.focus=[x,z]};
 
- const architecture=buildCompletedCity(scene,city,data.sites,m,extra.additionalProjects);
+ const architecture=buildCompletedCity(scene,city,data.sites,m,extra.additionalProjects,profile);await yieldStartup();
 
- const assemblyModel=architecture.models.find(r=>r.canopy),lake=new Reflector(new T.CircleGeometry(180,128),{color:0x658584,textureWidth:1024,textureHeight:1024,clipBias:.003});lake.name='High-detail planar lake reflection';lake.rotation.x=-PI/2;lake.position.set(assembly.world[0],assemblyModel.group.position.y-.12,assembly.world[1]);lake.visible=false;lake.material.uniforms.rippleTime={value:0};lake.material.fragmentShader='uniform float rippleTime;\n'+lake.material.fragmentShader.replace('texture2DProj( tDiffuse, vUv )','texture2DProj( tDiffuse, vUv + vec4(sin(vUv.y*80.+rippleTime)*.0007*vUv.w,cos(vUv.x*75.+rippleTime*.7)*.0007*vUv.w,0.,0.) )');scene.add(lake);
+ const assemblyModel=architecture.models.find(r=>r.canopy),lake=new Reflector(new T.CircleGeometry(180,128),{color:0x658584,textureWidth:profile.mobile?64:1024,textureHeight:profile.mobile?64:1024,clipBias:.003});lake.name='High-detail planar lake reflection';lake.rotation.x=-PI/2;lake.position.set(assembly.world[0],assemblyModel.group.position.y-.12,assembly.world[1]);lake.visible=false;lake.material.uniforms.rippleTime={value:0};lake.material.fragmentShader='uniform float rippleTime;\n'+lake.material.fragmentShader.replace('texture2DProj( tDiffuse, vUv )','texture2DProj( tDiffuse, vUv + vec4(sin(vUv.y*80.+rippleTime)*.0007*vUv.w,cos(vUv.x*75.+rippleTime*.7)*.0007*vUv.w,0.,0.) )');scene.add(lake);
 
- const urban=buildPlannedUrban(scene,city,architecture,m,urbanData);
+ const urban=buildPlannedUrban(scene,city,architecture,m,urbanData,profile);await yieldStartup();
 
- const existing=await setupCityBuildings(city,scene);message.textContent='Opening Amaravati…';
+ const existing=await setupCityBuildings(city,scene,profile);message.textContent='Opening Amaravati…';
 
- const landscape=buildLandscape(scene,city,architecture,m,urban),street=buildStreetLife(scene,city,architecture,m),streetscape=buildStreetscape(scene,city,architecture,m,street.roads);assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Opening Amaravati…';const botanical=await installBotanical(landscape,m);
+ const landscape=buildLandscape(scene,city,architecture,m,urban),street=buildStreetLife(scene,city,architecture,m),streetscape=buildStreetscape(scene,city,architecture,m,street.roads);assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Opening Amaravati…';const botanical=profile.mobile?await installMobileTrees(landscape):await installBotanical(landscape,m);
 
  const activeModels=architecture.models.filter(r=>!r.unlocated),groups=[...architecture.models];
 
@@ -80,7 +84,7 @@ async function main(){
 
  for(const site of data.sites.filter(s=>s.status==='operational'))groups.push({site,group:{position:new T.Vector3(site.world[0],city.ground(...site.world)||0,site.world[1])},height:35,radius:180,entrance:[site.world[0],site.bounds[1]-10],design:'Existing campus buildings from the recorded regional map; individual facades generalized.',existing:true});
 
- let selected=architecture.models.find(r=>r.canopy),mode='orbit',quality='balanced',time=0,day=17.3,drag=null,yaw=0,pitch=0,last=performance.now(),lastStats=0,frameCount=0,cutaway=false,gallery=false,trafficEnabled=true,treesEnabled=true,labelsEnabled=true,tween=null,dirtyShadows=true;
+ let selected=architecture.models.find(r=>r.canopy),mode='orbit',quality=profile.mobile?'low':'balanced',time=0,day=17.3,drag=null,yaw=0,pitch=0,last=performance.now(),lastStats=0,frameCount=0,cutaway=false,gallery=false,trafficEnabled=true,treesEnabled=true,labelsEnabled=true,tween=null,dirtyShadows=true;
 
  const keys=new Set(),sunFocus=new T.Vector3(Infinity,0,Infinity);
 
@@ -116,11 +120,11 @@ async function main(){
 
  $('#home').onclick=()=>{masterplan();$('#building-info').hidden=true;$('#projects').hidden=true};
 
- $('#quality').onchange=e=>{quality=e.target.value;renderer.setPixelRatio(Math.min(devicePixelRatio,quality==='high'?2:quality==='low'?1:1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=quality!=='low';sun.shadow.mapSize.setScalar(quality==='high'?4096:2048);sun.shadow.map?.dispose();sun.shadow.map=null;dirtyShadows=true};
+ $('#quality').value=quality;$('#quality').onchange=e=>{quality=e.target.value;renderer.setPixelRatio(Math.min(devicePixelRatio,profile.mobile?1:quality==='high'?2:quality==='low'?1:1.5));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=profile.shadows&&quality!=='low';sun.shadow.mapSize.setScalar(quality==='high'?4096:2048);sun.shadow.map?.dispose();sun.shadow.map=null;dirtyShadows=true};
 
  $('#traffic-toggle').onchange=e=>{trafficEnabled=e.target.checked;street.setEnabled(trafficEnabled)};$('#vegetation-toggle').onchange=e=>{treesEnabled=e.target.checked;landscape.setVisible(treesEnabled&&!gallery)};$('#labels-toggle').onchange=e=>{labelsEnabled=e.target.checked;$('#labels').hidden=!labelsEnabled};
 
- function lighting(){const angle=(day-6)/14*PI,elevation=Math.max(.04,Math.sin(angle));sun.color.set(day>16.8?0xffc388:day<8?0xffd3aa:0xffead0);sun.intensity=Math.max(.07,elevation*3.5);skyLight.color.set(day>16.8?0xffe2bc:0xdceaff);skyLight.intensity=.26+elevation*1.15;scene.environmentIntensity=.1+elevation*.72;scene.backgroundIntensity=day>18?Math.max(.025,(20-day)/2):.8;renderer.toneMappingExposure=day>19?1.3:1.05;scene.fog.color.set(day>19?0x263b51:day>16.8?0xc8bfa3:0xb6c6c5);m.lamp.emissiveIntensity=day>18?5:1;$('#time-value').value=String(Math.floor(day)).padStart(2,'0')+':'+String(Math.round(day%1*60)).padStart(2,'0');dirtyShadows=true;}
+ function lighting(){const angle=(day-6)/14*PI,elevation=Math.max(.04,Math.sin(angle));sun.color.set(day>16.8?0xffc388:day<8?0xffd3aa:0xffead0);sun.intensity=Math.max(.07,elevation*3.5);skyLight.color.set(!profile.mobile&&day>16.8?0xffe2bc:0xdceaff);skyLight.intensity=(profile.mobile?.9:.26)+elevation*1.15;scene.environmentIntensity=.1+elevation*.72;scene.backgroundIntensity=day>18?Math.max(.025,(20-day)/2):.8;renderer.toneMappingExposure=day>19?1.3:1.05;scene.fog.color.set(day>19?0x263b51:day>16.8?0xc8bfa3:0xb6c6c5);m.lamp.emissiveIntensity=day>18?5:1;$('#time-value').value=String(Math.floor(day)).padStart(2,'0')+':'+String(Math.round(day%1*60)).padStart(2,'0');dirtyShadows=true;}
 
  $('#time').value=day;$('#time').oninput=e=>{day=Number(e.target.value);lighting()};lighting();
 
@@ -155,15 +159,15 @@ async function main(){
  if(query.get('view')==='masterplan'||(!query.has('mode')&&!query.has('site')))masterplan();
  else if(query.get('mode')==='walk'||query.get('mode')==='fly')setMode(query.get('mode'));
 
- let lastShadowAnimation=0,lastList=0;const lastGroundFocus=new T.Vector3();function frame(now){requestAnimationFrame(frame);const frameStart=performance.now();let dt=Math.min((now-last)/1000,.04);last=now;if(document.hidden)return;time+=dt;
+ let lastFrame=0,lastShadowAnimation=0,lastList=0;const lastGroundFocus=new T.Vector3();function frame(now){requestAnimationFrame(frame);if(profile.frameInterval&&now-lastFrame<profile.frameInterval)return;lastFrame=now;const frameStart=performance.now();let dt=Math.min((now-last)/1000,.04);last=now;if(document.hidden)return;time+=dt;
 
-  m.water.userData.time.value=time;lake.material.uniforms.rippleTime.value=time;lake.visible=quality==='high'&&!gallery&&camera.position.distanceTo(assemblyModel.group.position)<2000;if(tween){const t=Math.min(1,(now-tween.at)/1100),f=t*t*(3-2*t);camera.position.lerpVectors(tween.from,tween.to,f);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,f);controls.update();if(t===1)tween=null;}else if(mode==='orbit')controls.update();else updateWalking(dt);
+  m.water.userData.time.value=time;lake.material.uniforms.rippleTime.value=time;lake.visible=!profile.mobile&&quality==='high'&&!gallery&&camera.position.distanceTo(assemblyModel.group.position)<2000;if(tween){const t=Math.min(1,(now-tween.at)/1100),f=t*t*(3-2*t);camera.position.lerpVectors(tween.from,tween.to,f);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,f);controls.update();if(t===1)tween=null;}else if(mode==='orbit')controls.update();else updateWalking(dt);
 
   const focusPoint=viewBounds();urban.update(camera);if(!gallery)existing.update({position:focusPoint},now);for(const r of architecture.models)if(!r.unlocated)r.group.visible=!gallery&&Math.hypot(camera.position.x-r.group.position.x,camera.position.z-r.group.position.z)<16000;
 
   if(treesEnabled&&!gallery){landscape.update(camera,time,mode==='walk',quality);if(botanical.update(camera,time,quality))dirtyShadows=true;}streetscape.update?.(time);const cars=trafficEnabled&&!gallery?street.update(time,camera):0;shadows(focusPoint);if(trafficEnabled&&mode==='walk'&&now-lastShadowAnimation>120){renderer.shadowMap.needsUpdate=true;lastShadowAnimation=now;}if(now-lastList>140){lastList=now;labels();}atmosphere.update(camera,day);const renderStart=performance.now();renderer.render(scene,camera);renderer.domElement.dataset.cpuUpdate=(renderStart-frameStart).toFixed(1);renderer.domElement.dataset.cpuRender=(performance.now()-renderStart).toFixed(1);frameCount++;
 
-  if(now-lastStats>1000){const fps=Math.round(frameCount*1000/(now-lastStats));lastStats=now;frameCount=0;$('#fps').textContent=fps+' fps';const lat=16.511-camera.position.z/110540,lon=80.607+camera.position.x/(111320*Math.cos(16.511*PI/180));$('#location').textContent=gallery?'Neutral design study':lat.toFixed(4)+'° N  '+lon.toFixed(4)+'° E';Object.assign(canvas.dataset,{mode,completedBuildings:String(architecture.buildingCount),projects:String(groups.length),plannedBuildings:String(urban.buildingCount),plannedBlocks:String(urban.blocks.length),trees:String(landscape.treeCount),cars:String(cars),drawCalls:String(renderer.info.render.calls),triangles:String(renderer.info.render.triangles),fps:String(fps),cameraE:camera.position.x.toFixed(2),cameraS:camera.position.z.toFixed(2),cameraY:camera.position.y.toFixed(2),selection:selected.site.id,quality});}
+  if(now-lastStats>1000){const fps=Math.round(frameCount*1000/(now-lastStats));lastStats=now;frameCount=0;$('#fps').textContent=fps+' fps';const lat=16.511-camera.position.z/110540,lon=80.607+camera.position.x/(111320*Math.cos(16.511*PI/180));$('#location').textContent=gallery?'Neutral design study':lat.toFixed(4)+'° N  '+lon.toFixed(4)+'° E';Object.assign(canvas.dataset,{mode,profile:profile.mobile?'mobile':'desktop',completedBuildings:String(architecture.buildingCount),projects:String(groups.length),plannedBuildings:String(urban.buildingCount),plannedBlocks:String(urban.blocks.length),trees:String(landscape.treeCount),cars:String(cars),drawCalls:String(renderer.info.render.calls),triangles:String(renderer.info.render.triangles),fps:String(fps),cameraE:camera.position.x.toFixed(2),cameraS:camera.position.z.toFixed(2),cameraY:camera.position.y.toFixed(2),selection:selected.site.id,quality});}
 
  }requestAnimationFrame(frame);
 
