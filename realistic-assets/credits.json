@@ -1,0 +1,147 @@
+{
+  "license": "CC0-1.0",
+  "provider": "Poly Haven",
+  "licenseUrl": "https://polyhaven.com/license",
+  "assets": [
+    {
+      "file": "concrete-normal.webp",
+      "asset": "concrete_floor_02",
+      "map": "nor_gl",
+      "source": "https://polyhaven.com/a/concrete_floor_02",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg",
+      "sourceMd5": "c2065fd81f571f4e39163ea5661128fb",
+      "bytes": 201386,
+      "sha256": "30ab696947b0052cbfff21bf963895e46ff04f53866f02a3b5f6b4c3bfe921f0"
+    },
+    {
+      "file": "grass-color.webp",
+      "asset": "grass_ground",
+      "map": "Diffuse",
+      "source": "https://polyhaven.com/a/grass_ground",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_diff_1k.jpg",
+      "sourceMd5": "299047258586c762735b7284d3c662c3",
+      "bytes": 315588,
+      "sha256": "81706c4caf7996212e8b936d9e10ecb1287b5a1e09d593e8adeae8fd683645dc"
+    },
+    {
+      "file": "concrete-color.webp",
+      "asset": "concrete_floor_02",
+      "map": "Diffuse",
+      "source": "https://polyhaven.com/a/concrete_floor_02",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg",
+      "sourceMd5": "1cfee53d2f82fa59726ab7ae6a2e8c09",
+      "bytes": 525040,
+      "sha256": "cde0ae26f3bdc096ca2bee0ac6e5e9017957445a42f3adef0b8e8481c775307f"
+    },
+    {
+      "file": "paving-normal.webp",
+      "asset": "concrete_pavers_02",
+      "map": "nor_gl",
+      "source": "https://polyhaven.com/a/concrete_pavers_02",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavers_02/concrete_pavers_02_nor_gl_1k.jpg",
+      "sourceMd5": "4af20fb7e056987a7441d365d9d3fc80",
+      "bytes": 156046,
+      "sha256": "acdb3ce5baed8769396a2125885eea8c7c5cf4a30b57440105dfbeb1a8746ce9"
+    },
+    {
+      "file": "asphalt-color.webp",
+      "asset": "asphalt_02",
+      "map": "Diffuse",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+      "sourceMd5": "fa19772d4817754c3efab708c651f5a8",
+      "bytes": 490792,
+      "sha256": "b7bbb86e1179f3d2791005e477ca7602d022a051c49387f2359548f00e91abf1"
+    },
+    {
+      "file": "paving-color.webp",
+      "asset": "concrete_pavers_02",
+      "map": "Diffuse",
+      "source": "https://polyhaven.com/a/concrete_pavers_02",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_pavers_02/concrete_pavers_02_diff_1k.jpg",
+      "sourceMd5": "a0669d6bb1ef8db865b7c05795761c5b",
+      "bytes": 227134,
+      "sha256": "4351b977dc94cf2380316ae2180aab18b5663b7ec816a281f7d2cb0edaee8736"
+    },
+    {
+      "file": "bark-color.webp",
+      "asset": "bark_brown_02",
+      "map": "Diffuse",
+      "source": "https://polyhaven.com/a/bark_brown_02",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_diff_1k.jpg",
+      "sourceMd5": "6669cca520594bdca19f94084984ab72",
+      "bytes": 394842,
+      "sha256": "2589fa1197596d420aa4485dca0ff735ef959332b6a77a8028026127a487637b"
+    },
+    {
+      "file": "asphalt-normal.webp",
+      "asset": "asphalt_02",
+      "map": "nor_gl",
+      "source": "https://polyhaven.com/a/asphalt_02",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+      "sourceMd5": "338da8de636ea36133170578cac82e8e",
+      "bytes": 492200,
+      "sha256": "8ba0fe07a7c7e110b51d530f72a79bd1dee860bedade02eb34c353e136d085b9"
+    },
+    {
+      "file": "grass-normal.webp",
+      "asset": "grass_ground",
+      "map": "nor_gl",
+      "source": "https://polyhaven.com/a/grass_ground",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grass_ground/grass_ground_nor_gl_1k.jpg",
+      "sourceMd5": "d518c5b2af6f2c0297bc807b351f511f",
+      "bytes": 560988,
+      "sha256": "bf45a4c7294cf826b626eed6f1276785e8f45c7dadaaade314a02f90a2d6f3e3"
+    },
+    {
+      "file": "bark-normal.webp",
+      "asset": "bark_brown_02",
+      "map": "nor_gl",
+      "source": "https://polyhaven.com/a/bark_brown_02",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/bark_brown_02/bark_brown_02_nor_gl_1k.jpg",
+      "sourceMd5": "1cad3fe0349a44df2d4d1c2859c79920",
+      "bytes": 418956,
+      "sha256": "4c44e7c2c3e3f70404070e1c38c26aabcb40fe594eeee8c1ed821fb695c0c761"
+    },
+    {
+      "file": "leaves-alpha.webp",
+      "asset": "island_tree_01",
+      "source": "https://polyhaven.com/a/island_tree_01",
+      "downloadUrls": [
+        "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/island_tree_01/island_tree_01_leaves_diff_1k.jpg",
+        "https://dl.polyhaven.org/file/ph-assets/Models/png/1k/island_tree_01/island_tree_01_leaves_alpha_1k.png"
+      ],
+      "map": "photographic leaf cluster RGBA",
+      "bytes": 53764
+    },
+    {
+      "file": "daylight-1k.hdr",
+      "asset": "kloofendal_48d_partly_cloudy_puresky",
+      "source": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky",
+      "downloadUrl": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr",
+      "map": "HDR equirectangular environment",
+      "bytes": 1435119
+    },
+    {
+      "file": "leaf-single.webp",
+      "asset": "island_tree_01",
+      "source": "https://polyhaven.com/a/island_tree_01",
+      "map": "single photographic RGBA leaf, cropped from leaves-alpha.webp",
+      "bytes": 8692
+    }
+  ],
+  "totalBytes": 5280547,
+  "botanicalTree": {
+    "model": "tree-broadleaf.glb",
+    "distantCanopy": "tree-broadleaf-impostor.webp",
+    "source": "https://polyhaven.com/a/island_tree_01",
+    "license": "CC0-1.0",
+    "details": "tree-broadleaf-license.json"
+  },
+  "aerialCanopy": {
+    "asset": "tree-broadleaf-top.webp",
+    "source": "https://polyhaven.com/a/island_tree_01",
+    "license": "CC0-1.0",
+    "derived": "Top-down render from original full foliage; metadata in tree-broadleaf-top.json"
+  }
+}

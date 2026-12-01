@@ -1,0 +1,18 @@
+{
+  "sourceRender": "tree-impostor-dense.png",
+  "sourceGeometry": "ORIGINAL FULL FOLIAGE (1,599,403 triangles), before any simplification",
+  "imageSize": [
+    424,
+    621
+  ],
+  "alphaCropped": true,
+  "paddingPx": 2,
+  "projectedWidthM": 10.9375,
+  "projectedHeightM": 16.067708333333332,
+  "physicalHeightM": 16,
+  "physicalWidthM": 11.65,
+  "source": "https://polyhaven.com/a/island_tree_01",
+  "license": "CC0-1.0",
+  "bytes": 94602,
+  "sha256": "9e8890f1b458b5345cfe3dc9d8f69d04656d5a3d47ec81538215fd59cfce60cc"
+}

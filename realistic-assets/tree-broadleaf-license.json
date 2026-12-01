@@ -1,0 +1,52 @@
+{
+  "source": "https://polyhaven.com/a/island_tree_01",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "authors": [
+    "Rico Cilliers",
+    "Rob Tuytel"
+  ],
+  "output": "tree-broadleaf.glb",
+  "heightM": 16,
+  "axes": "glTF Y-up; grounded at Y=0",
+  "meshes": [
+    {
+      "name": "island_tree_01_LOD0",
+      "triangles": 5044,
+      "materials": [
+        "island_tree_01_branches"
+      ]
+    },
+    {
+      "name": "island_tree_01_LOD0.001",
+      "triangles": 2782,
+      "materials": [
+        "island_tree_01"
+      ]
+    },
+    {
+      "name": "island_tree_01_LOD0.002",
+      "triangles": 21200,
+      "materials": [
+        "island_tree_01_leaves"
+      ]
+    }
+  ],
+  "triangles": 29026,
+  "bytes": 4225312,
+  "boundsBlender": {
+    "min": [
+      -5.8304362297058105,
+      -5.935601711273193,
+      0.0017691311659291387
+    ],
+    "max": [
+      5.8181610107421875,
+      5.895565986633301,
+      15.990557670593262
+    ]
+  },
+  "sha256": "52e49d5bb783153f4851d7970cfa26c8949f406f5591020f3cfff4bdab6adf37",
+  "embeddedTextureEncoding": "JPEG87;1024px max; all images already source RGB",
+  "alphaMode": "opaque genuine leaf silhouettes, double-sided"
+}

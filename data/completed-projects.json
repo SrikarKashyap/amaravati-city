@@ -1,0 +1,4966 @@
+{
+  "checkedDate": "2026-12-01",
+  "additionalProjects": [
+    {
+      "id": "central-offices-c8-c9",
+      "name": "Central Government General Pool Office Accommodation",
+      "status": "approved-preconstruction",
+      "modelKind": "office-campus",
+      "coordinates": [
+        80.48561741185634,
+        16.552747214542784
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Rayapudi CPWD parcels end8/9, each2.764862ac, combined5.529724ac precisely matches PIB5.53ac C8/C9 programme. Strong official parcel-programme association; completed footprints not surveyed.",
+      "scope": "Two blocks on C-9 and C-8; G+13 and G+10, including services and three parking levels. Approved June 10 2026; June release states pre-bid/tender preparation.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271054&lang=1&reg=3",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "blocks": [
+        {
+          "plot": "C-9",
+          "aboveGroundFloors": 14
+        },
+        {
+          "plot": "C-8",
+          "aboveGroundFloors": 11
+        }
+      ],
+      "siteAreaAcres": 5.53,
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.48612177042324,
+                16.551992293679422,
+                0,
+                null
+              ],
+              [
+                80.486119773538,
+                16.55274709823423,
+                0,
+                null
+              ],
+              [
+                80.48486387842213,
+                16.552743999220233,
+                0,
+                null
+              ],
+              [
+                80.48486588019401,
+                16.551989194814606,
+                0,
+                null
+              ],
+              [
+                80.48612177042324,
+                16.551992293679422,
+                0,
+                null
+              ]
+            ]
+          ]
+        },
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.48611936733853,
+                16.552900771012023,
+                0,
+                null
+              ],
+              [
+                80.48611737032788,
+                16.553655575500873,
+                0,
+                null
+              ],
+              [
+                80.48486146933018,
+                16.55365247630733,
+                0,
+                null
+              ],
+              [
+                80.48486347122775,
+                16.55289767196766,
+                0,
+                null
+              ],
+              [
+                80.48611936733853,
+                16.552900771012023,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          112814,
+          112815
+        ],
+        "plotCodes": [
+          "20-656-8888-8-A014a",
+          "20-656-8888-9-A014a"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "village": "Rayapudi",
+      "world": [
+        -12955.132190757578,
+        -4614.737095559388
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -12901.302131556688,
+              -4531.288143323434
+            ],
+            [
+              -12901.515258601697,
+              -4614.724238812037
+            ],
+            [
+              -13035.556619002164,
+              -4614.3816738046635
+            ],
+            [
+              -13035.342970408425,
+              -4530.94559480664
+            ],
+            [
+              -12901.302131556688,
+              -4531.288143323434
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              -12901.558612165018,
+              -4631.711227669139
+            ],
+            [
+              -12901.771752595087,
+              -4715.147315866558
+            ],
+            [
+              -13035.813740761761,
+              -4714.8047310124475
+            ],
+            [
+              -13035.600078752626,
+              -4631.368659305213
+            ],
+            [
+              -12901.558612165018,
+              -4631.711227669139
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -13035.813740761761,
+        -4715.147315866558,
+        -12901.302131556688,
+        -4530.94559480664
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "central-residential-gpra",
+      "name": "Central Government GPRA campus",
+      "status": "approved-preconstruction",
+      "modelKind": "residential-campus",
+      "coordinates": [
+        80.4985555420454,
+        16.483729219198636
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Current GIS CPWD Inavolu17.000854ac parcel matches PIB17acre GPRA programme; completed11tower placements inside parcel schematic.",
+      "scope": "11 towers, 1504 residences, basement parking, community amenities; official approval June 10 2026. No certified tower heights in release.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271055&lang=1&reg=48",
+        "https://gis.apcrda.org/server/rest/services/Development/LandAllocation/MapServer/0",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "blocks": 11,
+      "homes": 1504,
+      "siteAreaAcres": 17,
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.49990812561572,
+                16.483982443490593,
+                0,
+                null
+              ],
+              [
+                80.49977409624472,
+                16.484033695615178,
+                0,
+                null
+              ],
+              [
+                80.49849837775045,
+                16.48455155467524,
+                0,
+                null
+              ],
+              [
+                80.49770870659346,
+                16.484841414610358,
+                0,
+                null
+              ],
+              [
+                80.4977091499438,
+                16.48466946328903,
+                0,
+                null
+              ],
+              [
+                80.49770955275574,
+                16.484513232820834,
+                0,
+                null
+              ],
+              [
+                80.497709857344,
+                16.484395097245386,
+                0,
+                null
+              ],
+              [
+                80.49771015569526,
+                16.484279379775113,
+                0,
+                null
+              ],
+              [
+                80.49771044118366,
+                16.48416865038281,
+                0,
+                null
+              ],
+              [
+                80.49771072374492,
+                16.48405905546549,
+                0,
+                null
+              ],
+              [
+                80.49771100172673,
+                16.48395123593445,
+                0,
+                null
+              ],
+              [
+                80.49771127502898,
+                16.483845230660243,
+                0,
+                null
+              ],
+              [
+                80.49771174221603,
+                16.48366402181581,
+                0,
+                null
+              ],
+              [
+                80.49771663607791,
+                16.481765692199726,
+                0,
+                null
+              ],
+              [
+                80.4999138019233,
+                16.481770953405046,
+                0,
+                null
+              ],
+              [
+                80.49991270294255,
+                16.482199142907852,
+                0,
+                null
+              ],
+              [
+                80.49991087114506,
+                16.482912827294793,
+                0,
+                null
+              ],
+              [
+                80.49990995531446,
+                16.4832696296955,
+                0,
+                null
+              ],
+              [
+                80.49990812561572,
+                16.483982443490593,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          141639
+        ],
+        "plotCodes": [
+          "20-656-5113-0-A106"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "village": "Inavolu",
+      "world": [
+        -11574.248907052386,
+        3014.5121097826445
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -11429.888012952419,
+              2986.5206965497837
+            ],
+            [
+              -11444.192933001239,
+              2980.855286698132
+            ],
+            [
+              -11580.350037444436,
+              2923.6111461990176
+            ],
+            [
+              -11664.631435481357,
+              2891.5700289709525
+            ],
+            [
+              -11664.584116813889,
+              2910.577528030485
+            ],
+            [
+              -11664.541124800415,
+              2927.8472439848847
+            ],
+            [
+              -11664.508616173334,
+              2940.905950494936
+            ],
+            [
+              -11664.476773221379,
+              2953.697359658871
+            ],
+            [
+              -11664.446303118677,
+              2965.9373866841734
+            ],
+            [
+              -11664.416145428619,
+              2978.0520088446265
+            ],
+            [
+              -11664.386476501853,
+              2989.970379805616
+            ],
+            [
+              -11664.357307023676,
+              3001.6882028166065
+            ],
+            [
+              -11664.307444270853,
+              3021.7190284804096
+            ],
+            [
+              -11663.785123659567,
+              3231.5603842421806
+            ],
+            [
+              -11429.282182114699,
+              3230.978810606075
+            ],
+            [
+              -11429.399476045095,
+              3183.646742965926
+            ],
+            [
+              -11429.594983316772,
+              3104.7560708334586
+            ],
+            [
+              -11429.692729679176,
+              3065.315133459428
+            ],
+            [
+              -11429.888012952419,
+              2986.5206965497837
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -11664.631435481357,
+        2891.5700289709525,
+        -11429.282182114699,
+        3231.5603842421806
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "rbi-office",
+      "name": "Reserve Bank of India regional office",
+      "status": "pmc-awarded",
+      "modelKind": "office-campus",
+      "coordinates": [
+        80.4937074943361,
+        16.517125080597314
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Office at Nelapadu confirmed; NBCC PMC awarded August17 2026. Exact current site progress and final architecture unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://rbi.org.in/scripts/BS_ViewTendersIDDetails.aspx?TId=4742",
+        "https://www.nbccindia.in/webEnglish/news",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Nelapadu",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.49317765161815,
+                16.51663288212054,
+                0,
+                null
+              ],
+              [
+                80.49325266530694,
+                16.51663306409142,
+                0,
+                null
+              ],
+              [
+                80.49328083151735,
+                16.51663313241106,
+                0,
+                null
+              ],
+              [
+                80.49346401215398,
+                16.51663357663928,
+                0,
+                null
+              ],
+              [
+                80.49376755748551,
+                16.516634312408264,
+                0,
+                null
+              ],
+              [
+                80.49384299379672,
+                16.516634495191273,
+                0,
+                null
+              ],
+              [
+                80.49392374050471,
+                16.516712781845797,
+                0,
+                null
+              ],
+              [
+                80.49407125925407,
+                16.516855806004347,
+                0,
+                null
+              ],
+              [
+                80.49423565090835,
+                16.517015112495216,
+                0,
+                null
+              ],
+              [
+                80.49423531884464,
+                16.51711249610308,
+                0,
+                null
+              ],
+              [
+                80.49423433475069,
+                16.517490759789197,
+                0,
+                null
+              ],
+              [
+                80.49423384071031,
+                16.517680654118784,
+                0,
+                null
+              ],
+              [
+                80.49414020895468,
+                16.517680427406404,
+                0,
+                null
+              ],
+              [
+                80.49392122291293,
+                16.517679897007415,
+                0,
+                null
+              ],
+              [
+                80.49367167537177,
+                16.51767929230656,
+                0,
+                null
+              ],
+              [
+                80.49338690911165,
+                16.51767860189992,
+                0,
+                null
+              ],
+              [
+                80.49324994082872,
+                16.517678269686467,
+                0,
+                null
+              ],
+              [
+                80.49317492673667,
+                16.517678087703434,
+                0,
+                null
+              ],
+              [
+                80.49317765161815,
+                16.51663288212054,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          112801
+        ],
+        "plotCodes": [
+          "10-463-1038-0-A047"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -12091.679783271564,
+        -677.0664092271488
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -12148.229759313115,
+              -622.6587896045438
+            ],
+            [
+              -12140.22356773984,
+              -622.6789046655365
+            ],
+            [
+              -12137.217395398382,
+              -622.6864567185115
+            ],
+            [
+              -12117.666573500752,
+              -622.735561705998
+            ],
+            [
+              -12085.269258893746,
+              -622.8168936096323
+            ],
+            [
+              -12077.21796093899,
+              -622.8370984433682
+            ],
+            [
+              -12068.599885710693,
+              -631.4909052344912
+            ],
+            [
+              -12052.85524780357,
+              -647.3007957206386
+            ],
+            [
+              -12035.309769124708,
+              -664.9105352212162
+            ],
+            [
+              -12035.345210198067,
+              -675.6753192346915
+            ],
+            [
+              -12035.450242291328,
+              -717.4885870979589
+            ],
+            [
+              -12035.502971092941,
+              -738.4795062905112
+            ],
+            [
+              -12045.496264118086,
+              -738.4544455039791
+            ],
+            [
+              -12068.868587629377,
+              -738.3958151997649
+            ],
+            [
+              -12095.50273205683,
+              -738.3289715672838
+            ],
+            [
+              -12125.89576123652,
+              -738.2526540172648
+            ],
+            [
+              -12140.514350594716,
+              -738.2159311421491
+            ],
+            [
+              -12148.52058520798,
+              -738.1958147376715
+            ],
+            [
+              -12148.229759313115,
+              -622.6587896045438
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -12148.52058520798,
+        -738.4795062905112,
+        -12035.309769124708,
+        -622.6587896045438
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "rbi-residential",
+      "name": "Reserve Bank of India staff residences",
+      "status": "pmc-awarded",
+      "modelKind": "residential-campus",
+      "coordinates": null,
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Exact plot unverified; do not invent a surveyed position",
+      "scope": "Residential campus at Inavolu confirmed. Historical GIS six-acre RBI parcel differs from current reported4.04-acre acquisition; do not silently equate them.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://rbi.org.in/scripts/BS_ViewTendersIDDetails.aspx?TId=4742",
+        "https://www.nbccindia.in/webEnglish/news",
+        "https://gis.apcrda.org/server/rest/services/Development/LandAllocation/MapServer/0"
+      ],
+      "village": "Inavolu",
+      "world": null,
+      "polygons": [],
+      "bounds": null,
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "governor-complex",
+      "name": "Governor residence / Lok Bhavan complex",
+      "status": "approved-tendered",
+      "modelKind": "civic-campus",
+      "coordinates": [
+        80.49225780798045,
+        16.55898933770041
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official CTE plot2-277-8888-22-SR2, surveys183/184/89/91/92/93, area47216.76sqm match GISobject110117. CTE text has one227 typo but277 elsewhere; consistent plot/surveys/area establish match.",
+      "scope": "2026 CTE covers mansion G+1 (6621.76sqm), ceremonial hall LGF+G+1 (12530.02sqm), office G+1 (2630.27sqm), two guesthouses G+1 (1693.25sqm each), watchtowers and guardhouses; total27418.55sqm. Earlier sanction additionally describes staff quarters/barracks. Model main approved campus; final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://crda.ap.gov.in/APCRDADOCS/GOSACTSRULES/Capital%20City/01~16202025MAUD_RT1115_E.pdf",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "https://crda.ap.gov.in/apcrdadocs/Environment_New/Amaravati%20Capital%20City%20and%20Inter%20Linked%20Projects/Governors%20Residence%20Complex%20-%20Environmental%20Clearance/CTE%20Copy%20-%20Governor's%20Residence%20Complex.pdf"
+      ],
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.4905667472818,
+                16.558240571312584,
+                0,
+                null
+              ],
+              [
+                80.49389390436323,
+                16.55824867707282,
+                0,
+                null
+              ],
+              [
+                80.49389234626355,
+                16.558845952025827,
+                0,
+                null
+              ],
+              [
+                80.49389183941221,
+                16.559040124027355,
+                0,
+                null
+              ],
+              [
+                80.49389089708231,
+                16.559401477642936,
+                0,
+                null
+              ],
+              [
+                80.49389076796426,
+                16.559450940418355,
+                0,
+                null
+              ],
+              [
+                80.49342225917484,
+                16.559449803181113,
+                0,
+                null
+              ],
+              [
+                80.49342213358082,
+                16.559449802875868,
+                0,
+                null
+              ],
+              [
+                80.49123842250805,
+                16.5594444841256,
+                0,
+                null
+              ],
+              [
+                80.49123829785371,
+                16.55944448291737,
+                0,
+                null
+              ],
+              [
+                80.49056346465758,
+                16.559442834633806,
+                0,
+                null
+              ],
+              [
+                80.49056486261344,
+                16.558910435253875,
+                0,
+                null
+              ],
+              [
+                80.49056662168866,
+                16.558240571005637,
+                0,
+                null
+              ],
+              [
+                80.4905667472818,
+                16.558240571312584,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          110117
+        ],
+        "plotCodes": [
+          "2-277-8888-22-SR2"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "village": "Rayapudi, Lingayapalem",
+      "blocks": [
+        {
+          "name": "Governor mansion",
+          "aboveGroundFloors": 2
+        },
+        {
+          "name": "Ceremonial hall",
+          "aboveGroundFloors": 2,
+          "lowerGround": true
+        },
+        {
+          "name": "Governor office",
+          "aboveGroundFloors": 2
+        },
+        {
+          "name": "Guesthouse 1",
+          "aboveGroundFloors": 2
+        },
+        {
+          "name": "Guesthouse 2",
+          "aboveGroundFloors": 2
+        }
+      ],
+      "world": [
+        -12246.404432497464,
+        -5304.741389403435
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -12426.890902827454,
+              -5221.972752893167
+            ],
+            [
+              -12071.784289362296,
+              -5222.868763629792
+            ],
+            [
+              -12071.950584937871,
+              -5288.891536934988
+            ],
+            [
+              -12072.004681049675,
+              -5310.35530998391
+            ],
+            [
+              -12072.105255676319,
+              -5350.299338650245
+            ],
+            [
+              -12072.119036412305,
+              -5355.766953845018
+            ],
+            [
+              -12122.122858149429,
+              -5355.641243640369
+            ],
+            [
+              -12122.136262765946,
+              -5355.641209898519
+            ],
+            [
+              -12355.203179914986,
+              -5355.053275243822
+            ],
+            [
+              -12355.216484239856,
+              -5355.053141686279
+            ],
+            [
+              -12427.241256460202,
+              -5354.870940421031
+            ],
+            [
+              -12427.092052993808,
+              -5296.0195129633985
+            ],
+            [
+              -12426.904307351453,
+              -5221.972718963206
+            ],
+            [
+              -12426.890902827454,
+              -5221.972752893167
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -12427.241256460202,
+        -5355.766953845018,
+        -12071.784289362296,
+        -5221.972718963206
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "bits-amaravati",
+      "name": "BITS Pilani Amaravati AI+ campus",
+      "status": "land-agreement",
+      "modelKind": "education-campus",
+      "coordinates": [
+        80.54545786629885,
+        16.52471889254093
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Current GIS BITS70.0204acre parcel in Mandadam/Venkatapalem matches Jan2026 agreement70.011acre location/programme within survey rounding. Not verified completed campus architecture.",
+      "scope": "70.011-acre campus in Mandadam/Venkatapalem; agreement Jan30 2026. Three phases, proposed first intake2027. Land agreement does not prove erected buildings.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://crda.ap.gov.in/crda_norifications/NOT01101333/01~BITS_Pilani_Amaravati_Campus_Land_Sale_Agreement.pdf",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Mandadam,Venkatapalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.54504516326334,
+                16.526650320426565,
+                0,
+                null
+              ],
+              [
+                80.54503146986137,
+                16.52662918374073,
+                0,
+                null
+              ],
+              [
+                80.54480077128062,
+                16.526273076316112,
+                0,
+                null
+              ],
+              [
+                80.54462097006574,
+                16.526377693302063,
+                0,
+                null
+              ],
+              [
+                80.5444165919205,
+                16.526496609776128,
+                0,
+                null
+              ],
+              [
+                80.5444548197401,
+                16.526562632532077,
+                0,
+                null
+              ],
+              [
+                80.54449408546554,
+                16.52663044650648,
+                0,
+                null
+              ],
+              [
+                80.5445677094713,
+                16.526757599837698,
+                0,
+                null
+              ],
+              [
+                80.54461986849583,
+                16.526847683244107,
+                0,
+                null
+              ],
+              [
+                80.54466575922245,
+                16.526926938748655,
+                0,
+                null
+              ],
+              [
+                80.54477804835949,
+                16.527113240963946,
+                0,
+                null
+              ],
+              [
+                80.54403789194086,
+                16.528088154452117,
+                0,
+                null
+              ],
+              [
+                80.54393685708799,
+                16.528220752582165,
+                0,
+                null
+              ],
+              [
+                80.54382410792041,
+                16.528369733059602,
+                0,
+                null
+              ],
+              [
+                80.54355502005,
+                16.527888814901353,
+                0,
+                null
+              ],
+              [
+                80.54350213346746,
+                16.5277937939647,
+                0,
+                null
+              ],
+              [
+                80.54342846486267,
+                16.52766143510872,
+                0,
+                null
+              ],
+              [
+                80.5434022852485,
+                16.52761439933634,
+                0,
+                null
+              ],
+              [
+                80.54320584430145,
+                16.52726145581751,
+                0,
+                null
+              ],
+              [
+                80.54299779749638,
+                16.526881941577305,
+                0,
+                null
+              ],
+              [
+                80.54293333858743,
+                16.5267643573399,
+                0,
+                null
+              ],
+              [
+                80.5425070909576,
+                16.525986798859485,
+                0,
+                null
+              ],
+              [
+                80.54252396180055,
+                16.52597848583238,
+                0,
+                null
+              ],
+              [
+                80.54254263399922,
+                16.525969285433824,
+                0,
+                null
+              ],
+              [
+                80.54259372593968,
+                16.525944109644918,
+                0,
+                null
+              ],
+              [
+                80.54259824340504,
+                16.525941884017673,
+                0,
+                null
+              ],
+              [
+                80.54262765712576,
+                16.52592739088084,
+                0,
+                null
+              ],
+              [
+                80.54272612940457,
+                16.525878868894605,
+                0,
+                null
+              ],
+              [
+                80.54282460257437,
+                16.52583034595856,
+                0,
+                null
+              ],
+              [
+                80.54329671563154,
+                16.52559771222215,
+                0,
+                null
+              ],
+              [
+                80.54339714092039,
+                16.525548227835497,
+                0,
+                null
+              ],
+              [
+                80.5435059715186,
+                16.52549460079035,
+                0,
+                null
+              ],
+              [
+                80.54349812366547,
+                16.525244694070146,
+                0,
+                null
+              ],
+              [
+                80.54350751693805,
+                16.525240065475735,
+                0,
+                null
+              ],
+              [
+                80.54351019248632,
+                16.524101168385673,
+                0,
+                null
+              ],
+              [
+                80.54351215796918,
+                16.523264466697597,
+                0,
+                null
+              ],
+              [
+                80.54344641885844,
+                16.52313850811157,
+                0,
+                null
+              ],
+              [
+                80.54326086344432,
+                16.522788100531756,
+                0,
+                null
+              ],
+              [
+                80.54318977920143,
+                16.52265386154107,
+                0,
+                null
+              ],
+              [
+                80.54314185765915,
+                16.522563364896847,
+                0,
+                null
+              ],
+              [
+                80.54309259736652,
+                16.522470338710022,
+                0,
+                null
+              ],
+              [
+                80.54312313588764,
+                16.522379350182433,
+                0,
+                null
+              ],
+              [
+                80.54316199412298,
+                16.522263576651312,
+                0,
+                null
+              ],
+              [
+                80.54317080745606,
+                16.52225923426231,
+                0,
+                null
+              ],
+              [
+                80.54342005090105,
+                16.522136416884486,
+                0,
+                null
+              ],
+              [
+                80.54359970882724,
+                16.52204788759779,
+                0,
+                null
+              ],
+              [
+                80.54426016035676,
+                16.521722439770997,
+                0,
+                null
+              ],
+              [
+                80.54475252447293,
+                16.52147982332434,
+                0,
+                null
+              ],
+              [
+                80.54487900237689,
+                16.52141749976298,
+                0,
+                null
+              ],
+              [
+                80.54767269226853,
+                16.52004081629887,
+                0,
+                null
+              ],
+              [
+                80.54788946634174,
+                16.520645650413773,
+                0,
+                null
+              ],
+              [
+                80.54812152688554,
+                16.521293128855415,
+                0,
+                null
+              ],
+              [
+                80.5484107776405,
+                16.522100173464896,
+                0,
+                null
+              ],
+              [
+                80.54860675699823,
+                16.522646971986713,
+                0,
+                null
+              ],
+              [
+                80.5486321398249,
+                16.522717791661638,
+                0,
+                null
+              ],
+              [
+                80.54865030407476,
+                16.522768472389995,
+                0,
+                null
+              ],
+              [
+                80.54865719585966,
+                16.522787701230335,
+                0,
+                null
+              ],
+              [
+                80.54858378932951,
+                16.522849581336892,
+                0,
+                null
+              ],
+              [
+                80.54858186168019,
+                16.52285120612958,
+                0,
+                null
+              ],
+              [
+                80.54850977525837,
+                16.52291197265548,
+                0,
+                null
+              ],
+              [
+                80.5484556592387,
+                16.52295759126466,
+                0,
+                null
+              ],
+              [
+                80.54839639026815,
+                16.523007553153953,
+                0,
+                null
+              ],
+              [
+                80.5483694923257,
+                16.5230302271951,
+                0,
+                null
+              ],
+              [
+                80.5483234728282,
+                16.5230786692091,
+                0,
+                null
+              ],
+              [
+                80.54826345148958,
+                16.523141849131335,
+                0,
+                null
+              ],
+              [
+                80.54821212148684,
+                16.523195879744165,
+                0,
+                null
+              ],
+              [
+                80.5481486411847,
+                16.52326270058275,
+                0,
+                null
+              ],
+              [
+                80.54811216688047,
+                16.52330109474875,
+                0,
+                null
+              ],
+              [
+                80.54804661041993,
+                16.52337010138793,
+                0,
+                null
+              ],
+              [
+                80.54800657196706,
+                16.52341224654002,
+                0,
+                null
+              ],
+              [
+                80.5479791920088,
+                16.523441067403965,
+                0,
+                null
+              ],
+              [
+                80.54797860112265,
+                16.523441688962315,
+                0,
+                null
+              ],
+              [
+                80.54795400555993,
+                16.52346757884161,
+                0,
+                null
+              ],
+              [
+                80.54791699853546,
+                16.523506533185056,
+                0,
+                null
+              ],
+              [
+                80.54791584772461,
+                16.523507760096887,
+                0,
+                null
+              ],
+              [
+                80.54789856583051,
+                16.523526185426153,
+                0,
+                null
+              ],
+              [
+                80.5478895904429,
+                16.52353575443547,
+                0,
+                null
+              ],
+              [
+                80.54758914458664,
+                16.523856080116293,
+                0,
+                null
+              ],
+              [
+                80.5475352409228,
+                16.52391452992176,
+                0,
+                null
+              ],
+              [
+                80.54688847802676,
+                16.52461583891001,
+                0,
+                null
+              ],
+              [
+                80.54681572403696,
+                16.52469472801707,
+                0,
+                null
+              ],
+              [
+                80.54662173252325,
+                16.524905078086014,
+                0,
+                null
+              ],
+              [
+                80.54657284847538,
+                16.52495907651363,
+                0,
+                null
+              ],
+              [
+                80.54648390349081,
+                16.52505732687853,
+                0,
+                null
+              ],
+              [
+                80.5463759778722,
+                16.525176541581082,
+                0,
+                null
+              ],
+              [
+                80.54620330468376,
+                16.52536727704208,
+                0,
+                null
+              ],
+              [
+                80.54603470511923,
+                16.52555587155879,
+                0,
+                null
+              ],
+              [
+                80.5459447663655,
+                16.525656475267862,
+                0,
+                null
+              ],
+              [
+                80.54586191754478,
+                16.525749149341152,
+                0,
+                null
+              ],
+              [
+                80.54563607326536,
+                16.526004326744186,
+                0,
+                null
+              ],
+              [
+                80.54558640026035,
+                16.526060451156972,
+                0,
+                null
+              ],
+              [
+                80.54556629182532,
+                16.52608317213194,
+                0,
+                null
+              ],
+              [
+                80.54552249975615,
+                16.526132651570457,
+                0,
+                null
+              ],
+              [
+                80.54546848359189,
+                16.52620380227222,
+                0,
+                null
+              ],
+              [
+                80.5454151921416,
+                16.526273998133636,
+                0,
+                null
+              ],
+              [
+                80.54535771851167,
+                16.526349702721195,
+                0,
+                null
+              ],
+              [
+                80.54532542793592,
+                16.526392237530544,
+                0,
+                null
+              ],
+              [
+                80.54508561845373,
+                16.526708115449235,
+                0,
+                null
+              ],
+              [
+                80.54508159266896,
+                16.526702472218936,
+                0,
+                null
+              ],
+              [
+                80.54505286200853,
+                16.52666220454937,
+                0,
+                null
+              ],
+              [
+                80.54504516326334,
+                16.526650320426565,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          160479
+        ],
+        "plotCodes": [
+          "11-496-4410-0-A008"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -6568.375988622785,
+        -1516.4863814742985
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -6612.423676699791,
+              -1729.986419952618
+            ],
+            [
+              -6613.885169944812,
+              -1727.6499707004748
+            ],
+            [
+              -6638.5075697103275,
+              -1688.2858559831395
+            ],
+            [
+              -6657.697706800856,
+              -1699.8502176101251
+            ],
+            [
+              -6679.510933302263,
+              -1712.9952446532861
+            ],
+            [
+              -6675.430888018385,
+              -1720.2934000958423
+            ],
+            [
+              -6671.240067312349,
+              -1727.7895568264514
+            ],
+            [
+              -6663.382196249463,
+              -1741.8450860591836
+            ],
+            [
+              -6657.8152770717215,
+              -1751.8029058036384
+            ],
+            [
+              -6652.917371706144,
+              -1760.5638092764373
+            ],
+            [
+              -6640.9327811966505,
+              -1781.1576561546347
+            ],
+            [
+              -6719.929484033758,
+              -1888.924593137121
+            ],
+            [
+              -6730.712907709996,
+              -1903.581990432573
+            ],
+            [
+              -6742.746597159281,
+              -1920.0502924084897
+            ],
+            [
+              -6771.466275867347,
+              -1866.8895991955937
+            ],
+            [
+              -6777.110847122308,
+              -1856.3859848581392
+            ],
+            [
+              -6784.9734782285195,
+              -1841.755036917882
+            ],
+            [
+              -6787.767621667258,
+              -1836.5557026390863
+            ],
+            [
+              -6808.7337130617025,
+              -1797.5413260675598
+            ],
+            [
+              -6830.93849467639,
+              -1755.5898219553246
+            ],
+            [
+              -6837.81817733198,
+              -1742.5920603526201
+            ],
+            [
+              -6883.311476452757,
+              -1656.6407459275401
+            ],
+            [
+              -6881.510855754178,
+              -1655.7218239112651
+            ],
+            [
+              -6879.517976827475,
+              -1654.7048118549942
+            ],
+            [
+              -6874.064947256211,
+              -1651.9218801493207
+            ],
+            [
+              -6873.582799348878,
+              -1651.6758593136399
+            ],
+            [
+              -6870.443480554972,
+              -1650.0737879683293
+            ],
+            [
+              -6859.933559745184,
+              -1644.710167609697
+            ],
+            [
+              -6849.423543840033,
+              -1639.3464422593609
+            ],
+            [
+              -6799.035039539944,
+              -1613.6311090366457
+            ],
+            [
+              -6788.316674474297,
+              -1608.161104935903
+            ],
+            [
+              -6776.701212918022,
+              -1602.2331713652802
+            ],
+            [
+              -6777.538812249376,
+              -1574.608482514031
+            ],
+            [
+              -6776.5362707003205,
+              -1574.0968376878545
+            ],
+            [
+              -6776.250710126128,
+              -1448.203153352415
+            ],
+            [
+              -6776.040934650451,
+              -1355.7141487524777
+            ],
+            [
+              -6783.057252911087,
+              -1341.79068665284
+            ],
+            [
+              -6802.861534195582,
+              -1303.0566327803508
+            ],
+            [
+              -6810.448337026248,
+              -1288.2178547499218
+            ],
+            [
+              -6815.562990820185,
+              -1278.2143556975354
+            ],
+            [
+              -6820.820529092359,
+              -1267.931241005919
+            ],
+            [
+              -6817.561160644026,
+              -1257.8733691662508
+            ],
+            [
+              -6813.413831251415,
+              -1245.075763036133
+            ],
+            [
+              -6812.473186494497,
+              -1244.595755355933
+            ],
+            [
+              -6785.871498173114,
+              -1231.01952241114
+            ],
+            [
+              -6766.696654247095,
+              -1221.2334950597515
+            ],
+            [
+              -6696.206833579457,
+              -1185.25849228609
+            ],
+            [
+              -6643.656938998092,
+              -1158.4396702727827
+            ],
+            [
+              -6630.157985069931,
+              -1151.5504237997857
+            ],
+            [
+              -6331.9881865859115,
+              -999.371833677187
+            ],
+            [
+              -6308.851945903444,
+              -1066.2301967385129
+            ],
+            [
+              -6284.084184175066,
+              -1137.8024636776847
+            ],
+            [
+              -6253.212526022972,
+              -1227.0131748096653
+            ],
+            [
+              -6232.295699937428,
+              -1287.456283411371
+            ],
+            [
+              -6229.586597421032,
+              -1295.2846902775136
+            ],
+            [
+              -6227.647931739448,
+              -1300.8869379901098
+            ],
+            [
+              -6226.912373321581,
+              -1303.0124940013427
+            ],
+            [
+              -6234.747033269802,
+              -1309.8527209801596
+            ],
+            [
+              -6234.952770782613,
+              -1310.0323255638855
+            ],
+            [
+              -6242.646535911268,
+              -1316.7494573366791
+            ],
+            [
+              -6248.422324672829,
+              -1321.7921383956275
+            ],
+            [
+              -6254.748086546683,
+              -1327.31492563801
+            ],
+            [
+              -6257.618896976722,
+              -1329.8213141464823
+            ],
+            [
+              -6262.5305460247955,
+              -1335.1760943738589
+            ],
+            [
+              -6268.936607949019,
+              -1342.1600029778424
+            ],
+            [
+              -6274.415045844731,
+              -1348.1325469200758
+            ],
+            [
+              -6281.190282049378,
+              -1355.5189224174583
+            ],
+            [
+              -6285.083175091246,
+              -1359.7630135268332
+            ],
+            [
+              -6292.079999143647,
+              -1367.3910074217624
+            ],
+            [
+              -6296.353292846852,
+              -1372.0497325337913
+            ],
+            [
+              -6299.275548700613,
+              -1375.2355908343893
+            ],
+            [
+              -6299.338613825848,
+              -1375.3042978943627
+            ],
+            [
+              -6301.963691864025,
+              -1378.1661651517884
+            ],
+            [
+              -6305.913442000199,
+              -1382.4721782762144
+            ],
+            [
+              -6306.036267743669,
+              -1382.6078011099908
+            ],
+            [
+              -6307.88075982468,
+              -1384.6445370070412
+            ],
+            [
+              -6308.838700618449,
+              -1385.7022952970813
+            ],
+            [
+              -6340.905209033294,
+              -1421.1110960550675
+            ],
+            [
+              -6346.658333112241,
+              -1427.57213755156
+            ],
+            [
+              -6415.687169475085,
+              -1505.0948331124628
+            ],
+            [
+              -6423.45218396071,
+              -1513.815235007096
+            ],
+            [
+              -6444.15684796938,
+              -1537.0673316281275
+            ],
+            [
+              -6449.374229736179,
+              -1543.0363178165544
+            ],
+            [
+              -6458.867304899713,
+              -1553.896913152977
+            ],
+            [
+              -6470.386178217634,
+              -1567.074906372921
+            ],
+            [
+              -6488.815542892672,
+              -1588.158804231519
+            ],
+            [
+              -6506.810130742684,
+              -1609.0060421087585
+            ],
+            [
+              -6516.409270631564,
+              -1620.126776109559
+            ],
+            [
+              -6525.251703805611,
+              -1630.3709681710416
+            ],
+            [
+              -6549.356005248276,
+              -1658.5782783023883
+            ],
+            [
+              -6554.657592206032,
+              -1664.782270891816
+            ],
+            [
+              -6556.803760267416,
+              -1667.293847464794
+            ],
+            [
+              -6561.477676467298,
+              -1672.7633045983732
+            ],
+            [
+              -6567.2428076865135,
+              -1680.628303171378
+            ],
+            [
+              -6572.930590371368,
+              -1688.3877536922034
+            ],
+            [
+              -6579.064736007113,
+              -1696.756138800952
+            ],
+            [
+              -6582.511100792204,
+              -1701.457936626429
+            ],
+            [
+              -6608.105904708924,
+              -1736.3750817585478
+            ],
+            [
+              -6608.535575673723,
+              -1735.75127908129
+            ],
+            [
+              -6611.6019916195155,
+              -1731.3000908875754
+            ],
+            [
+              -6612.423676699791,
+              -1729.986419952618
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -6883.311476452757,
+        -1920.0502924084897,
+        -6226.912373321581,
+        -999.371833677187
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-ap-grameena",
+      "name": "Andhra Pradesh Grameena Bank",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.51866610865754,
+        16.53305047426264
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.51902205724926,
+                16.53339533322757,
+                0,
+                null
+              ],
+              [
+                80.51893104246365,
+                16.533440165532706,
+                0,
+                null
+              ],
+              [
+                80.51892528038078,
+                16.533443004273884,
+                0,
+                null
+              ],
+              [
+                80.51892410750976,
+                16.533443581918604,
+                0,
+                null
+              ],
+              [
+                80.51891149492079,
+                16.533449794753157,
+                0,
+                null
+              ],
+              [
+                80.51876687608097,
+                16.53352103129535,
+                0,
+                null
+              ],
+              [
+                80.51836294224897,
+                16.53372000234472,
+                0,
+                null
+              ],
+              [
+                80.51833771394527,
+                16.53371212208542,
+                0,
+                null
+              ],
+              [
+                80.51818716853616,
+                16.533427753960716,
+                0,
+                null
+              ],
+              [
+                80.51799248545447,
+                16.533060013820553,
+                0,
+                null
+              ],
+              [
+                80.51806191653539,
+                16.53285326201153,
+                0,
+                null
+              ],
+              [
+                80.51852899601525,
+                16.53262318785583,
+                0,
+                null
+              ],
+              [
+                80.51854788105551,
+                16.532613885281524,
+                0,
+                null
+              ],
+              [
+                80.51855985555913,
+                16.53260798738481,
+                0,
+                null
+              ],
+              [
+                80.51858718429945,
+                16.53259452613773,
+                0,
+                null
+              ],
+              [
+                80.51859321940607,
+                16.532591552439513,
+                0,
+                null
+              ],
+              [
+                80.51861770417433,
+                16.53257949210875,
+                0,
+                null
+              ],
+              [
+                80.51862224551415,
+                16.532577255315264,
+                0,
+                null
+              ],
+              [
+                80.51865216964718,
+                16.53263848505161,
+                0,
+                null
+              ],
+              [
+                80.51867649741236,
+                16.53268826396048,
+                0,
+                null
+              ],
+              [
+                80.51873199042146,
+                16.532801812894213,
+                0,
+                null
+              ],
+              [
+                80.51875161229725,
+                16.532841961811183,
+                0,
+                null
+              ],
+              [
+                80.51881454706505,
+                16.53297073444573,
+                0,
+                null
+              ],
+              [
+                80.5188322407194,
+                16.533006939413728,
+                0,
+                null
+              ],
+              [
+                80.5188809794273,
+                16.533106667325562,
+                0,
+                null
+              ],
+              [
+                80.51888136825062,
+                16.533107461906482,
+                0,
+                null
+              ],
+              [
+                80.51892740857218,
+                16.533201667569763,
+                0,
+                null
+              ],
+              [
+                80.51902205724926,
+                16.53339533322757,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          136437
+        ],
+        "plotCodes": [
+          "7-391-2103-0-A065"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -9427.853341791906,
+        -2437.4594249924166
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -9389.863040799459,
+              -2475.5801349757267
+            ],
+            [
+              -9399.577025292028,
+              -2480.535897985444
+            ],
+            [
+              -9400.192010903565,
+              -2480.849692435274
+            ],
+            [
+              -9400.317191124086,
+              -2480.91354528258
+            ],
+            [
+              -9401.66332947834,
+              -2481.6003120140244
+            ],
+            [
+              -9417.098460790756,
+              -2489.4747993881474
+            ],
+            [
+              -9460.210214049295,
+              -2511.469059185305
+            ],
+            [
+              -9462.902824368135,
+              -2510.59797532226
+            ],
+            [
+              -9478.970496886895,
+              -2479.163922817602
+            ],
+            [
+              -9499.748971766528,
+              -2438.513927723966
+            ],
+            [
+              -9492.33861048508,
+              -2415.65958275442
+            ],
+            [
+              -9442.487338587396,
+              -2390.227185583492
+            ],
+            [
+              -9440.47174313201,
+              -2389.198879019758
+            ],
+            [
+              -9439.193707462246,
+              -2388.5469255170765
+            ],
+            [
+              -9436.276918087293,
+              -2387.058919264594
+            ],
+            [
+              -9435.632792720757,
+              -2386.730206663834
+            ],
+            [
+              -9433.019539746578,
+              -2385.39705770115
+            ],
+            [
+              -9432.534843723963,
+              -2385.149802549356
+            ],
+            [
+              -9429.341048756827,
+              -2391.918137605047
+            ],
+            [
+              -9426.744552681357,
+              -2397.4206981915895
+            ],
+            [
+              -9420.821798194516,
+              -2409.972397326429
+            ],
+            [
+              -9418.727560473742,
+              -2414.410458608258
+            ],
+            [
+              -9412.010549008788,
+              -2428.6449856310496
+            ],
+            [
+              -9410.122109862488,
+              -2432.64708279353
+            ],
+            [
+              -9404.920240194302,
+              -2443.671006167708
+            ],
+            [
+              -9404.878741181674,
+              -2443.7588391426243
+            ],
+            [
+              -9399.964869586996,
+              -2454.1723331616936
+            ],
+            [
+              -9389.863040799459,
+              -2475.5801349757267
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -9499.748971766528,
+        -2511.469059185305,
+        -9389.863040799459,
+        -2385.149802549356
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-central-bank",
+      "name": "Central Bank of India",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.51429334608052,
+        16.535550771172396
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.5144866289327,
+                16.535629242141525,
+                0,
+                null
+              ],
+              [
+                80.51417639718557,
+                16.53578213240385,
+                0,
+                null
+              ],
+              [
+                80.51414714135034,
+                16.535726868907876,
+                0,
+                null
+              ],
+              [
+                80.51413930528417,
+                16.535712067170493,
+                0,
+                null
+              ],
+              [
+                80.51411966056033,
+                16.5356749587424,
+                0,
+                null
+              ],
+              [
+                80.51399047809517,
+                16.53543093729332,
+                0,
+                null
+              ],
+              [
+                80.51416738145905,
+                16.535343978847887,
+                0,
+                null
+              ],
+              [
+                80.51430095797481,
+                16.535278710478387,
+                0,
+                null
+              ],
+              [
+                80.51435204689962,
+                16.53537516164107,
+                0,
+                null
+              ],
+              [
+                80.51441322177875,
+                16.535490655749395,
+                0,
+                null
+              ],
+              [
+                80.51443083038446,
+                16.53552389856603,
+                0,
+                null
+              ],
+              [
+                80.5144477282306,
+                16.535555800950736,
+                0,
+                null
+              ],
+              [
+                80.51444843805889,
+                16.535557141379055,
+                0,
+                null
+              ],
+              [
+                80.5144866289327,
+                16.535629242141525,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          146860
+        ],
+        "plotCodes": [
+          "7-390-2102-0-A069"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -9894.557158957577,
+        -2713.842245396729
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -9873.928130210572,
+              -2722.51642632423
+            ],
+            [
+              -9907.039084222848,
+              -2739.4169159215508
+            ],
+            [
+              -9910.161551938783,
+              -2733.3080890766755
+            ],
+            [
+              -9910.9978932503,
+              -2731.6719050264205
+            ],
+            [
+              -9913.094569538162,
+              -2727.569939385117
+            ],
+            [
+              -9926.882180582337,
+              -2700.5958084036934
+            ],
+            [
+              -9908.001330378887,
+              -2690.9834218455485
+            ],
+            [
+              -9893.74474345172,
+              -2683.768656281001
+            ],
+            [
+              -9888.292035740755,
+              -2694.4303678040137
+            ],
+            [
+              -9881.76285673677,
+              -2707.1970865382605
+            ],
+            [
+              -9879.88349481132,
+              -2710.871747489041
+            ],
+            [
+              -9878.079992068611,
+              -2714.3982370943886
+            ],
+            [
+              -9878.004232279616,
+              -2714.546408040821
+            ],
+            [
+              -9873.928130210572,
+              -2722.51642632423
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -9926.882180582337,
+        -2739.4169159215508,
+        -9873.928130210572,
+        -2683.768656281001
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-apcob",
+      "name": "AP Cooperative Bank",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.49380052835374,
+        16.552572063629512
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Rayapudi",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.49366436005408,
+                16.552765561267655,
+                0,
+                null
+              ],
+              [
+                80.49359904779716,
+                16.552765401750534,
+                0,
+                null
+              ],
+              [
+                80.49360003222033,
+                16.5523883389314,
+                0,
+                null
+              ],
+              [
+                80.49360003248937,
+                16.55238823588011,
+                0,
+                null
+              ],
+              [
+                80.49360003263806,
+                16.552388178930734,
+                0,
+                null
+              ],
+              [
+                80.49360003270885,
+                16.55238815181197,
+                0,
+                null
+              ],
+              [
+                80.49366534484112,
+                16.552388310421303,
+                0,
+                null
+              ],
+              [
+                80.49376343206966,
+                16.552388548585935,
+                0,
+                null
+              ],
+              [
+                80.49391065570174,
+                16.55238890597158,
+                0,
+                null
+              ],
+              [
+                80.4940497685084,
+                16.552389243572666,
+                0,
+                null
+              ],
+              [
+                80.49404951197285,
+                16.552487592466527,
+                0,
+                null
+              ],
+              [
+                80.49404928600377,
+                16.552574222439603,
+                0,
+                null
+              ],
+              [
+                80.49404878446896,
+                16.55276649444147,
+                0,
+                null
+              ],
+              [
+                80.4940476251074,
+                16.552766491628237,
+                0,
+                null
+              ],
+              [
+                80.49391321320847,
+                16.55276616542894,
+                0,
+                null
+              ],
+              [
+                80.49383188076327,
+                16.55276596800414,
+                0,
+                null
+              ],
+              [
+                80.49375210975982,
+                16.552765772530798,
+                0,
+                null
+              ],
+              [
+                80.49366436005408,
+                16.552765561267655,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          124797
+        ],
+        "plotCodes": [
+          "2-283-8888-22-A064"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -12081.75028666771,
+        -4595.375913606335
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -12096.283494018831,
+              -4616.765142526714
+            ],
+            [
+              -12103.254254282223,
+              -4616.747509504127
+            ],
+            [
+              -12103.149187052606,
+              -4575.066985477132
+            ],
+            [
+              -12103.149158338047,
+              -4575.055594187321
+            ],
+            [
+              -12103.149142468596,
+              -4575.049299003409
+            ],
+            [
+              -12103.149134912293,
+              -4575.046301295419
+            ],
+            [
+              -12096.17838795358,
+              -4575.063833970966
+            ],
+            [
+              -12085.709563459452,
+              -4575.090160689291
+            ],
+            [
+              -12069.996423342604,
+              -4575.129666098449
+            ],
+            [
+              -12055.148949521803,
+              -4575.166984522566
+            ],
+            [
+              -12055.176329495376,
+              -4586.0384712499435
+            ],
+            [
+              -12055.200447116173,
+              -4595.61454847376
+            ],
+            [
+              -12055.253975796924,
+              -4616.868295560285
+            ],
+            [
+              -12055.377714155873,
+              -4616.867984585389
+            ],
+            [
+              -12069.723461311503,
+              -4616.831926515306
+            ],
+            [
+              -12078.404052120672,
+              -4616.810103177906
+            ],
+            [
+              -12086.917990654892,
+              -4616.788495554441
+            ],
+            [
+              -12096.283494018831,
+              -4616.765142526714
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -12103.254254282223,
+        -4616.868295560285,
+        -12055.148949521803,
+        -4575.046301295419
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-bank-of-india",
+      "name": "Bank of India",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.51267627867875,
+        16.536080043288468
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.51283518069653,
+                16.536104402727112,
+                0,
+                null
+              ],
+              [
+                80.51242984412666,
+                16.5363040475156,
+                0,
+                null
+              ],
+              [
+                80.5122877804415,
+                16.53603568727726,
+                0,
+                null
+              ],
+              [
+                80.51269311658139,
+                16.535836042748556,
+                0,
+                null
+              ],
+              [
+                80.5128263308296,
+                16.53608768397232,
+                0,
+                null
+              ],
+              [
+                80.51282651737905,
+                16.536088036051325,
+                0,
+                null
+              ],
+              [
+                80.51283518069653,
+                16.536104402727112,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          138448
+        ],
+        "plotCodes": [
+          "7-389-2101-0-A006"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -10067.146343878116,
+        -2772.347985107341
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -10050.186772681676,
+              -2775.040677455047
+            ],
+            [
+              -10093.448239789239,
+              -2797.1094123744856
+            ],
+            [
+              -10108.610660107572,
+              -2767.4448716283105
+            ],
+            [
+              -10065.349238891431,
+              -2745.376165425515
+            ],
+            [
+              -10051.131316686722,
+              -2773.1925863002252
+            ],
+            [
+              -10051.111406311524,
+              -2773.231505113543
+            ],
+            [
+              -10050.186772681676,
+              -2775.040677455047
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -10108.610660107572,
+        -2797.1094123744856,
+        -10050.186772681676,
+        -2745.376165425515
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-canara",
+      "name": "Canara Bank",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.51300472795661,
+        16.535818133219834
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.5132083661468,
+                16.535899515054908,
+                0,
+                null
+              ],
+              [
+                80.5128263308296,
+                16.53608768397232,
+                0,
+                null
+              ],
+              [
+                80.51269311658139,
+                16.535836042748556,
+                0,
+                null
+              ],
+              [
+                80.51267595881264,
+                16.5358036315921,
+                0,
+                null
+              ],
+              [
+                80.51305659914446,
+                16.53561287071564,
+                0,
+                null
+              ],
+              [
+                80.51307513837122,
+                16.535647884877687,
+                0,
+                null
+              ],
+              [
+                80.51310432674596,
+                16.535703014572004,
+                0,
+                null
+              ],
+              [
+                80.51319434883072,
+                16.53587304039038,
+                0,
+                null
+              ],
+              [
+                80.5132083661468,
+                16.535899515054908,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          138451
+        ],
+        "plotCodes": [
+          "7-389-2101-0-A010"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -10032.091037530665,
+        -2743.396446120555
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -10010.356786240654,
+              -2752.392394169586
+            ],
+            [
+              -10051.131316686722,
+              -2773.1925863002252
+            ],
+            [
+              -10065.349238891431,
+              -2745.376165425515
+            ],
+            [
+              -10067.18048310599,
+              -2741.7934361907187
+            ],
+            [
+              -10026.554839087676,
+              -2720.7067289067845
+            ],
+            [
+              -10024.576152218,
+              -2724.5771943795685
+            ],
+            [
+              -10021.460884542748,
+              -2730.671230789392
+            ],
+            [
+              -10011.852850754518,
+              -2749.4658847528344
+            ],
+            [
+              -10010.356786240654,
+              -2752.392394169586
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -10067.18048310599,
+        -2773.1925863002252,
+        -10010.356786240654,
+        -2720.7067289067845
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-sbi",
+      "name": "SBI Local Head Office",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.5117934912674,
+        16.536520805335932
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.51243001814458,
+                16.53664229371562,
+                0,
+                null
+              ],
+              [
+                80.51176551053891,
+                16.536969585523615,
+                0,
+                null
+              ],
+              [
+                80.51141667183037,
+                16.537141399807265,
+                0,
+                null
+              ],
+              [
+                80.5109904825863,
+                16.5363363132509,
+                0,
+                null
+              ],
+              [
+                80.51151790914243,
+                16.536076541320416,
+                0,
+                null
+              ],
+              [
+                80.5120038284846,
+                16.535837210018098,
+                0,
+                null
+              ],
+              [
+                80.51243001814458,
+                16.53664229371562,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          138450
+        ],
+        "plotCodes": [
+          "7-389-2101-0-A051"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -10161.366015623153,
+        -2821.0698218340626
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -10093.429666900947,
+              -2834.499147324658
+            ],
+            [
+              -10164.352391526996,
+              -2870.677983780433
+            ],
+            [
+              -10201.583856528754,
+              -2889.6703346951267
+            ],
+            [
+              -10247.070924153413,
+              -2800.676066754501
+            ],
+            [
+              -10190.778824437048,
+              -2771.9608775588254
+            ],
+            [
+              -10138.916778915476,
+              -2745.505195400629
+            ],
+            [
+              -10093.429666900947,
+              -2834.499147324658
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -10247.070924153413,
+        -2889.6703346951267,
+        -10093.429666900947,
+        -2745.505195400629
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-union-bank",
+      "name": "Union Bank of India",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.51311353962983,
+        16.536092260349015
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.51334260506576,
+                16.53619280777654,
+                0,
+                null
+              ],
+              [
+                80.51297724519651,
+                16.536372762612555,
+                0,
+                null
+              ],
+              [
+                80.51283518069653,
+                16.536104402727112,
+                0,
+                null
+              ],
+              [
+                80.51282651737905,
+                16.536088036051325,
+                0,
+                null
+              ],
+              [
+                80.5128263308296,
+                16.53608768397232,
+                0,
+                null
+              ],
+              [
+                80.5132083661468,
+                16.535899515054908,
+                0,
+                null
+              ],
+              [
+                80.5132085526968,
+                16.535899867133587,
+                0,
+                null
+              ],
+              [
+                80.51321721884591,
+                16.53591623560892,
+                0,
+                null
+              ],
+              [
+                80.51335077437558,
+                16.53616848477635,
+                0,
+                null
+              ],
+              [
+                80.51334260506576,
+                16.53619280777654,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          138449
+        ],
+        "plotCodes": [
+          "7-389-2101-0-A057"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -10020.477595834005,
+        -2773.6984589802305
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -9996.029501192028,
+              -2784.812971618877
+            ],
+            [
+              -10035.024265397604,
+              -2804.70517919186
+            ],
+            [
+              -10050.186772681676,
+              -2775.040677455047
+            ],
+            [
+              -10051.111406311524,
+              -2773.231505113543
+            ],
+            [
+              -10051.131316686722,
+              -2773.1925863002252
+            ],
+            [
+              -10010.356786240654,
+              -2752.392394169586
+            ],
+            [
+              -10010.336875807821,
+              -2752.4313129467737
+            ],
+            [
+              -10009.411939957694,
+              -2754.2406842100268
+            ],
+            [
+              -9995.157592870786,
+              -2782.1243071778795
+            ],
+            [
+              -9996.029501192028,
+              -2784.812971618877
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -10051.131316686722,
+        -2804.70517919186,
+        -9995.157592870786,
+        -2752.392394169586
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-bank-of-baroda",
+      "name": "Bank of Baroda",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.51253745433739,
+        16.535767555409333
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.51269311658139,
+                16.535836042748556,
+                0,
+                null
+              ],
+              [
+                80.5122877804415,
+                16.53603568727726,
+                0,
+                null
+              ],
+              [
+                80.51214571620628,
+                16.53576732603966,
+                0,
+                null
+              ],
+              [
+                80.51250932192332,
+                16.53558823725603,
+                0,
+                null
+              ],
+              [
+                80.5125510528511,
+                16.535567682676888,
+                0,
+                null
+              ],
+              [
+                80.51260901138829,
+                16.53567716742794,
+                0,
+                null
+              ],
+              [
+                80.51267201425061,
+                16.535796180917004,
+                0,
+                null
+              ],
+              [
+                80.51267595881264,
+                16.5358036315921,
+                0,
+                null
+              ],
+              [
+                80.51269311658139,
+                16.535836042748556,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          138452
+        ],
+        "plotCodes": [
+          "7-389-2101-0-A005"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -10081.963029872015,
+        -2737.805574947714
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -10065.349238891431,
+              -2745.376165425515
+            ],
+            [
+              -10108.610660107572,
+              -2767.4448716283105
+            ],
+            [
+              -10123.77313913362,
+              -2737.780220424204
+            ],
+            [
+              -10084.965595138863,
+              -2717.983746281506
+            ],
+            [
+              -10080.511664026872,
+              -2715.7116431032637
+            ],
+            [
+              -10074.325764364763,
+              -2727.814087484735
+            ],
+            [
+              -10067.60148518911,
+              -2740.969838565656
+            ],
+            [
+              -10067.18048310599,
+              -2741.7934361907187
+            ],
+            [
+              -10065.349238891431,
+              -2745.376165425515
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -10123.77313913362,
+        -2767.4448716283105,
+        -10065.349238891431,
+        -2715.7116431032637
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-indian-bank",
+      "name": "Indian Bank",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": null,
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Exact plot unverified; do not invent a surveyed position",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today"
+      ],
+      "village": "Uddandarayunipalem / Velagapudi financial precinct",
+      "modelPlacement": "Unlocated review pavilion until current parcel verified",
+      "world": null,
+      "polygons": [],
+      "bounds": null,
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-nabard",
+      "name": "NABARD regional office",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.51383679772056,
+        16.535710365078756
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.51417639718557,
+                16.53578213240385,
+                0,
+                null
+              ],
+              [
+                80.51407399276022,
+                16.535832571349623,
+                0,
+                null
+              ],
+              [
+                80.51401920051578,
+                16.535859559192527,
+                0,
+                null
+              ],
+              [
+                80.51380193242295,
+                16.53596657562155,
+                0,
+                null
+              ],
+              [
+                80.51358466316054,
+                16.536073590910767,
+                0,
+                null
+              ],
+              [
+                80.51355943476412,
+                16.536065710072656,
+                0,
+                null
+              ],
+              [
+                80.51343743586649,
+                16.53583525371766,
+                0,
+                null
+              ],
+              [
+                80.51340889472417,
+                16.53578133870201,
+                0,
+                null
+              ],
+              [
+                80.51338887610676,
+                16.535743522433837,
+                0,
+                null
+              ],
+              [
+                80.51333123144039,
+                16.535634631623854,
+                0,
+                null
+              ],
+              [
+                80.51366230060881,
+                16.535471565497875,
+                0,
+                null
+              ],
+              [
+                80.51393966463634,
+                16.5353349513278,
+                0,
+                null
+              ],
+              [
+                80.51396507182818,
+                16.53538294431314,
+                0,
+                null
+              ],
+              [
+                80.51397707819476,
+                16.535405624811307,
+                0,
+                null
+              ],
+              [
+                80.51399047809517,
+                16.53543093729332,
+                0,
+                null
+              ],
+              [
+                80.51411966056033,
+                16.5356749587424,
+                0,
+                null
+              ],
+              [
+                80.51413930528417,
+                16.535712067170493,
+                0,
+                null
+              ],
+              [
+                80.51414714135034,
+                16.535726868907876,
+                0,
+                null
+              ],
+              [
+                80.51417639718557,
+                16.53578213240385,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          148859
+        ],
+        "plotCodes": [
+          "7-390-2102-0-A041"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -9943.28444715644,
+        -2731.483755805825
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -9907.039084222848,
+              -2739.4169159215508
+            ],
+            [
+              -9917.968682014392,
+              -2744.99243698739
+            ],
+            [
+              -9923.816644070725,
+              -2747.975673142048
+            ],
+            [
+              -9947.005611338876,
+              -2759.805269206287
+            ],
+            [
+              -9970.194703436187,
+              -2771.6347392763187
+            ],
+            [
+              -9972.887323651634,
+              -2770.7635914314324
+            ],
+            [
+              -9985.908234393795,
+              -2745.288945950301
+            ],
+            [
+              -9988.954423121404,
+              -2739.3291801201294
+            ],
+            [
+              -9991.09100497166,
+              -2735.1489698363953
+            ],
+            [
+              -9997.243405281597,
+              -2723.1121797008627
+            ],
+            [
+              -9961.908478692689,
+              -2705.0868501352365
+            ],
+            [
+              -9932.305487880729,
+              -2689.985519775227
+            ],
+            [
+              -9929.593784876679,
+              -2695.290664374769
+            ],
+            [
+              -9928.312348482177,
+              -2697.7977666420147
+            ],
+            [
+              -9926.882180582337,
+              -2700.5958084036934
+            ],
+            [
+              -9913.094569538162,
+              -2727.569939385117
+            ],
+            [
+              -9910.9978932503,
+              -2731.6719050264205
+            ],
+            [
+              -9910.161551938783,
+              -2733.3080890766755
+            ],
+            [
+              -9907.039084222848,
+              -2739.4169159215508
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -9997.243405281597,
+        -2771.6347392763187,
+        -9907.039084222848,
+        -2689.985519775227
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-pnb",
+      "name": "Punjab National Bank",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.5189235520551,
+        16.532638445225178
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://crda.ap.gov.in/crda_norifications/NOT01101315/01~Punjab%20National%20Bank%20to%20Establish%20Administrative%20Office%20in%20Amaravati%20%E2%80%93%20Lease%20Agreement%20Registered.pdf",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.51906666263861,
+                16.532426617261414,
+                0,
+                null
+              ],
+              [
+                80.51914191774604,
+                16.53258054400768,
+                0,
+                null
+              ],
+              [
+                80.51915221452717,
+                16.532601604893678,
+                0,
+                null
+              ],
+              [
+                80.51916916790215,
+                16.532636281326155,
+                0,
+                null
+              ],
+              [
+                80.51909401441173,
+                16.532673301089684,
+                0,
+                null
+              ],
+              [
+                80.51893772947983,
+                16.532750284542185,
+                0,
+                null
+              ],
+              [
+                80.51891203243238,
+                16.53276294235155,
+                0,
+                null
+              ],
+              [
+                80.51883860249285,
+                16.532799112646135,
+                0,
+                null
+              ],
+              [
+                80.51875161229725,
+                16.532841961811183,
+                0,
+                null
+              ],
+              [
+                80.51873199042146,
+                16.532801812894213,
+                0,
+                null
+              ],
+              [
+                80.51867649741236,
+                16.53268826396048,
+                0,
+                null
+              ],
+              [
+                80.51865216964718,
+                16.53263848505161,
+                0,
+                null
+              ],
+              [
+                80.51862224551415,
+                16.532577255315264,
+                0,
+                null
+              ],
+              [
+                80.51903976126471,
+                16.53237159396502,
+                0,
+                null
+              ],
+              [
+                80.51906666263861,
+                16.532426617261414,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          141666
+        ],
+        "plotCodes": [
+          "7-391-2103-0-A063"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -9400.376474656263,
+        -2391.9137351912614
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -9385.102319148473,
+              -2368.4982720768426
+            ],
+            [
+              -9377.070361025553,
+              -2385.5133346089415
+            ],
+            [
+              -9375.971388243019,
+              -2387.8414049472417
+            ],
+            [
+              -9374.16195892272,
+              -2391.6745377932994
+            ],
+            [
+              -9382.183071487545,
+              -2395.7667024537327
+            ],
+            [
+              -9398.863321787101,
+              -2404.276453293262
+            ],
+            [
+              -9401.605961004918,
+              -2405.675647540382
+            ],
+            [
+              -9409.4431194307,
+              -2409.6739119038352
+            ],
+            [
+              -9418.727560473742,
+              -2414.410458608258
+            ],
+            [
+              -9420.821798194516,
+              -2409.972397326429
+            ],
+            [
+              -9426.744552681357,
+              -2397.4206981915895
+            ],
+            [
+              -9429.341048756827,
+              -2391.918137605047
+            ],
+            [
+              -9432.534843723963,
+              -2385.149802549356
+            ],
+            [
+              -9387.973495816543,
+              -2362.4159968934678
+            ],
+            [
+              -9385.102319148473,
+              -2368.4982720768426
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -9432.534843723963,
+        -2414.410458608258,
+        -9374.16195892272,
+        -2362.4159968934678
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-iob",
+      "name": "Indian Overseas Bank",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.51453259340701,
+        16.535454026828667
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.51479683632033,
+                16.53547653214096,
+                0,
+                null
+              ],
+              [
+                80.51476180052713,
+                16.53549378879473,
+                0,
+                null
+              ],
+              [
+                80.51467881204982,
+                16.535534665814094,
+                0,
+                null
+              ],
+              [
+                80.51450854594509,
+                16.535618531386447,
+                0,
+                null
+              ],
+              [
+                80.5144866289327,
+                16.535629242141525,
+                0,
+                null
+              ],
+              [
+                80.51444843805889,
+                16.535557141379055,
+                0,
+                null
+              ],
+              [
+                80.5144477282306,
+                16.535555800950736,
+                0,
+                null
+              ],
+              [
+                80.51443083038446,
+                16.53552389856603,
+                0,
+                null
+              ],
+              [
+                80.51441322177875,
+                16.535490655749395,
+                0,
+                null
+              ],
+              [
+                80.51435204689962,
+                16.53537516164107,
+                0,
+                null
+              ],
+              [
+                80.51430095797481,
+                16.535278710478387,
+                0,
+                null
+              ],
+              [
+                80.51442152625367,
+                16.535219584954618,
+                0,
+                null
+              ],
+              [
+                80.51461209802201,
+                16.535126129463354,
+                0,
+                null
+              ],
+              [
+                80.51479683632033,
+                16.53547653214096,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          137243
+        ],
+        "plotCodes": [
+          "7-390-2102-0-A105"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -9869.022353773646,
+        -2703.1481256409284
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -9840.819776082291,
+              -2705.635862861978
+            ],
+            [
+              -9844.559137215558,
+              -2707.543413369708
+            ],
+            [
+              -9853.416475901502,
+              -2712.061959090015
+            ],
+            [
+              -9871.58893315538,
+              -2721.3324594579603
+            ],
+            [
+              -9873.928130210572,
+              -2722.51642632423
+            ],
+            [
+              -9878.004232279616,
+              -2714.546408040821
+            ],
+            [
+              -9878.079992068611,
+              -2714.3982370943886
+            ],
+            [
+              -9879.88349481132,
+              -2710.871747489041
+            ],
+            [
+              -9881.76285673677,
+              -2707.1970865382605
+            ],
+            [
+              -9888.292035740755,
+              -2694.4303678040137
+            ],
+            [
+              -9893.74474345172,
+              -2683.768656281001
+            ],
+            [
+              -9880.87652227994,
+              -2677.2329208835304
+            ],
+            [
+              -9860.536846808649,
+              -2666.9023508792143
+            ],
+            [
+              -9840.819776082291,
+              -2705.635862861978
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -9893.74474345172,
+        -2722.51642632423,
+        -9840.819776082291,
+        -2666.9023508792143
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-idbi",
+      "name": "IDBI Bank",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.51901285065891,
+        16.53295811662262
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.51893772947983,
+                16.532750284542185,
+                0,
+                null
+              ],
+              [
+                80.51909401441173,
+                16.532673301089684,
+                0,
+                null
+              ],
+              [
+                80.51916916790215,
+                16.532636281326155,
+                0,
+                null
+              ],
+              [
+                80.51929853547959,
+                16.532900986598293,
+                0,
+                null
+              ],
+              [
+                80.51928019840852,
+                16.532910019311775,
+                0,
+                null
+              ],
+              [
+                80.5192479464421,
+                16.532925905506346,
+                0,
+                null
+              ],
+              [
+                80.51923582087241,
+                16.53293187812386,
+                0,
+                null
+              ],
+              [
+                80.51917316254149,
+                16.532962742640578,
+                0,
+                null
+              ],
+              [
+                80.519127792263,
+                16.53298509180519,
+                0,
+                null
+              ],
+              [
+                80.51910841742306,
+                16.532994635566656,
+                0,
+                null
+              ],
+              [
+                80.51908490001088,
+                16.533006219983246,
+                0,
+                null
+              ],
+              [
+                80.51906889458348,
+                16.53301410368145,
+                0,
+                null
+              ],
+              [
+                80.51906593989291,
+                16.533015559495237,
+                0,
+                null
+              ],
+              [
+                80.51904323128623,
+                16.533026745312352,
+                0,
+                null
+              ],
+              [
+                80.51902003757763,
+                16.533038170464796,
+                0,
+                null
+              ],
+              [
+                80.51900056889866,
+                16.53304776010213,
+                0,
+                null
+              ],
+              [
+                80.51897564872495,
+                16.533060034617616,
+                0,
+                null
+              ],
+              [
+                80.51897015219079,
+                16.533062742896888,
+                0,
+                null
+              ],
+              [
+                80.51895705640754,
+                16.533069193269274,
+                0,
+                null
+              ],
+              [
+                80.51894014832816,
+                16.533077522341628,
+                0,
+                null
+              ],
+              [
+                80.51893303886585,
+                16.533081024203092,
+                0,
+                null
+              ],
+              [
+                80.51890871919107,
+                16.53309300359257,
+                0,
+                null
+              ],
+              [
+                80.5188983134973,
+                16.533098128615272,
+                0,
+                null
+              ],
+              [
+                80.51889119183272,
+                16.533101637678914,
+                0,
+                null
+              ],
+              [
+                80.5188809794273,
+                16.533106667325562,
+                0,
+                null
+              ],
+              [
+                80.5188322407194,
+                16.533006939413728,
+                0,
+                null
+              ],
+              [
+                80.51881454706505,
+                16.53297073444573,
+                0,
+                null
+              ],
+              [
+                80.51875161229725,
+                16.532841961811183,
+                0,
+                null
+              ],
+              [
+                80.51883860249285,
+                16.532799112646135,
+                0,
+                null
+              ],
+              [
+                80.51891203243238,
+                16.53276294235155,
+                0,
+                null
+              ],
+              [
+                80.51893772947983,
+                16.532750284542185,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          136440
+        ],
+        "plotCodes": [
+          "7-391-2103-0-A062"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -9390.84565780259,
+        -2427.2502114644803
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -9398.863321787101,
+              -2404.276453293262
+            ],
+            [
+              -9382.183071487545,
+              -2395.7667024537327
+            ],
+            [
+              -9374.16195892272,
+              -2391.6745377932994
+            ],
+            [
+              -9360.354590892359,
+              -2420.935058575343
+            ],
+            [
+              -9362.311701737653,
+              -2421.933534723651
+            ],
+            [
+              -9365.753945759056,
+              -2423.6895946715713
+            ],
+            [
+              -9367.048104671896,
+              -2424.3498078117045
+            ],
+            [
+              -9373.735612100392,
+              -2427.7615714895614
+            ],
+            [
+              -9378.57797017083,
+              -2430.2320481459033
+            ],
+            [
+              -9380.64584182013,
+              -2431.287015538208
+            ],
+            [
+              -9383.155849129742,
+              -2432.5675569481145
+            ],
+            [
+              -9384.864104249995,
+              -2433.439020947442
+            ],
+            [
+              -9385.179457609413,
+              -2433.5999466035387
+            ],
+            [
+              -9387.603141317997,
+              -2434.8364268274568
+            ],
+            [
+              -9390.078599828985,
+              -2436.099363178581
+            ],
+            [
+              -9392.156486892594,
+              -2437.1594016893823
+            ],
+            [
+              -9394.816210578085,
+              -2438.516226631379
+            ],
+            [
+              -9395.402854244954,
+              -2438.8155998221014
+            ],
+            [
+              -9396.800563798524,
+              -2439.528623985601
+            ],
+            [
+              -9398.60515873191,
+              -2440.4493196436656
+            ],
+            [
+              -9399.363949801878,
+              -2440.836415409887
+            ],
+            [
+              -9401.959582391488,
+              -2442.1606171226563
+            ],
+            [
+              -9403.070179392329,
+              -2442.727137132258
+            ],
+            [
+              -9403.8302728083,
+              -2443.1150290272813
+            ],
+            [
+              -9404.920240194302,
+              -2443.671006167708
+            ],
+            [
+              -9410.122109862488,
+              -2432.64708279353
+            ],
+            [
+              -9412.010549008788,
+              -2428.6449856310496
+            ],
+            [
+              -9418.727560473742,
+              -2414.410458608258
+            ],
+            [
+              -9409.4431194307,
+              -2409.6739119038352
+            ],
+            [
+              -9401.605961004918,
+              -2405.675647540382
+            ],
+            [
+              -9398.863321787101,
+              -2404.276453293262
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -9418.727560473742,
+        -2443.671006167708,
+        -9360.354590892359,
+        -2391.6745377932994
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-lic",
+      "name": "Life Insurance Corporation",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.51378096092665,
+        16.535187510160107
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.51393966463634,
+                16.5353349513278,
+                0,
+                null
+              ],
+              [
+                80.51366230060881,
+                16.535471565497875,
+                0,
+                null
+              ],
+              [
+                80.51347283646112,
+                16.53511366508891,
+                0,
+                null
+              ],
+              [
+                80.51374506562986,
+                16.534979580247928,
+                0,
+                null
+              ],
+              [
+                80.51374516602976,
+                16.534979530763597,
+                0,
+                null
+              ],
+              [
+                80.51377676194811,
+                16.5349639684378,
+                0,
+                null
+              ],
+              [
+                80.51396622746284,
+                16.53532186858915,
+                0,
+                null
+              ],
+              [
+                80.51393966463634,
+                16.5353349513278,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          137239
+        ],
+        "plotCodes": [
+          "7-390-2102-0-A035"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -9949.243893706476,
+        -2673.6873730982775
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -9932.305487880729,
+              -2689.985519775227
+            ],
+            [
+              -9961.908478692689,
+              -2705.0868501352365
+            ],
+            [
+              -9982.129938099164,
+              -2665.5245389283073
+            ],
+            [
+              -9953.074989434894,
+              -2650.7028006060236
+            ],
+            [
+              -9953.064273779388,
+              -2650.6973306080417
+            ],
+            [
+              -9949.692049598856,
+              -2648.9770711145493
+            ],
+            [
+              -9929.470444288387,
+              -2688.5393538447856
+            ],
+            [
+              -9932.305487880729,
+              -2689.985519775227
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -9982.129938099164,
+        -2705.0868501352365,
+        -9929.470444288387,
+        -2648.9770711145493
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    },
+    {
+      "id": "financial-new-india-assurance",
+      "name": "New India Assurance",
+      "status": "foundation-announced",
+      "modelKind": "financial-office",
+      "coordinates": [
+        80.51410864936447,
+        16.535122798588777
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
+      "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
+      "designCertainty": "Building/programme confirmed; facade not verified",
+      "sources": [
+        "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+        "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+      ],
+      "village": "Uddandarayunipalem",
+      "locationCertainty": "verified-project-parcel",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.5142701538599,
+                16.535172170319253,
+                0,
+                null
+              ],
+              [
+                80.51422004872,
+                16.535196849547923,
+                0,
+                null
+              ],
+              [
+                80.51417651178303,
+                16.535218293384307,
+                0,
+                null
+              ],
+              [
+                80.51396622746284,
+                16.53532186858915,
+                0,
+                null
+              ],
+              [
+                80.51377676194811,
+                16.5349639684378,
+                0,
+                null
+              ],
+              [
+                80.51408068791751,
+                16.534814269523743,
+                0,
+                null
+              ],
+              [
+                80.5142701538599,
+                16.535172170319253,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          137236
+        ],
+        "plotCodes": [
+          "7-390-2102-0-A043"
+        ],
+        "meaning": "Official parcel, not building footprints",
+        "checkedDate": "2026-12-01"
+      },
+      "world": [
+        -9914.269791619206,
+        -2666.534156003468
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -9897.032458657277,
+              -2671.9917070903252
+            ],
+            [
+              -9902.38016725911,
+              -2674.719749027458
+            ],
+            [
+              -9907.026853264635,
+              -2677.090150701434
+            ],
+            [
+              -9929.470444288387,
+              -2688.5393538447856
+            ],
+            [
+              -9949.692049598856,
+              -2648.9770711145493
+            ],
+            [
+              -9917.254109610429,
+              -2632.429353154612
+            ],
+            [
+              -9897.032458657277,
+              -2671.9917070903252
+            ]
+          ]
+        ]
+      ],
+      "bounds": [
+        -9949.692049598856,
+        -2688.5393538447856,
+        -9897.032458657277,
+        -2632.429353154612
+      ],
+      "modelStatus": "Completed design study; unpublished elevations interpreted"
+    }
+  ],
+  "inventoryCoverage": [
+    {
+      "number": 1,
+      "name": "Greenfield Capital City",
+      "coverage": "Infrastructure programme, not an individual building",
+      "catalogIds": []
+    },
+    {
+      "number": 2,
+      "name": "Interim Government Complex",
+      "coverage": "Existing operational campus",
+      "catalogIds": [
+        "interim-government"
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Group-D staff housing",
+      "coverage": "Mapped housing parcel",
+      "catalogIds": [
+        "agc-h-03b"
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Legislative Assembly",
+      "coverage": "Mapped permanent Assembly parcel",
+      "catalogIds": [
+        "agc-e-01b"
+      ]
+    },
+    {
+      "number": 5,
+      "name": "MLA / MLC housing",
+      "coverage": "Mapped parcel groups",
+      "catalogIds": [
+        "agc-d-16b",
+        "agc-d-11b"
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Gazetted Officers Type I/II housing",
+      "coverage": "Mapped parcel groups",
+      "catalogIds": [
+        "agc-h-22c",
+        "agc-h-17a"
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Secretariat staff housing",
+      "coverage": "NGO parcels; package mapping not fully disambiguated",
+      "catalogIds": [
+        "agc-g-04a",
+        "agc-g-05c",
+        "agc-g-07a",
+        "agc-g-08a",
+        "agc-g-09c",
+        "agc-g-10b"
+      ]
+    },
+    {
+      "number": 8,
+      "name": "AIS officers housing",
+      "coverage": "Mapped parcel",
+      "catalogIds": [
+        "agc-d-05c"
+      ]
+    },
+    {
+      "number": 9,
+      "name": "High Court",
+      "coverage": "New permanent and existing operational court must remain distinct",
+      "catalogIds": [
+        "agc-f-01",
+        "high-court-existing"
+      ]
+    },
+    {
+      "number": 10,
+      "name": "HOD staff housing",
+      "coverage": "NGO parcels; do not duplicate full package if already represented",
+      "catalogIds": [
+        "agc-g-04a",
+        "agc-g-05c",
+        "agc-g-07a",
+        "agc-g-08a",
+        "agc-g-09c",
+        "agc-g-10b"
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Infrastructure Sector Office Complex",
+      "coverage": "Secretariat/HoD tower programme; precise package-to-tower association uncertain",
+      "catalogIds": [
+        "agc-e-11",
+        "agc-e-12"
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Industry Sector Office Complex",
+      "coverage": "Secretariat/HoD tower programme; avoid duplicate towers",
+      "catalogIds": [
+        "agc-e-11",
+        "agc-e-12"
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Service Sector Office Complex",
+      "coverage": "Secretariat/HoD tower programme; avoid duplicate towers",
+      "catalogIds": [
+        "agc-e-11",
+        "agc-e-12"
+      ]
+    },
+    {
+      "number": 14,
+      "name": "CM Office Complex",
+      "coverage": "GAD/Secretariat programme; fifth tall tower",
+      "catalogIds": [
+        "agc-e-11",
+        "agc-e-12"
+      ]
+    },
+    {
+      "number": 15,
+      "name": "HappyNest",
+      "coverage": "Twelve towers mapped within EC parcel",
+      "catalogIds": [
+        "happynest"
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Project office and Judicial complex",
+      "coverage": "Operational CRDA HQ and operating court",
+      "catalogIds": [
+        "crda-headquarters",
+        "high-court-existing"
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Bungalows for judges/ministers/AIS secretaries",
+      "coverage": "Existing bungalow footprints plus mapped housing parcels.194 programme units is not194 verified individual locations.",
+      "catalogIds": [
+        "agc-f-11",
+        "agc-d-08"
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Governor residence/camp office",
+      "coverage": "Confirmed programme, unlocated final building",
+      "catalogIds": [
+        "governor-complex"
+      ]
+    }
+  ]
+}

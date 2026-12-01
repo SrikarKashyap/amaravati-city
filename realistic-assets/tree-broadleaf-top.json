@@ -1,0 +1,20 @@
+{
+  "source": "https://polyhaven.com/a/island_tree_01",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "sourceGeometry": "Original full foliage, 1,599,403 triangles",
+  "view": "Orthographic top down along Blender -Z / glTF -Y",
+  "imageSize": [
+    438,
+    438
+  ],
+  "alphaCroppedSquare": true,
+  "paddingPx": 2,
+  "anchor": "Image center is source tree world origin; no horizontal offset",
+  "textureFootprintWidthM": 11.9765625,
+  "visibleCanopyWidthM": 11.62109375,
+  "visibleCanopyDepthM": 11.83984375,
+  "treeHeightM": 16,
+  "bytes": 82486,
+  "sha256": "8d938ff666199b6c7ccdf20e06db26c590eb48ee557a9d13d900c3c47eb933b2"
+}

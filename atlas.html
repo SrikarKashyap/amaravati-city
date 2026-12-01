@@ -1,0 +1,32 @@
+<!doctype html>
+
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#214e43"><title>Amaravati — A Capital Taking Shape</title><link rel="stylesheet" href="./app.css?v=core-studies-3"><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script></head>
+
+<body>
+
+<main id="map" aria-label="Amaravati interactive 3D construction map"></main><div id="labels" aria-label="Map labels"></div>
+
+<header><div class="brand"><span class="brand-mark" aria-hidden="true">A</span><div><h1>Amaravati</h1><p>A capital taking shape</p></div></div><div class="header-actions"><a class="completed-link" href="./realistic.html">Explore the city</a><button id="projects-open" aria-expanded="false">Projects <span id="project-count"></span></button><button id="overview">City overview</button><button id="activity" aria-pressed="true">Pause activity</button><button id="about-open" aria-label="About the map">About</button></div></header>
+
+<section id="searchbox"><label class="sr-only" for="search">Find a building, campus or planned city</label><input type="search" id="search" placeholder="Find a building, campus or city…" autocomplete="off" aria-controls="search-results"><div id="search-results" hidden></div></section>
+
+<nav id="core-tour" aria-label="Government core studies"><button data-core="agc-e-01b">Assembly</button><button data-core="agc-f-01">High Court</button><button data-core="agc-e-11">Secretariat</button></nav>
+
+<aside id="catalog" hidden aria-label="Project inventory"><div class="panel-heading"><div><small>THE CAPITAL, TODAY</small><h2>Buildings & places</h2></div><button id="catalog-close" aria-label="Close project inventory">×</button></div><div class="catalog-tabs" role="group" aria-label="Inventory filter"><button data-filter="all" aria-pressed="true">All</button><button data-filter="construction">Building</button><button data-filter="operational">Existing</button><button data-filter="planned">Planned</button></div><p id="catalog-summary" class="secondary"></p><div id="catalog-list"></div></aside>
+
+<aside id="details" hidden aria-label="Selected building"><div class="detail-header"><span id="detail-status" class="status-tag"></span><button id="details-close" aria-label="Close building details">×</button></div><h2 id="detail-name"></h2><p id="detail-description"></p><div id="detail-facts"></div><section id="design-section"><div class="section-caption"><h3 id="design-title">Architecture</h3><span id="design-year"></span></div><button id="design-zoom" aria-label="Enlarge building image"><img id="design-image" alt=""><span>View image</span></button><p id="design-caption" class="secondary"></p></section><section id="site-photo-section" hidden><h3>On site</h3><button id="site-photo-zoom" aria-label="Enlarge site image"><img id="site-photo" alt=""></button></section><div id="detail-sources"></div><p id="detail-precision" class="precision-note"></p><button id="detail-locate">Focus on site</button></aside>
+
+<section id="map-legend" aria-label="Map legend"><div class="legend-label"><span class="key construction"></span>Under construction</div><div class="legend-label"><span class="key operational"></span>Existing campus / building</div><div class="legend-label"><span class="key planned"></span>Planned city theme</div><button id="legend-expand">Map information</button><div id="legend-more" hidden><p>Select a place to explore its buildings and surroundings. Use the view controls to zoom, rotate and return to the government core.</p></div></section>
+
+<div id="load-status" role="status">Opening Amaravati…</div>
+
+<nav id="camera-tools" aria-label="Map view controls"><button id="north-up" aria-label="Reset map to north up" title="North is up. Click to reset orientation."><svg id="north-arrow" viewBox="0 0 44 54" aria-hidden="true"><text x="22" y="12" text-anchor="middle">N</text><path d="M22 18 12 44 22 39Z" fill="#245547"/><path d="M22 18 32 44 22 39Z" fill="#b8c7c0"/></svg></button><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button><button id="rotate" aria-label="Rotate map a quarter turn">Rotate</button><button id="reset-view">Government core</button></nav>
+
+<footer><span>Amaravati</span><button id="credits-open">Credits</button><span id="map-scale"></span></footer>
+
+<dialog id="image-dialog"><div class="dialog-heading"><h2 id="image-title"></h2><button id="image-close" aria-label="Close image">×</button></div><img id="image-large" alt=""><p id="image-credit"></p><a id="image-source" target="_blank" rel="noopener">View original image</a></dialog>
+
+<dialog id="about-dialog"><div class="dialog-heading"><h2>Explore Amaravati</h2><button id="about-close" aria-label="Close map information">×</button></div><p>Discover the capital’s landmarks, neighbourhoods, campuses and city districts.</p><p>Choose a place on the map, browse the project list or enter the city to explore on foot.</p><div id="about-coverage"></div><a href="./credits.html">Credits</a></dialog>
+
+<noscript>This map needs JavaScript and WebGL.</noscript><script type="module" src="./app.js?v=590f05e708"></script></body></html>
+
