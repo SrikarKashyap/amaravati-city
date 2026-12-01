@@ -1,4 +1,5 @@
-import {getRenderProfile} from './realistic/profile.js?v=3dacf625a7';
+import {unpackTerrain} from './realistic/packed-terrain.js?v=a8c2c0664e';
+import {getRenderProfile} from './realistic/profile.js?v=4b98dece23';
 import {placeType,placeDescription,statusLabel,placeName,imageCredit} from './place-copy.js?v=af99eae557';
 
 import * as T from 'three';
@@ -44,7 +45,7 @@ async function main(){
 
  const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.95,side:T.DoubleSide});const facadePalette=['#d4d7ce','#bfcfc6','#c6d3d9','#e0ddd0','#c7cebf','#c2ccbd','#d6cccb','#c0c8ca'];const facadeMaterials=facadePalette.map(mat);const materials=[...facadeMaterials,mat('#c5c8bd'),mat('#555c5d'),mat('#8da46f'),mat('#d2d0bd'),mat('#4c90b1')];const roads=createRoadMaterials();for(let i=13;i<32;i++)materials[i]=roads[i-13]||materials[11];const context=contextMaterials();for(let i=0;i<context.length;i++)materials[32+i]=context[i];
 
- const headerLength=new DataView(terrainBytes.buffer,terrainBytes.byteOffset).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(terrainBytes.subarray(4,4+headerLength))),floats=new Float32Array(terrainBytes.buffer,terrainBytes.byteOffset+4+headerLength),buffer=new T.InterleavedBuffer(floats,6),groundGeo=new T.BufferGeometry();groundGeo.setAttribute('position',new T.InterleavedBufferAttribute(buffer,3,0));groundGeo.setAttribute('normal',new T.InterleavedBufferAttribute(buffer,3,3));for(const[m,start,count]of head.groups)groundGeo.addGroup(start,count,m);groundGeo.computeBoundingSphere();const groundMesh=chunkTerrain(groundGeo,materials);scene.add(groundMesh);const terrainOverview=new T.Mesh(groundGeo,materials);terrainOverview.visible=false;scene.add(terrainOverview);
+ const groundMesh=unpackTerrain(terrainBytes,materials)||(()=>{const headerLength=new DataView(terrainBytes.buffer,terrainBytes.byteOffset).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(terrainBytes.subarray(4,4+headerLength))),floats=new Float32Array(terrainBytes.buffer,terrainBytes.byteOffset+4+headerLength),buffer=new T.InterleavedBuffer(floats,6),groundGeo=new T.BufferGeometry();groundGeo.setAttribute('position',new T.InterleavedBufferAttribute(buffer,3,0));groundGeo.setAttribute('normal',new T.InterleavedBufferAttribute(buffer,3,3));for(const[m,start,count]of head.groups)groundGeo.addGroup(start,count,m);groundGeo.computeBoundingSphere();return chunkTerrain(groundGeo,materials);})();scene.add(groundMesh);const terrainOverview=groundMesh.clone();terrainOverview.visible=false;scene.add(terrainOverview);
 
  const back=new T.Mesh(new T.PlaneGeometry(140000,140000),mat('#d9dfcd'));back.rotation.x=-Math.PI/2;back.position.y=-7;scene.add(back);
 

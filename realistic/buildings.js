@@ -3,7 +3,7 @@ import {mergeGeometries} from 'three/addons/BufferGeometryUtils.js';
 const PI=Math.PI;
 export function buildCompletedCity(scene,city,sites,m,additions=[],{mobile=false}={}){
  const root=new T.Group();root.name='Completed Amaravati architecture';scene.add(root);
- const models=[],colliders=[],grounds=[],canopy=[],interiors=[];let buildingCount=0;
+ const models=[],colliders=[],grounds=[],publicSpaces=[],canopy=[],interiors=[];let buildingCount=0;
  const defaultStyle='Interpretive geometry; final elevations not verified';
  function batch(name,site,x,z){
   const group=new T.Group();group.name=name;group.position.set(x,city.ground(x,z)||0,z);root.add(group);const bins=new Map();
@@ -82,11 +82,11 @@ export function buildCompletedCity(scene,city,sites,m,additions=[],{mobile=false
   for(let i=0;i<64;i++){const a=i/64*2*PI,xx=187*Math.cos(a),zz=187*Math.sin(a);b.cylinder(xx,.1,zz,.1,2.2,m.dark,.1,8);b.cylinder(xx,2.3,zz,.17,.18,m.lamp,.17,8)}
   const group=b.finish();interiors.push({group,x,z,kind:'assembly'});register(site,group,{height:250,entrance:[x,z-207],radius:195,design:'Published Foster + Partners trumpet canopy; 250 m spire. Chamber layout and details interpreted.',water:{x,z,r:181,inner:113},canopy:true});
  }
- function court(site){const[x,z]=site.world,b=batch(site.name,site,x,z);platform(b,228,228);buildingCount++;
+ function court(site){const courtGlass=m.glass.clone();courtGlass.map=null;courtGlass.color.set(0x718f94);courtGlass.roughness=.18;const[x,z]=site.world,b=batch(site.name,site,x,z);platform(b,228,228);buildingCount++;publicSpaces.push({x,z:z-160,w:232,d:114,noTrees:true});
   const R=y=>y<7?111:114*Math.sqrt(Math.max(.04,1-(y-7)/33));
   const perimeter=(r,a)=>{const f=1/Math.pow(Math.cos(a)**4+Math.sin(a)**4,.25);return[r*f*Math.cos(a),r*f*Math.sin(a)]};
   const lift=(xx,zz,y)=>9*Math.exp(-xx*xx/(2*30*30))*Math.pow(T.MathUtils.clamp(-zz/105,0,1),8)*Math.exp(-Math.max(0,y-7)/15);
-  const skin=[],skinIndices=[],rows=76,N=192;for(let j=0;j<=rows;j++){const y=j/rows*38;for(let i=0;i<N;i++){const[xx,zz]=perimeter(R(y),i/N*2*PI);skin.push(xx,y+lift(xx,zz,y),zz)}}for(let j=0;j<rows;j++)for(let i=0;i<N;i++){const a=j*N+i,c=j*N+(i+1)%N,e=(j+1)*N+i,d=(j+1)*N+(i+1)%N;skinIndices.push(a,e,c,c,e,d)}const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(skin,3));sg.setIndex(skinIndices);sg.computeVertexNormals();b.add(sg,m.glass);
+  const skin=[],skinIndices=[],rows=76,N=192;for(let j=0;j<=rows;j++){const y=j/rows*38;for(let i=0;i<N;i++){const[xx,zz]=perimeter(R(y),i/N*2*PI);skin.push(xx,y+lift(xx,zz,y),zz)}}for(let j=0;j<rows;j++)for(let i=0;i<N;i++){const a=j*N+i,c=j*N+(i+1)%N,e=(j+1)*N+i,d=(j+1)*N+(i+1)%N;skinIndices.push(a,e,c,c,e,d)}const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(skin,3));sg.setIndex(skinIndices);sg.computeVertexNormals();const lower=sg.clone(),upper=sg.clone(),split=Math.floor(7/38*rows)*N*6;lower.setIndex(skinIndices.slice(0,split));upper.setIndex(skinIndices.slice(split));b.add(lower,courtGlass);b.add(upper,m.ivory);sg.dispose();
   for(let i=0;i<8;i++){const y=.4+i*4.4,shape=new T.Shape();for(let k=0;k<=128;k++){const[xx,zz]=perimeter(R(y)-.5,k/128*2*PI);if(k===0)shape.moveTo(xx,-zz);else shape.lineTo(xx,-zz)}shape.closePath();const hole=new T.Path();hole.absarc(0,0,25,0,2*PI,true);shape.holes.push(hole);const fg=new T.ShapeGeometry(shape);fg.rotateX(-PI/2);fg.translate(0,y,0);b.add(fg,m.ivory);}
   for(let i=0;i<64;i++){const a=i/64*2*PI;for(let j=0;j<8;j++){const y=j*4.4,[xx,zz]=perimeter(R(y)+.15,a),[ex,ez]=perimeter(R(y+4.4)+.15,a);b.beam([xx,y,zz],[ex,y+4.4,ez],.075,m.silver)}}
   // The published stupa form is a layered, rounded-square mound with a central oculus.
@@ -94,21 +94,36 @@ export function buildCompletedCity(scene,city,sites,m,additions=[],{mobile=false
   for(let j=0;j<34;j++){const y=7+j*.92,r=R(y),vs=[],ids=[],n=192;for(const rr of[r+1,r+4])for(let i=0;i<n;i++){const a=i/n*2*PI,f=1/Math.pow(Math.cos(a)**4+Math.sin(a)**4,.25),xx=rr*f*Math.cos(a),zz=rr*f*Math.sin(a);vs.push(xx,y+lift(xx,zz,y),zz);}for(let i=0;i<n;i++)ids.push(i,i+n,(i+1)%n,(i+1)%n,i+n,(i+1)%n+n);const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(vs,3));g.setIndex(ids);g.computeVertexNormals();b.add(g,m.ivory);}
   // The lower fins lift continuously into the entrance, backed by a deep glazed atrium.
   const cv=[],ci=[];for(let j=0;j<=12;j++)for(let i=0;i<=48;i++){const xx=-42+i/48*84,zz=-115+j/12*32,yy=7+lift(xx,zz,7);cv.push(xx,yy,zz);}for(let j=0;j<12;j++)for(let i=0;i<48;i++){const a=j*49+i;ci.push(a,a+49,a+1,a+1,a+49,a+50)}const cg=new T.BufferGeometry();cg.setAttribute('position',new T.Float32BufferAttribute(cv,3));cg.setIndex(ci);cg.computeVertexNormals();b.add(cg,m.ivory);
-  for(let xx=-38;xx<=38;xx+=4){const top=7+lift(xx,-105,7);if(Math.abs(xx)>5)b.box(xx,.3,-99,3.9,top-.3,.14,m.glass);b.box(xx,.3,-99.2,.10,top,.18,m.bronze);b.cylinder(xx,0,-89,.16,Math.min(top,13),m.ivory,.16,12);}
+  for(let xx=-38;xx<=38;xx+=4){const top=7+lift(xx,-105,7);if(Math.abs(xx)>5)b.box(xx,.3,-99,3.9,top-.3,.14,courtGlass);b.box(xx,.3,-99.2,.10,top,.18,m.bronze);b.cylinder(xx,0,-89,.16,Math.min(top,13),m.ivory,.16,12);}
+  for(let y=3.6;y<14;y+=3.6)b.box(0,y,-99.25,76,.13,.15,m.bronze);
+  for(const side of[-1,1]){b.box(side*2.1,.2,-99.4,3.9,3.1,.12,courtGlass);b.box(side*.18,1.1,-99.55,.045,1.2,.08,m.silver);}
   for(const side of[-1,1]){b.box(side*43,0,-163,57,.22,72,m.stone);b.box(side*43,.23,-163,53,.03,68,m.water);b.collider(side*43,-163,53,68);for(const edge of[-1,1])b.box(side*43+edge*28.2,.18,-163,.2,.2,72,m.concrete);}
   b.box(0,.07,-160,19,.12,105,m.stone);b.floor(0,-160,19,105,.2);
-  const skylight=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;skylight.push(new T.Vector3(27*Math.cos(a),34.5,20*Math.sin(a)));}b.add(new T.TubeGeometry(new T.CatmullRomCurve3(skylight),128,.18,6,false),m.bronze);const lens=new T.SphereGeometry(1,48,16,0,Math.PI*2,Math.PI/2,Math.PI/3);lens.scale(26,3.5,19);lens.translate(0,37.5,0);b.add(lens,m.glass);
+  const skylight=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;skylight.push(new T.Vector3(27*Math.cos(a),34.5,20*Math.sin(a)));}b.add(new T.TubeGeometry(new T.CatmullRomCurve3(skylight),128,.18,6,false),m.bronze);const lens=new T.SphereGeometry(1,48,16,0,Math.PI*2,Math.PI/2,Math.PI/3);lens.scale(26,3.5,19);lens.translate(0,37.5,0);b.add(lens,courtGlass);
   for(const s of[-1,1])for(let k=0;k<16;k++)b.box(0,k*.18,s*(113-k*.35),34,.2,1,m.stone);
   for(let i=-3;i<=3;i++)b.box(i*8,.5,-105,.35,8,.35,m.ivory);b.collider(-63,0,84,210);b.collider(63,0,84,210);b.collider(0,35,42,140);b.finish();register(site,b.group,{height:40,entrance:[x,z-208],radius:155,design:'Published stupa-inspired scheme with facade fins sweeping into a lifted entrance arch, deep glazed atrium, rooflight depression and reflecting forecourt. Current final revision unverified; concealed details interpreted.'});}
  function offices(site){const[x,z]=site.world,b=batch(site.name,site,x,z);const n=site.id==='agc-e-11'?2:3;platform(b,130,site.bounds[3]-site.bounds[1]-12,true);for(let i=0;i<n;i++){const dz=(i-(n-1)/2)*(n===2?168:133),h=site.id==='agc-e-12'&&i===0?220:178;tower(b,0,dz,48,54,h,true);b.box(0,0,dz-32,18,5,10,m.glass);b.box(0,4.7,dz-36,23,.4,13,m.ivory);b.box(39,.18,dz,5,.08,100,m.stone);b.box(49,.12,dz,8,.08,64,m.water);for(let sx=-1;sx<=1;sx+=2){b.box(sx*35,.16,dz+35,14,.45,3,m.concrete);b.box(sx*35,.61,dz+35,13.5,.1,2.5,m.wood);}}b.finish();register(site,b.group,{height:220,entrance:[x+62,z],radius:240,design:'Five published diagrid Secretariat/HoD towers, with articulated curtain walls, entrance canopies and landscaped podiums. Four 178 m and GAD 220 m are consultant design values; tower identities within parcels interpreted.'});}
- function apartment(b,x,z,w,d,h){
-  b.box(x,0,z,w,h,d,m.concrete);b.box(x,0,z,w*.14,h+.6,d+1,m.ivory);
+ const housingWall=mobile?m.concrete.clone():m.concrete;
+ if(mobile){housingWall.onBeforeCompile=shader=>{shader.vertexShader='varying vec3 vHousingP;varying vec3 vHousingN;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvHousingP=position;vHousingN=normal;');shader.fragmentShader='varying vec3 vHousingP;varying vec3 vHousingN;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nif(abs(vHousingN.y)<.5){float u=abs(vHousingN.x)>.5?vHousingP.z:vHousingP.x;float px=mod(u,5.),py=mod(vHousingP.y,3.2);float pane=step(1.,px)*step(px,3.2)*step(.8,py)*step(py,2.6);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.18,.27,.29),pane);}');};housingWall.customProgramCacheKey=()=> 'phone-housing-facades';}
+ function apartment(b,x,z,w,d,h,compound=false){
+  if(compound){b.box(x,0,z,w*.20,h,d,housingWall);for(const r of[-1,0,1])b.box(x,0,z+r*d*.36,w,h,d*.26,housingWall);}else b.box(x,0,z,w,h,d,housingWall);b.box(x,0,z,w*.14,h+.6,d+1,m.ivory);
   for(let y=3;y<h-1;y+=3.2)for(const s of[-1,1])for(let xx=-w/2+3;xx<w/2-1;xx+=5.4){b.box(x+xx,y,z+s*(d/2+.1),2.3,1.8,.15,m.glass);b.box(x+xx,y-.2,z+s*(d/2+1.1),3.4,.18,2.1,m.ivory);b.box(x+xx,y,z+s*(d/2+2),3.4,.9,.08,m.silver)}
-  b.box(x,h,z,w+1,1,d+1,m.ivory);b.box(x,h+1,z,w*.4,2.5,d*.4,m.dark);b.collider(x,z,w,d);buildingCount++;
+  if(!mobile)for(const side of[-1,1])for(let y=3;y<h-1;y+=3.2)for(let zz=-d/2+3;zz<d/2-1;zz+=5){b.box(x+side*(w/2+.1),y,z+zz,.14,1.8,2.2,m.glass);b.box(x+side*(w/2+.3),y-1,z+zz,.65,.13,3.2,m.ivory);}
+  if(compound){for(const r of[-1,0,1])b.box(x,h,z+r*d*.36,w+1,.7,d*.26+.6,m.ivory);b.box(x,h,z,w*.22,.7,d,m.ivory);for(const side of[-1,1])b.box(x+side*w*.35,0,z,w*.065,h+2.8,d*.8,m.ivory);}else b.box(x,h,z,w+1,1,d+1,m.ivory);b.box(x,h+1,z,w*.4,2.5,d*.4,m.dark);
+  for(const side of[-1,1]){b.box(x+side*w*.36,h+1,z,3,1.1,4,m.silver);b.box(x+side*w*.32,.1,z-d/2-2,4,.35,2,m.stone);}b.box(x,3.2,z-d/2-1.5,6,.2,3,m.ivory);b.collider(x,z,w,d);buildingCount++;
  }
  function residential(site){const[x,z]=site.world,b=batch(site.name,site,x,z),w=site.bounds[2]-site.bounds[0],d=site.bounds[3]-site.bounds[1];platform(b,w*.94,d*.94,true);
-  if(site.id==='happynest'){for(let i=0;i<3;i++)for(let j=0;j<4;j++)apartment(b,(i-1)*58,(j-1.5)*67,34,29,61);}
+  if(site.id==='happynest'){
+   // Twelve towers enclose a shared amenity spine, as in the APCRDA site plan.
+   publicSpaces.push({x,z,w:w*.94,d:d*.94});
+   const positions=[[-.17,-.39],[.17,-.39],[-.38,-.25],[.38,-.25],[-.32,-.06],[.32,-.06],[-.32,.14],[.32,.14],[-.38,.33],[.38,.33],[-.17,.41],[.17,.41]];
+   for(const[px,pz]of positions)apartment(b,px*w,pz*d,Math.min(34,w*.17),Math.min(42,d*.13),61,true);
+   b.box(0,0,0,w*.12,8,d*.085,m.concrete);b.box(0,8,0,w*.14,.5,d*.10,m.ivory);b.box(0,0,-d*.14,w*.13,.25,d*.08,m.stone);b.box(0,.27,-d*.14,w*.11,.04,d*.065,m.water);b.collider(0,-d*.14,w*.11,d*.065);b.collider(0,0,w*.12,d*.085);
+   for(const side of[-1,1]){b.box(side*w*.13,.13,0,3,.08,d*.6,m.stone);for(let j=-3;j<=3;j++)b.box(side*w*.13,.2,j*d*.07,.2,.8,.2,m.lamp);}
+   b.box(w*.44,.15,0,w*.065,.04,d*.22,m.seat);for(const edge of[-1,1])b.box(w*.44+edge*w*.027,.2,0,.08,.03,d*.21,m.paint);
+  }
   else if(/principal|judge/i.test(site.name)){for(let i=0;i<4;i++)for(let j=0;j<5;j++){const xx=(i-1.5)*Math.min(62,w/4.4),zz=(j-2)*Math.min(72,d/5.4);b.box(xx,0,zz,21,6.6,23,m.concrete);b.box(xx+5,6.6,zz-3,15,3.3,16,m.ivory);b.box(xx,2,zz-11.6,17,3,.1,m.glass);b.box(xx,0,zz-15,14,.2,8,m.stone);b.box(xx-6,3.4,zz-14,12,.25,6,m.ivory);b.collider(xx,zz,21,23);buildingCount++;}}
+  else if(['agc-d-16b','agc-d-05c','agc-d-11b'].includes(site.id)){for(let i=0;i<2;i++)for(let j=0;j<3;j++)apartment(b,(i-.5)*w*.49,(j-1)*d*.30,Math.min(35,w*.35),Math.min(28,d*.15),42);}
   else {const n=Math.max(2,Math.min(6,Math.floor(d/55))),h=/group d/i.test(site.name)?29:42;for(let i=0;i<n;i++)apartment(b,0,(i-(n-1)/2)*Math.min(60,d/(n+.2)),Math.min(45,w*.65),26,h);}
   b.finish();register(site,b.group,{height:61,entrance:[x+w*.45,z-d*.45],radius:Math.max(w,d)*.55,design:site.id==='happynest'?'12 towers, G+18 floors, documented by APCRDA. Facade and amenity details interpreted.':'Confirmed housing project and official parcel; completed elevations and block counts are representative.'});
  }
@@ -133,9 +148,9 @@ export function buildCompletedCity(scene,city,sites,m,additions=[],{mobile=false
   b.finish();register(site,b.group,{height:site.id==='central-offices-c8-c9'?60:site.id==='central-residential-gpra'?55:site.id==='governor-complex'?10:30,entrance:[x,Math.max(z-d*.45,z-120)],radius:Math.min(250,Math.max(w,d)*.6),design:site.scope+' '+site.designCertainty,unlocated});
  }
  // Suppress only the mapped buildings physically replaced by the finished models.
- city.omitBuilding=(key,index,x,z)=>models.some(r=>{if(r.unlocated)return false;const b=r.site.bounds;return r.site.id==='agc-f-01'?Math.abs(x-r.group.position.x)<115&&Math.abs(z-r.group.position.z)<115:Math.abs(x-r.group.position.x)<(r.site.id==='agc-e-01b'?95:((b[2]-b[0])*.48))&&Math.abs(z-r.group.position.z)<(r.site.id==='agc-e-01b'?95:((b[3]-b[1])*.48))});
+ city.omitBuilding=(key,index,x,z)=>models.some(r=>{if(r.unlocated)return false;const b=r.site.bounds;const tile=city.loaded.get(key||city.key(x,z))?.meta,box=tile?.boxes?.[index],padX=(box?.[3]||0)/2,padZ=(box?.[5]||0)/2;return r.site.id==='agc-f-01'?Math.abs(x-r.group.position.x)<116+padX&&z-r.group.position.z>-217-padZ&&z-r.group.position.z<116+padZ:Math.abs(x-r.group.position.x)<(r.site.id==='agc-e-01b'?95:((b[2]-b[0])*.48))&&Math.abs(z-r.group.position.z)<(r.site.id==='agc-e-01b'?95:((b[3]-b[1])*.48))});
  city.generation++;
  function blocked(x,z){for(const c of colliders)if(Math.abs(x-c.x)<c.w/2+.35&&Math.abs(z-c.z)<c.d/2+.35)return true;for(const r of models){const w=r.water;if(!w)continue;const dx=x-w.x,dz=z-w.z,d=Math.hypot(dx,dz);if(d>w.inner&&d<w.r&&!(Math.abs(dx)<9.3&&dz<0)&&!(Math.abs(dz)<7.3&&dx>0))return true}return false}
  function surface(x,z,foot=0){let y=city.ground(x,z)||0;for(const g of grounds)if(Math.abs(x-g.x)<g.w/2&&Math.abs(z-g.z)<g.d/2)y=Math.max(y,g.y);const r=models.find(r=>r.canopy);if(r){const dx=x-r.group.position.x,dz=z-r.group.position.z,d=Math.hypot(dx,dz);if(d>=181&&d<=190)y=r.group.position.y+.08;if(d>=19&&d<=29&&foot>r.group.position.y+13.7)y=r.group.position.y+14.7;if(d>20.5&&d<25.5){let a=Math.atan2(dz,dx);if(a<0)a+=2*PI;for(let k=0;k<2;k++){const h=r.group.position.y+.4+(a+2*PI*k)/(2.4*PI)*14.2;if(h<=r.group.position.y+14.7&&Math.abs(h-foot)<1)y=h}}}return y}
- return {root,models,colliders,grounds,buildingCount,blocked,surface,setCutaway(show){canopy.forEach(o=>o.visible=!show)},batch,tower,register};
+ return {root,models,colliders,grounds,publicSpaces,buildingCount,blocked,surface,setCutaway(show){canopy.forEach(o=>o.visible=!show)},batch,tower,register};
 }

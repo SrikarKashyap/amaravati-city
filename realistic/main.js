@@ -1,5 +1,9 @@
-import {getRenderProfile} from './profile.js?v=3dacf625a7';
-import {installMobileTrees} from './mobile-trees.js?v=f3b673909c';
+import {getRenderProfile} from './profile.js?v=4b98dece23';
+import {unpackTerrain} from './packed-terrain.js?v=a8c2c0664e';
+import {installWalkPlacement} from './walk-placement.js?v=a3626970ea';
+import {installCityGuide} from './city-guide.js?v=f7db2a8314';
+import {installPhoneCanopies} from './phone-canopies.js?v=9b0b73d5f5';
+import {installMobileTrees} from './mobile-trees.js?v=f53a11c405';
 import {placeType,placeDescription,statusLabel} from '../place-copy.js?v=af99eae557';
 
 import * as T from 'three';
@@ -18,29 +22,32 @@ import {createRoadMaterials} from '../road-materials.js';
 
 import {chunkTerrain} from '../terrain-chunks.js';
 
-import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=fd1870f46c';
+import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=7560f22e64';
 
-import {buildCompletedCity} from './buildings.js?v=39c40c09d6';
+import {buildCompletedCity} from './buildings.js?v=81cf825b50';
 
-import {buildLandscape} from './landscape.js?v=a4c9409856';
+import {buildLandscape} from './landscape.js?v=ca026162b2';
 
-import {buildStreetLife} from './street-life.js?v=a060d76464';
+import {buildStreetLife} from './street-life.js?v=f6c919a851';
 
 import {buildStreetscape} from './streetscape.js?v=ba88420032';
 
-import {installBotanical} from './botanical.js?v=db6fc23b95';
+import {installBotanical} from './botanical.js?v=f8eff2bb27';
 
 import {buildAtmosphere} from './atmosphere.js?v=64d1365145';
 
-import {buildPlannedUrban} from './urban.js?v=bf5b525510';
+import {buildPlannedUrban} from './urban.js?v=e431f7fb5a';
 
 const profile=getRenderProfile({userAgent:navigator.userAgent,mobileHint:navigator.userAgentData?.mobile||false,viewportWidth:innerWidth,viewportHeight:innerHeight,touchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia('(pointer: coarse)').matches,deviceMemory:navigator.deviceMemory,forceMobile:new URLSearchParams(location.search).get('quality')==='mobile'});
 const PI=Math.PI,$=s=>document.querySelector(s),message=$('#load-message');
 
-const yieldStartup=()=>profile.mobile?new Promise(resolve=>setTimeout(resolve,0)):Promise.resolve();
-const json=async url=>{const r=await fetch(url);if(!r.ok)throw Error(`${url}: ${r.status}`);return r.json()};
+const DATA_VERSIONS={"./data/scene-layout.json.gz":"65ea06421a","./data/catalog.json":"bf141ac2ae","./data/completed-projects.json":"4bc198cafd","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"7080e4772c","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
+const dataUrl=url=>url+(url.includes('?')?'&':'?')+'v='+(DATA_VERSIONS[url]||'1');
+const startupAt=performance.now();
+const yieldStartup=()=>new Promise(resolve=>setTimeout(resolve,0));
+const json=async url=>{const r=await fetch(dataUrl(url));if(!r.ok)throw Error(`${url}: ${r.status}`);return r.json()};
 
-async function unzip(url,parse=true){const r=await fetch(url);if(!r.ok)throw Error(`${url}: ${r.status}`);let b=new Uint8Array(await r.arrayBuffer());if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());return parse?JSON.parse(new TextDecoder().decode(b)):b;}
+async function unzip(url,parse=true){const r=await fetch(dataUrl(url));if(!r.ok)throw Error(`${url}: ${r.status}`);let b=new Uint8Array(await r.arrayBuffer());if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());return parse?JSON.parse(new TextDecoder().decode(b)):b;}
 
 try{await main()}catch(e){console.error(e);message.textContent='The city could not open: '+e.message;$('#loading progress').remove();}
 
@@ -50,7 +57,7 @@ async function main(){
 
  const scene=new T.Scene();scene.fog=new T.FogExp2(0xc8c7b1,.00015);const camera=new T.PerspectiveCamera(56,innerWidth/innerHeight,.3,28000);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.09;controls.minDistance=10;controls.maxDistance=14000;controls.maxPolarAngle=PI/2-.025;
 
- const [data,extra,manifest,meta,terrainBytes,m,urbanData]=await Promise.all([json('./data/catalog.json'),json('./data/completed-projects.json'),json('./data/city-manifest.json'),unzip('./data/city-metadata.json.gz'),unzip(profile.terrain,false),createMaterials(renderer,scene,profile),unzip('./data/planned-urban.json.gz')]);
+ const [data,extra,manifest,meta,terrainBytes,m,urbanData,layout]=await Promise.all([json('./data/catalog.json'),json('./data/completed-projects.json'),json('./data/city-manifest.json'),unzip('./data/city-metadata.json.gz'),unzip(profile.terrain,false),createMaterials(renderer,scene,profile),unzip('./data/planned-urban.json.gz'),unzip('./data/scene-layout.json.gz')]);urbanData.layout=layout;
 
  message.textContent='Opening Amaravati…';
 
@@ -62,9 +69,9 @@ async function main(){
 
  const assembly=data.sites.find(s=>s.id==='agc-e-01b');
 
- for(let i=0;i<materials.length;i++)materials[i]=withRoadAtlas(withLakeMask(materials[i],assembly.world[0],assembly.world[1]),m.roadAtlas);
+ for(let i=0;i<materials.length;i++)materials[i]=withRoadAtlas(withLakeMask(materials[i],assembly.world[0],assembly.world[1]),m.roadAtlas,i>=13&&i<32);
 
- const headerLength=new DataView(terrainBytes.buffer,terrainBytes.byteOffset).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(terrainBytes.subarray(4,4+headerLength))),floats=new Float32Array(terrainBytes.buffer,terrainBytes.byteOffset+4+headerLength),buffer=new T.InterleavedBuffer(floats,6),groundGeo=new T.BufferGeometry();groundGeo.setAttribute('position',new T.InterleavedBufferAttribute(buffer,3,0));groundGeo.setAttribute('normal',new T.InterleavedBufferAttribute(buffer,3,3));for(const[idx,start,count]of head.groups)groundGeo.addGroup(start,count,idx);groundGeo.computeBoundingSphere();const terrain=chunkTerrain(groundGeo,materials);terrain.traverse(o=>{if(o.isMesh)o.receiveShadow=true});scene.add(terrain);await yieldStartup();
+ const terrain=unpackTerrain(terrainBytes,materials)||(()=>{const headerLength=new DataView(terrainBytes.buffer,terrainBytes.byteOffset).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(terrainBytes.subarray(4,4+headerLength))),floats=new Float32Array(terrainBytes.buffer,terrainBytes.byteOffset+4+headerLength),buffer=new T.InterleavedBuffer(floats,6),groundGeo=new T.BufferGeometry();groundGeo.setAttribute('position',new T.InterleavedBufferAttribute(buffer,3,0));groundGeo.setAttribute('normal',new T.InterleavedBufferAttribute(buffer,3,3));for(const[idx,start,count]of head.groups)groundGeo.addGroup(start,count,idx);groundGeo.computeBoundingSphere();return chunkTerrain(groundGeo,materials);})();terrain.traverse(o=>{if(o.isMesh)o.receiveShadow=true});scene.add(terrain);await yieldStartup();
 
  const city=new CityStream(scene,materials,manifest);for(const[key,value]of Object.entries(meta.tiles))city.loaded.set(key,{meta:value,lod:'high',style:'variants',collisions:[],group:new T.Group(),pilot:{count:value.boxes.length}});city.update=(x,z)=>{city.focus=[x,z]};
 
@@ -76,7 +83,8 @@ async function main(){
 
  const existing=await setupCityBuildings(city,scene,profile);message.textContent='Opening Amaravati…';
 
- const landscape=buildLandscape(scene,city,architecture,m,urban),street=buildStreetLife(scene,city,architecture,m),streetscape=buildStreetscape(scene,city,architecture,m,street.roads);assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Opening Amaravati…';const botanical=profile.mobile?await installMobileTrees(landscape):await installBotanical(landscape,m);
+ const landscape=buildLandscape(scene,city,architecture,m,urban,{impostors:true,preparedPoints:layout.trees}),street=buildStreetLife(scene,city,architecture,m,urbanData,profile),streetscape=buildStreetscape(scene,city,architecture,m,street.roads.filter(r=>!r.regional));assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Opening Amaravati…';let botanical=profile.mobile?await installPhoneCanopies(landscape):await installMobileTrees(landscape,{mobile:false}),botanicalRequested=false;
+ function ensureBotanical(){if(profile.mobile||botanicalRequested)return;botanicalRequested=true;installBotanical(landscape,m,botanical).then(detail=>{botanical=detail;dirtyShadows=true;}).catch(error=>console.warn('Detailed trees unavailable',error));}
 
  const activeModels=architecture.models.filter(r=>!r.unlocated),groups=[...architecture.models];
 
@@ -87,16 +95,16 @@ async function main(){
  let selected=architecture.models.find(r=>r.canopy),mode='orbit',quality=profile.mobile?'low':'balanced',time=0,day=17.3,drag=null,yaw=0,pitch=0,last=performance.now(),lastStats=0,frameCount=0,cutaway=false,gallery=false,trafficEnabled=true,treesEnabled=true,labelsEnabled=true,tween=null,dirtyShadows=true;
 
  const keys=new Set(),sunFocus=new T.Vector3(Infinity,0,Infinity);
- const panelIds=['projects','building-info','environment'];
- function showPanel(id=null){keys.clear();drag=null;document.exitPointerLock?.();for(const name of panelIds)$('#'+name).hidden=name!==id;document.body.classList.toggle('panel-open',Boolean(id));$('#open-projects').setAttribute('aria-expanded',String(id==='projects'));$('#open-settings').setAttribute('aria-expanded',String(id==='environment'));if(!id&&/INPUT|SELECT/.test(document.activeElement?.tagName||''))document.activeElement.blur();}
+ const panelIds=['projects','building-info','environment','city-guide'];
+ function showPanel(id=null){if(id)placement?.cancel();keys.clear();drag=null;document.exitPointerLock?.();for(const name of panelIds)$('#'+name).hidden=name!==id;document.body.classList.toggle('panel-open',Boolean(id));$('#open-guide').setAttribute('aria-expanded',String(id==='city-guide'));$('#open-projects').setAttribute('aria-expanded',String(id==='projects'));$('#open-settings').setAttribute('aria-expanded',String(id==='environment'));if(!id&&/INPUT|SELECT/.test(document.activeElement?.tagName||''))document.activeElement.blur();}
  function togglePanel(id){showPanel($('#'+id).hidden?id:null);}
 
 
  function ground(x,z,foot=camera.position.y-1.72){return streetscape.surface(x,z)??urban.surface(x,z)??street.surface(x,z)??architecture.surface(x,z,foot);}
 
- function setMode(value){mode=value;const shadowExtent=value==='walk'?95:240;Object.assign(sun.shadow.camera,{left:-shadowExtent,right:shadowExtent,top:shadowExtent,bottom:-shadowExtent});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=value==='walk'?.04:.15;dirtyShadows=true;keys.clear();drag=null;tween=null;document.exitPointerLock?.();controls.enabled=value==='orbit';document.body.classList.toggle('immersive',value!=='orbit');$('#crosshair').hidden=value==='orbit';$('#walk-controls').hidden=value==='orbit';$('#altitude-controls').hidden=value!=='fly';document.body.dataset.mode=value;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===value)));
+ function setMode(value,landing=null){placement?.cancel();mode=value;camera.near=value==='walk'?.15:2;camera.updateProjectionMatrix();const shadowExtent=value==='walk'?95:240;Object.assign(sun.shadow.camera,{left:-shadowExtent,right:shadowExtent,top:shadowExtent,bottom:-shadowExtent});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=value==='walk'?.04:.15;dirtyShadows=true;keys.clear();drag=null;tween=null;document.exitPointerLock?.();controls.enabled=value==='orbit';document.body.classList.toggle('immersive',value!=='orbit');$('#crosshair').hidden=value==='orbit';$('#walk-controls').hidden=value==='orbit';$('#altitude-controls').hidden=value!=='fly';document.body.dataset.mode=value;document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===value)));
 
-  if(value==='walk'){const[x,z]=selected.entrance;camera.position.set(x,ground(x,z)+1.72,z);camera.lookAt(selected.group.position.clone().add(new T.Vector3(0,6,0)));}
+  if(value==='walk'){ensureBotanical();const[x,z]=landing||selected.entrance;camera.position.set(x,ground(x,z)+1.72,z);camera.lookAt(selected.group.position.clone().add(new T.Vector3(0,6,0)));}
 
   if(value==='fly')camera.position.y=Math.max(camera.position.y,ground(camera.position.x,camera.position.z)+15);
 
@@ -112,15 +120,15 @@ async function main(){
 
   $('#arrival-name').textContent=record.site.name;$('#arrival-note').textContent=record.unlocated?'Project gallery':'Explore on foot or from above';$('#arrival .eyebrow').textContent=placeType(record.site).toUpperCase();
 
-  const u=new URL(location.href);u.searchParams.set('site',record.site.id);u.searchParams.delete('view');history.replaceState(null,'',u);dirtyShadows=true;}
+  const u=new URL(location.href);u.searchParams.set('site',record.site.id);u.searchParams.delete('view');u.searchParams.delete('district');history.replaceState(null,'',u);dirtyShadows=true;}
 
- function details(record){selected=record;showPanel('building-info');$('#info-name').textContent=record.site.name;$('#info-summary').textContent=placeDescription(record.site);$('#info-kind').textContent=placeType(record.site).toUpperCase();$('#info-facts').replaceChildren();$('#cutaway').hidden=!record.canopy;$('#walk-here').hidden=Boolean(record.unlocated);focus(record);}
+ function details(record){selected=record;showPanel('building-info');$('#info-name').textContent=record.site.name;$('#info-summary').textContent=placeDescription(record.site);$('#info-kind').textContent=placeType(record.site).toUpperCase();$('#info-facts').replaceChildren();const documentUrl=record.site.id==='happynest'?'https://www.happynest.live/assets/img/broucher/HAPPYNEST-BROCHURE.pdf':/^agc-[dgh]-/.test(record.site.id)?'https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32':null;if(documentUrl){const a=document.createElement('a');a.href=documentUrl;a.target='_blank';a.rel='noopener';a.textContent=record.site.id==='happynest'?'Explore the HappyNest brochure':'Housing designs · APCRDA';$('#info-facts').append(a);}$('#cutaway').hidden=!record.canopy;$('#walk-here').hidden=Boolean(record.unlocated);focus(record);}
 
  function listProjects(){const q=$('#project-search').value.toLowerCase(),list=$('#project-list');list.replaceChildren();const buckets=[['Government & civic',r=>/agc-e-|agc-f-01|governor|central-offices/.test(r.site.id)],['Technology & education',r=>/quantum|bits|vit|srm|amrita|nid/.test(r.site.id)],['Financial institutions',r=>/financial-|rbi-/.test(r.site.id)],['Homes & other places',()=>true]];const added=new Set();for(const[name,test]of buckets){const matches=groups.filter(r=>!added.has(r)&&test(r)&&r.site.name.toLowerCase().includes(q));if(!matches.length)continue;const h=document.createElement('p');h.className='group-label';h.textContent=name.toUpperCase();list.append(h);for(const r of matches){added.add(r);const b=document.createElement('button');b.className='project-row';const strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=r.site.name;small.textContent=placeType(r.site);b.append(strong,small);b.onclick=()=>details(r);list.append(b)}}}
 
  $('#building-count').textContent=groups.length;listProjects();$('#project-search').oninput=listProjects;$('#close-projects').onclick=()=>showPanel();$('#open-projects').onclick=()=>togglePanel('projects');$('#close-info').onclick=()=>showPanel();$('#open-settings').onclick=()=>togglePanel('environment');$('#close-settings').onclick=()=>showPanel();$('#walk-here').onclick=()=>{showPanel();setMode('walk');};$('#orbit-here').onclick=()=>{showPanel();focus(selected);};$('#cutaway').onclick=()=>{cutaway=!cutaway;architecture.setCutaway(cutaway);if(cutaway){const p=selected.group.position;tween={at:performance.now(),from:camera.position.clone(),to:p.clone().add(new T.Vector3(130,165,-155)),fromTarget:controls.target.clone(),toTarget:p.clone().add(new T.Vector3(0,7,0))};}else focus(selected);$('#cutaway').setAttribute('aria-pressed',String(cutaway));$('#cutaway').textContent=cutaway?'Restore canopy':'Reveal interior';dirtyShadows=true};
 
- document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{showPanel();setMode(b.dataset.mode);});function masterplan(){focus(assemblyModel,true);const p=assemblyModel.group.position;camera.position.set(p.x+1050,p.y+650,p.z+1250);controls.target.set(p.x,p.y+40,p.z+100);controls.update();const u=new URL(location.href);u.searchParams.set('view','masterplan');history.replaceState(null,'',u);}
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{showPanel();if(b.dataset.mode==='walk')placement.start();else setMode(b.dataset.mode);});function masterplan(){focus(assemblyModel,true);const p=assemblyModel.group.position;camera.position.set(p.x+1050,p.y+650,p.z+1250);controls.target.set(p.x,p.y+40,p.z+100);controls.update();const u=new URL(location.href);u.searchParams.set('view','masterplan');history.replaceState(null,'',u);}
 
  $('#home').onclick=()=>{showPanel();masterplan();};
 
@@ -134,11 +142,12 @@ async function main(){
 
  const pinRecords=[];for(const r of activeModels){const el=document.createElement('div');el.className='map-pin';el.textContent=r.site.name;$('#labels').append(el);pinRecords.push({r,el})}
 
- const v=new T.Vector3();function labels(){const occupied=[];for(const{r,el}of [...pinRecords].sort((a,b)=>Number(b.r===selected)-Number(a.r===selected)||camera.position.distanceTo(a.r.group.position)-camera.position.distanceTo(b.r.group.position))){el.hidden=true;if(!labelsEnabled||mode!=='orbit'||gallery||(profile.mobile&&occupied.length>=3))continue;const p=r.group.position,dist=camera.position.distanceTo(p);if(dist>5000||dist<90)continue;v.copy(p).add(new T.Vector3(0,r.height+8,0)).project(camera);const x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight,w=Math.min(210,r.site.name.length*6+18);if(v.z>1||v.z<0||x<w/2||x>innerWidth-w/2||y<100||y>innerHeight-150||occupied.some(q=>Math.abs(x-q.x)<(w+q.w)/2+8&&Math.abs(y-q.y)<30))continue;occupied.push({x,y,w});el.hidden=false;el.style.left=x+'px';el.style.top=y+'px';el.style.opacity=dist>3000?.6:1;}}
+ for(const d of data.districts){const el=document.createElement('div');el.className='map-pin district-pin';el.textContent=d.name;el.style.borderColor=d.color;$('#labels').append(el);pinRecords.push({r:{site:{name:d.name},group:{position:new T.Vector3(d.e,city.ground(d.e,d.s)||0,d.s)},height:0,district:true},el});}
+ const v=new T.Vector3();function labels(){const occupied=[];for(const{r,el}of [...pinRecords].sort((a,b)=>Number(b.r===selected)-Number(a.r===selected)||camera.position.distanceTo(a.r.group.position)-camera.position.distanceTo(b.r.group.position))){el.hidden=true;if(!labelsEnabled||mode!=='orbit'||gallery||(profile.mobile&&occupied.length>=3))continue;const p=r.group.position,dist=camera.position.distanceTo(p);if(r.district&&(camera.position.y-p.y<350||dist<800))continue;if(dist>(r.district?14000:5000)||dist<90)continue;v.copy(p).add(new T.Vector3(0,r.height+8,0)).project(camera);const x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight,w=Math.min(210,r.site.name.length*6+18);if(v.z>1||v.z<0||x<w/2||x>innerWidth-w/2||y<100||y>innerHeight-150||occupied.some(q=>Math.abs(x-q.x)<(w+q.w)/2+8&&Math.abs(y-q.y)<30))continue;occupied.push({x,y,w});el.hidden=false;el.style.left=x+'px';el.style.top=y+'px';el.style.opacity=dist>3000?.6:1;}}
 
- const canvas=renderer.domElement;let lastPointer=[0,0];canvas.addEventListener('pointerdown',e=>{if(document.body.classList.contains('panel-open'))showPanel();if(mode==='orbit')return;drag=[e.clientX,e.clientY];lastPointer=drag;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(mode==='orbit')return;if(document.pointerLockElement===canvas){yaw-=e.movementX*.002;pitch=T.MathUtils.clamp(pitch-e.movementY*.002,-1.4,1.4)}else if(drag){yaw-=(e.clientX-drag[0])*.004;pitch=T.MathUtils.clamp(pitch-(e.clientY-drag[1])*.004,-1.4,1.4);drag=[e.clientX,e.clientY]}});canvas.addEventListener('pointerup',e=>{if(mode!=='orbit'&&Math.hypot(e.clientX-lastPointer[0],e.clientY-lastPointer[1])<3&&e.pointerType==='mouse'&&!profile.mobile)canvas.requestPointerLock?.();drag=null});canvas.addEventListener('pointercancel',()=>drag=null);
+ const canvas=renderer.domElement;let lastPointer=[0,0];canvas.addEventListener('pointerdown',e=>{if(document.body.classList.contains('panel-open'))showPanel();if(mode==='orbit'||placement.active)return;drag=[e.clientX,e.clientY];lastPointer=drag;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(mode==='orbit'||placement.active)return;if(document.pointerLockElement===canvas){yaw-=e.movementX*.002;pitch=T.MathUtils.clamp(pitch-e.movementY*.002,-1.4,1.4)}else if(drag){yaw-=(e.clientX-drag[0])*.004;pitch=T.MathUtils.clamp(pitch-(e.clientY-drag[1])*.004,-1.4,1.4);drag=[e.clientX,e.clientY]}});canvas.addEventListener('pointerup',e=>{if(!placement.active&&mode!=='orbit'&&Math.hypot(e.clientX-lastPointer[0],e.clientY-lastPointer[1])<3&&e.pointerType==='mouse'&&!profile.mobile)canvas.requestPointerLock?.();drag=null});canvas.addEventListener('pointercancel',()=>drag=null);
 
- addEventListener('keydown',e=>{if(e.key==='Escape')showPanel();if(document.body.classList.contains('panel-open')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(['w','a','s','d','q','e','shift','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){keys.add(k);e.preventDefault()}if(k==='escape'){keys.clear();drag=null;document.exitPointerLock?.();}});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>{keys.clear();drag=null});document.addEventListener('visibilitychange',()=>keys.clear());
+ addEventListener('keydown',e=>{if(e.key==='Escape'){placement.cancel();showPanel();}if(document.body.classList.contains('panel-open')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(['w','a','s','d','q','e','shift','arrowup','arrowdown','arrowleft','arrowright'].includes(k)){keys.add(k);e.preventDefault()}if(k==='escape'){keys.clear();drag=null;document.exitPointerLock?.();}});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>{keys.clear();drag=null});document.addEventListener('visibilitychange',()=>keys.clear());
 
  for(const b of document.querySelectorAll('[data-key]')){b.onpointerdown=e=>{keys.add(b.dataset.key);b.setPointerCapture(e.pointerId)};b.onpointerup=b.onpointercancel=()=>keys.delete(b.dataset.key)}
 
@@ -158,11 +167,14 @@ async function main(){
 
  function shadows(focus){if(!dirtyShadows&&focus.distanceToSquared(sunFocus)<2500)return;sunFocus.copy(focus);const a=(day-6)/14*PI;sun.position.set(focus.x-550*Math.cos(a),focus.y+Math.max(40,Math.sin(a)*700),focus.z-300);sun.target.position.copy(focus);sun.target.updateMatrixWorld();renderer.shadowMap.needsUpdate=true;dirtyShadows=false;}
 
+ const placement=installWalkPlacement({T,scene,camera,canvas,city,controls,ground,blocked:(x,z)=>blocked(x,z)||urban.waterAt(x,z)||naturalWater(x,z),onPrepare(){showPanel();if(mode!=='orbit')setMode('orbit');},onLand(x,z){showGallery(false);setMode('walk',[x,z]);}});
+ function naturalWater(x,z){const tile=city.loaded.get(city.key(x,z))?.meta;if(!tile)return true;const ix=Math.floor((x-tile.x)/city.manifest.step),iz=Math.floor((z-tile.z)/city.manifest.step);return tile.cover?.[iz]?.[ix]===12;}
  const query=new URLSearchParams(location.search),initial=groups.find(r=>r.site.id===query.get('site'))||selected;focus(initial,true);$('#projects').hidden=true;
 
- if(query.get('view')==='masterplan'||(!query.has('mode')&&!query.has('site')))masterplan();
+ if(query.get('view')==='masterplan'||(!query.has('mode')&&!query.has('site')&&!query.has('district')))masterplan();
  else if(query.get('mode')==='walk'||query.get('mode')==='fly')setMode(query.get('mode'));
 
+ installCityGuide({initialDistrict:query.get('district'),data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
  let lastFrame=0,lastShadowAnimation=0,lastList=0;const lastGroundFocus=new T.Vector3();function frame(now){requestAnimationFrame(frame);if(profile.frameInterval&&now-lastFrame<profile.frameInterval)return;lastFrame=now;const frameStart=performance.now();let dt=Math.min((now-last)/1000,.04);last=now;if(document.hidden)return;time+=dt;
 
   m.water.userData.time.value=time;lake.material.uniforms.rippleTime.value=time;lake.visible=!profile.mobile&&quality==='high'&&!gallery&&camera.position.distanceTo(assemblyModel.group.position)<2000;if(tween){const t=Math.min(1,(now-tween.at)/1100),f=t*t*(3-2*t);camera.position.lerpVectors(tween.from,tween.to,f);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,f);controls.update();if(t===1)tween=null;}else if(mode==='orbit')controls.update();else updateWalking(dt);
@@ -171,7 +183,7 @@ async function main(){
 
   if(treesEnabled&&!gallery){landscape.update(camera,time,mode==='walk',quality);if(botanical.update(camera,time,quality))dirtyShadows=true;}streetscape.update?.(time);const cars=trafficEnabled&&!gallery?street.update(time,camera):0;shadows(focusPoint);if(trafficEnabled&&mode==='walk'&&now-lastShadowAnimation>120){renderer.shadowMap.needsUpdate=true;lastShadowAnimation=now;}if(now-lastList>140){lastList=now;labels();}atmosphere.update(camera,day);const renderStart=performance.now();renderer.render(scene,camera);renderer.domElement.dataset.cpuUpdate=(renderStart-frameStart).toFixed(1);renderer.domElement.dataset.cpuRender=(performance.now()-renderStart).toFixed(1);frameCount++;
 
-  if(now-lastStats>1000){const fps=Math.round(frameCount*1000/(now-lastStats));lastStats=now;frameCount=0;$('#fps').textContent=fps+' fps';const lat=16.511-camera.position.z/110540,lon=80.607+camera.position.x/(111320*Math.cos(16.511*PI/180));$('#location').textContent=gallery?'Neutral design study':lat.toFixed(4)+'° N  '+lon.toFixed(4)+'° E';Object.assign(canvas.dataset,{mode,profile:profile.mobile?'mobile':'desktop',completedBuildings:String(architecture.buildingCount),projects:String(groups.length),plannedBuildings:String(urban.buildingCount),plannedBlocks:String(urban.blocks.length),trees:String(landscape.treeCount),cars:String(cars),drawCalls:String(renderer.info.render.calls),triangles:String(renderer.info.render.triangles),fps:String(fps),cameraE:camera.position.x.toFixed(2),cameraS:camera.position.z.toFixed(2),cameraY:camera.position.y.toFixed(2),selection:selected.site.id,quality});}
+  if(now-lastStats>1000){const fps=Math.round(frameCount*1000/(now-lastStats));lastStats=now;frameCount=0;$('#fps').textContent=fps+' fps';const lat=16.511-camera.position.z/110540,lon=80.607+camera.position.x/(111320*Math.cos(16.511*PI/180));$('#location').textContent=gallery?'Neutral design study':lat.toFixed(4)+'° N  '+lon.toFixed(4)+'° E';Object.assign(canvas.dataset,{mode,profile:profile.mobile?'mobile':'desktop',completedBuildings:String(architecture.buildingCount),projects:String(groups.length),plannedBuildings:String(urban.buildingCount),plannedBlocks:String(urban.blocks.length),trees:String(landscape.treeCount),cars:String(cars),drawCalls:String(renderer.info.render.calls),triangles:String(renderer.info.render.triangles),fps:String(fps),cameraE:camera.position.x.toFixed(2),cameraS:camera.position.z.toFixed(2),cameraY:camera.position.y.toFixed(2),selection:selected.site.id,quality,treeDesigns:String(botanical.speciesCount||4),buses:String(street.busCount)});}
 
  }requestAnimationFrame(frame);
 
@@ -179,7 +191,8 @@ async function main(){
 
  $('#loading').style.opacity='0';setTimeout(()=>$('#loading').remove(),700);
 
- window.amaravatiCompleted={scene,city,camera,controls,architecture,urban,landscape,street,groups,renderer,get mode(){return mode},select:id=>{const r=groups.find(r=>r.site.id===id);if(r)details(r)},get selected(){return selected}};
+ canvas.dataset.startupMs=String(Math.round(performance.now()-startupAt));
+ window.amaravatiCompleted={placement,scene,city,camera,controls,architecture,urban,landscape,street,groups,renderer,get mode(){return mode},select:id=>{const r=groups.find(r=>r.site.id===id);if(r)details(r)},get selected(){return selected}};
 
 }
 

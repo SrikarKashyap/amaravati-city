@@ -26,3 +26,13 @@ body.immersive .panel:not([hidden]){display:block}
  .panel,#building-info,#environment{right:8px;left:auto;width:min(360px,52vw);bottom:64px;max-height:calc(100dvh - 126px)}
  #walk-controls,#altitude-controls{bottom:70px}
 }
+
+#city-guide{left:auto;right:24px;width:390px}#landing-prompt[hidden]{display:none}#landing-prompt{position:fixed;top:100px;left:50%;transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:#142c32f5;max-width:calc(100vw - 24px);width:max-content;box-sizing:border-box}#landing-prompt strong{font-size:15px}#landing-status{font-size:13px;color:#d3decf}#cancel-landing{min-height:44px}.choosing-walk #labels{display:none}.district-card{border-left:3px solid var(--district-color);padding:0 0 0 13px;margin:18px 0}.district-view{border:0;background:none;text-align:left;padding:4px 0;min-height:48px;display:flex;flex-direction:column;gap:5px;width:100%}.district-view strong{font-size:18px}.district-view small{color:#c1d0c7;font-size:12px}.district-card p,.guide-intro,.guide-documents p{font-size:14px;line-height:1.55;color:#d0dcd3;margin:5px 0 12px}.guide-destinations{display:flex;gap:6px;flex-wrap:wrap}.guide-destinations button{font-size:12px;min-height:44px;padding:7px}.guide-documents{border-top:1px solid #ffffff25;padding-top:12px}.guide-documents a{display:block;font-size:14px;line-height:1.45;padding:10px 0;min-height:24px}.guide-documents h3{font:22px Georgia}
+@media(max-width:760px),(max-width:1100px) and (max-height:600px),(max-width:1100px) and (pointer:coarse){#city-guide{inset:auto 8px calc(var(--dock-bottom) + 66px);width:auto}.top-actions button{padding:8px}.brand strong{font-size:10px}.brand .monogram{font-size:27px}.top{gap:4px}.top-actions{gap:2px}#landing-prompt{top:calc(var(--top-space) + 65px);left:8px;right:8px;transform:none;width:auto;gap:5px 10px;padding:10px 12px}#landing-status{flex:1;min-width:140px}#cancel-landing{margin-left:auto}.district-card{margin:14px 0}.district-view strong{font-size:17px}}
+@media(max-height:500px) and (max-width:1100px){#city-guide{right:8px;left:auto;width:min(360px,52vw);bottom:64px}#landing-prompt{top:62px;left:10px;right:auto;max-width:360px}#landing-prompt strong{font-size:13px}#landing-status{font-size:12px}}
+
+.choosing-walk [data-mode="walk"]{background:#dae6b9;color:#1c3438}.choosing-walk #arrival{display:none}
+
+.district-pin{border-bottom:2px solid;font-weight:600;letter-spacing:.02em}
+
+.top-actions button{min-width:44px}#info-facts a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}.guide-documents a{min-height:44px}

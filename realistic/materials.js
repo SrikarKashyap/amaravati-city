@@ -4,6 +4,7 @@ import {HDRLoader} from 'three/addons/HDRLoader.js';
 export async function createMaterials(renderer,scene,{mobile=false}={}){
  const loader=new T.TextureLoader(),max=Math.min(mobile?2:8,renderer.capabilities.getMaxAnisotropy()),assetRoot=mobile?'./realistic-assets/mobile/':'./realistic-assets/';
  const tex=async(name,color=false)=>{const t=await loader.loadAsync(assetRoot+name+'.webp');if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=max;return t};
+ const leafTask=tex('leaf-single',true),roadTask=Promise.all(['road-atlas.png?v=citywide2','regional-road-atlas.png?v=citywide2'].map(n=>loader.loadAsync(assetRoot+n))),envTask=mobile?null:new HDRLoader().loadAsync('./realistic-assets/daylight-1k.hdr');
  const maps={};await Promise.all(['grass','concrete','paving','asphalt','bark'].map(async n=>{maps[n]=await Promise.all(mobile?[tex(n+'-color',true)]:[tex(n+'-color',true),tex(n+'-normal')])}));
  const pbr=(name,color,repeat=1)=>{const map=maps[name][0].clone(),normalMap=maps[name][1]?.clone()||null;map.repeat.setScalar(repeat);map.needsUpdate=true;if(normalMap){normalMap.repeat.setScalar(repeat);normalMap.needsUpdate=true;}return new T.MeshStandardMaterial({map,normalMap,normalScale:new T.Vector2(.4,.4),color,roughness:.88})};
  const m={
@@ -23,10 +24,10 @@ export async function createMaterials(renderer,scene,{mobile=false}={}){
  // Broad limestone/concrete slabs on civic walks, rather than a stretched brown cobble image.
  m.stone.map=maps.concrete[0];m.stone.normalMap=maps.concrete[1];m.stone.color.set(0xe0e2dc);m.stone.roughness=.76;m.stone.normalScale.set(.12,.12);
  m.stone.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.52),.68);\nvec2 slabP=vMapUv*vec2(5.,3.333);vec2 slabF=fract(slabP);float seam=max(smoothstep(.975,.995,slabF.x),smoothstep(.975,.995,slabF.y));float slabTone=fract(sin(dot(floor(slabP),vec2(12.9898,78.233)))*43758.5453);diffuseColor.rgb*=mix(.94+slabTone*.09,.48,seam);');};m.stone.customProgramCacheKey=()=> 'civic-stone-slabs-v2';
- m.leaf=new T.MeshStandardMaterial({map:await tex('leaf-single',true),color:0xf2f5df,alphaTest:.42,side:T.DoubleSide,roughness:.8});m.leaf.map.wrapS=m.leaf.map.wrapT=T.ClampToEdgeWrapping;
+ m.leaf=new T.MeshStandardMaterial({map:await leafTask,color:0xf2f5df,alphaTest:.42,side:T.DoubleSide,roughness:.8});m.leaf.map.wrapS=m.leaf.map.wrapT=T.ClampToEdgeWrapping;
  m.water.userData.time={value:0};m.water.onBeforeCompile=shader=>{shader.uniforms.uWaterTime=m.water.userData.time;shader.vertexShader='varying vec3 vWaterWorld;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWaterWorld=(modelMatrix*vec4(transformed,1.)).xyz;');shader.fragmentShader='varying vec3 vWaterWorld;\nuniform float uWaterTime;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(normal+vec3(sin(vWaterWorld.x*1.8+uWaterTime)*.035,cos(vWaterWorld.z*2.1+uWaterTime*.7)*.035,0.));');};m.water.customProgramCacheKey=()=> 'amaravati-lake-ripples-v1';
- let env;if(mobile){const sky=document.createElement('canvas');sky.width=64;sky.height=32;const c=sky.getContext('2d'),g=c.createLinearGradient(0,0,0,32);g.addColorStop(0,'#66879d');g.addColorStop(.5,'#bfc6bf');g.addColorStop(1,'#77846a');c.fillStyle=g;c.fillRect(0,0,64,32);env=new T.CanvasTexture(sky);env.colorSpace=T.SRGBColorSpace;env.mapping=T.EquirectangularReflectionMapping;m.silver.metalness=.08;m.glass.metalness=.05;m.water.metalness=0;}else{env=await new HDRLoader().loadAsync('./realistic-assets/daylight-1k.hdr');env.mapping=T.EquirectangularReflectionMapping;const gen=new T.PMREMGenerator(renderer);scene.environment=gen.fromEquirectangular(env).texture;gen.dispose();}scene.background=env;scene.backgroundBlurriness=.03;scene.environmentIntensity=.65;
- m.roadAtlas=await loader.loadAsync(assetRoot+'road-atlas.png?v=single-surface');m.roadAtlas.wrapS=m.roadAtlas.wrapT=T.ClampToEdgeWrapping;m.roadAtlas.anisotropy=max;
+ let env;if(mobile){const sky=document.createElement('canvas');sky.width=64;sky.height=32;const c=sky.getContext('2d'),g=c.createLinearGradient(0,0,0,32);g.addColorStop(0,'#66879d');g.addColorStop(.5,'#bfc6bf');g.addColorStop(1,'#77846a');c.fillStyle=g;c.fillRect(0,0,64,32);env=new T.CanvasTexture(sky);env.colorSpace=T.SRGBColorSpace;env.mapping=T.EquirectangularReflectionMapping;m.silver.metalness=.08;m.glass.metalness=.05;m.water.metalness=0;}else{env=await envTask;env.mapping=T.EquirectangularReflectionMapping;const gen=new T.PMREMGenerator(renderer);scene.environment=gen.fromEquirectangular(env).texture;gen.dispose();}scene.background=env;scene.backgroundBlurriness=.03;scene.environmentIntensity=.65;
+ [m.roadAtlas,m.regionalRoadAtlas]=await roadTask;m.roadAtlas.userData.regional=m.regionalRoadAtlas;m.roadAtlas.wrapS=m.roadAtlas.wrapT=m.regionalRoadAtlas.wrapS=m.regionalRoadAtlas.wrapT=T.ClampToEdgeWrapping;m.roadAtlas.anisotropy=max;
  m.grass.userData.landscape=true;
  return m;
 }
@@ -63,9 +64,11 @@ export function withLakeMask(source,x,z){
 }
 
 // Roads are a terrain material layer. They cannot compete with the terrain in the depth buffer.
-export function withRoadAtlas(source,atlas){
+export function withRoadAtlas(source,atlas,legacyOverlay=false){
  const material=source.clone(),prior=source.onBeforeCompile,key=source.customProgramCacheKey();
- material.onBeforeCompile=shader=>{prior.call(material,shader);shader.uniforms.uRoadAtlas={value:atlas};shader.vertexShader='varying vec2 vRoadWorld;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvRoadWorld=(modelMatrix*vec4(transformed,1.)).xz;');shader.fragmentShader='uniform sampler2D uRoadAtlas;varying vec2 vRoadWorld;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+ material.onBeforeCompile=shader=>{prior.call(material,shader);shader.uniforms.uRoadAtlas={value:atlas};shader.uniforms.uRegionalRoadAtlas={value:atlas.userData.regional||atlas};shader.vertexShader='varying vec2 vRoadWorld;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvRoadWorld=(modelMatrix*vec4(transformed,1.)).xz;');shader.fragmentShader='uniform sampler2D uRoadAtlas;uniform sampler2D uRegionalRoadAtlas;varying vec2 vRoadWorld;\n'+shader.fragmentShader;if(legacyOverlay)shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nvec2 legacyUV=(vRoadWorld-vec2(-24000.,-9000.))/vec2(23000.,22000.);if(all(greaterThanEqual(legacyUV,vec2(0.)))&&all(lessThanEqual(legacyUV,vec2(1.)))){vec3 legacyRoad=texture2D(uRegionalRoadAtlas,legacyUV).rgb;if(max(legacyRoad.r,legacyRoad.g)>.1)discard;}');shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+ vec2 regionalUV=(vRoadWorld-vec2(-24000.,-9000.))/vec2(23000.,22000.);
+ if(all(greaterThanEqual(regionalUV,vec2(0.)))&&all(lessThanEqual(regionalUV,vec2(1.)))){vec3 regionalClass=texture2D(uRegionalRoadAtlas,regionalUV).rgb;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.075,.082,.08),regionalClass.r);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.19,.22,.15),regionalClass.g);}
  vec2 roadUV=(vRoadWorld-vec2(-15500.,-6000.))/vec2(5500.,8200.);
  if(all(greaterThanEqual(roadUV,vec2(0.)))&&all(lessThanEqual(roadUV,vec2(1.)))){
   vec3 roadClass=texture2D(uRoadAtlas,roadUV).rgb;
@@ -75,5 +78,5 @@ export function withRoadAtlas(source,atlas){
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.62,.61,.53),roadClass.b*.65);
   roughnessFactor=mix(roughnessFactor,.95,max(roadClass.r,roadClass.g));
  }`);};
- material.customProgramCacheKey=()=>key+'-single-terrain-roads-v1';return material;
+ material.customProgramCacheKey=()=>key+'-single-terrain-roads-v2-'+legacyOverlay;return material;
 }

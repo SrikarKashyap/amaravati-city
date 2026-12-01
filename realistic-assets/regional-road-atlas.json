@@ -1,0 +1,19 @@
+{
+  "bounds": [
+    -24000,
+    -9000,
+    -1000,
+    13000
+  ],
+  "size": [
+    4096,
+    4096
+  ],
+  "source": "Official planned-urban.json road reserves and centre lines",
+  "channels": {
+    "r": "asphalt",
+    "g": "landscaped arterial verge",
+    "b": "lane markings"
+  },
+  "roadSurfaceMeshes": 0
+}

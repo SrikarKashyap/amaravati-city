@@ -10,12 +10,13 @@ export function buildPlannedUrban(scene,city,architecture,m,data,{mobile=false}=
  const blueIndex=indexPolygons(blues),roadIndex=indexPolygons(roads);
  const placementBins=new Map();const neighbours=(x,z)=>{const out=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)out.push(...(placementBins.get((Math.floor(x/100)+i)+':'+(Math.floor(z/100)+j))||[]));return out;};
  const near=(x,z,b,pad=0)=>Math.abs(x-b.x)<b.w/2+pad&&Math.abs(z-b.z)<b.d/2+pad;
- const known=(x,z,w,d)=>waterAt(x,z)||onRoad(x,z)||architecture.colliders.some(b=>Math.abs(x-b.x)<(b.w+w)/2+7&&Math.abs(z-b.z)<(b.d+d)/2+7)||architecture.models.some(r=>r.water&&Math.hypot(x-r.water.x,z-r.water.z)<r.water.r+Math.max(w,d));
+ const known=(x,z,w,d)=>waterAt(x,z)||onRoad(x,z)||(architecture.publicSpaces||[]).some(p=>Math.abs(x-p.x)<(p.w+w)/2+2&&Math.abs(z-p.z)<(p.d+d)/2+2)||architecture.colliders.some(b=>Math.abs(x-b.x)<(b.w+w)/2+7&&Math.abs(z-b.z)<(b.d+d)/2+7)||architecture.models.some(r=>r.water&&Math.hypot(x-r.water.x,z-r.water.z)<r.water.r+Math.max(w,d));
  const pointKey=(x,z)=>Math.floor(x/12)+':'+Math.floor(z/12);
  function existing(x,z,w,d){const t=city.loaded.get(city.key(x,z))?.meta;if(!t)return false;return t.boxes.some((b,i)=>{if(city.omitBuilding?.('',i,t.x+b[0],t.z+b[2]))return false;return Math.abs(x-t.x-b[0])<(w+b[3])/2+4&&Math.abs(z-t.z-b[2])<(d+b[5])/2+4;});}
  const priority={villas:0,housing:1,'mixed-use':2,offices:2,commercial:2,institutional:3,special:4,government:5};parcels.sort((a,b)=>priority[a.kind]-priority[b.kind]);
- for(const p of parcels){if(['government','special'].includes(p.kind))continue;const [x0,z0,x1,z1]=p.bounds,spanX=x1-x0,spanZ=z1-z0;if(spanX<9||spanZ<12)continue;
-  const villa=p.kind==='villas',housing=p.kind==='housing',institution=p.kind==='institutional',step=villa?35:housing?59:institution?82:67;
+ if(data.layout){buildings.push(...data.layout.buildings);blocks.push(...data.layout.blocks);}
+ else for(const p of parcels){if(['government','special'].includes(p.kind))continue;const [x0,z0,x1,z1]=p.bounds,spanX=x1-x0,spanZ=z1-z0;if(spanX<9||spanZ<12)continue;
+  const villa=p.kind==='villas',housing=p.kind==='housing',institution=p.kind==='institutional',step=p.regional?(villa?48:housing?88:institution?115:98):villa?35:housing?59:institution?82:67;
   const inset=Math.min(spanX,spanZ)<32?2:7,nx=Math.max(1,Math.floor((spanX-inset*2)/step)),nz=Math.max(1,Math.floor((spanZ-inset*2)/step)),sx=(spanX-inset*2)/nx,sz=(spanZ-inset*2)/nz;let count=0;
   for(let ix=0;ix<nx;ix++)for(let iz=0;iz<nz;iz++){
    const x=x0+inset+(ix+.5)*sx,z=z0+inset+(iz+.5)*sz,w=Math.min(sx-(inset===2?1:12),villa?20:housing?29:institution?48:36),d=Math.min(sz-(inset===2?2:12),villa?22:housing?35:institution?44:38);if(w<4.5||d<6)continue;
@@ -24,7 +25,7 @@ export function buildPlannedUrban(scene,city,architecture,m,data,{mobile=false}=
    if(neighbours(x,z).some(b=>Math.abs(x-b.x)<(w+b.w)/2+1.8&&Math.abs(z-b.z)<(d+b.d)/2+1.8))continue;
    const kind=villa?'villas':housing?'housing':institution?'institutional':p.kind==='offices'?'offices':p.kind==='commercial'?'commercial':random()<.38?'offices':'commercial';
    const variant=Math.floor(random()*3),floors=villa?2:housing?(w<18?3+variant:7+variant*3):institution?3+variant:kind==='offices'?10+variant*4:(w<18?3+variant:5+variant*3);
-   const record={id:`${p.id}-${ix}-${iz}`,parcel:p.id,kind,x,z,w,d,height:floors*3.5,floors,y:city.ground(x,z)||0,variant};buildings.push(record);const pk=Math.floor(x/100)+':'+Math.floor(z/100);if(!placementBins.has(pk))placementBins.set(pk,[]);placementBins.get(pk).push(record);count++;
+   const record={id:`${p.id}-${ix}-${iz}`,parcel:p.id,kind,x,z,w,d,height:floors*3.5,floors,regional:!!p.regional,y:city.ground(x,z)||0,variant};buildings.push(record);const pk=Math.floor(x/100)+':'+Math.floor(z/100);if(!placementBins.has(pk))placementBins.set(pk,[]);placementBins.get(pk).push(record);count++;
    // Narrow internal drives and raised frontage walks stay within their official block.
    const roadZ=z+sz*.5-3;if(inset>2&&insideParcel(x-w/2,roadZ,p)&&insideParcel(x+w/2,roadZ,p)){const g=new T.PlaneGeometry(Math.min(sx,spanX-16),5.2);g.rotateX(-Math.PI/2);g.translate(x,(city.ground(x,roadZ)||0)+.08,roadZ);roadParts.push(g);}
   }
@@ -43,14 +44,24 @@ export function buildPlannedUrban(scene,city,architecture,m,data,{mobile=false}=
   for(let z=-14;z<=14;z+=4)for(const side of[-1,1])box(3,side*(W/2+.10),.5,z,.18,H-.7,.14);
   if(kind==='housing'||kind==='villas'){for(let f=1;f<floors;f++)for(const side of[-1,1]){box(3,0,f*3.5,side*(D/2+1),W-5,.17,2);box(3,0,f*3.5+.2,side*(D/2+1.8),W-5,.85,.12);}}
   if(kind==='commercial'||kind==='offices'){box(3,0,3.3,D/2+2,W+2,.22,4.4);for(let x=-12;x<=12;x+=6)box(3,x,0,D/2+1,.35,3.3,.35);box(1,0,.4,D/2+.09,W-2,2.6,.1);}
+  // Entrance recess, planted balcony edges and roof service/solar structures.
+  box(1,0,.1,D/2+.12,4.2,3,.15);box(3,0,3.15,D/2+1.2,5.5,.18,2.5);
+  if(kind==='offices')for(const side of[-1,1])for(let x=-12;x<=12;x+=3)box(3,x,3.5,side*(D/2+.7),.2,H-3.5,1.4);
+  for(let x=-9;x<=9;x+=6){box(1,x,H+.6,-6,4.5,.15,6);box(3,x,H+.25,-6,.15,.4,5);}
   box(0,0,H+.25,0,7,2.1,8);box(2,-8,H+.25,5,5,1.2,4);box(2,8,H+.25,-6,5,1.2,4);
   return parts.map((g,i)=>({geometry:mergeGeometries(g),material:[facade,glass,roof,trim][i]}));
  }
  const palettes=[0xd1c7b4,0xc9b8a5,0xe0dbcc,0xbfbfb0,0xb99d85,0xcec7bb];
+ function aerialPrototype(kind,floors){const parts=[],H=floors*3.5;const block=(x,y,z,w,h,d)=>{const g=new T.BoxGeometry(w,h,d);g.translate(x,y+h/2,z);parts.push(g);};
+ if(kind==='offices'){block(0,0,0,30,7,34);block(0,7,0,26,Math.max(1,H-12),29);block(2,H-5,0,18,5,24);}
+ else if(kind==='institutional'){block(-10,0,0,10,H,34);block(5,0,-12,20,H,10);block(5,0,12,20,H,10);}
+ else if(kind==='villas'){block(0,0,0,30,H,34);block(0,H,0,30,.4,34);block(-8,H+.4,0,10,1.5,12);}
+ else{block(0,0,0,30,H,34);block(0,H,0,31,.5,35);if(floors>5)block(0,H+.5,0,12,2,14);}
+ const geo=mergeGeometries(parts);parts.forEach(g=>g.dispose());return geo;}
  const farMaterial=facade.clone();farMaterial.onBeforeCompile=shader=>{shader.vertexShader='varying vec3 vUrbanLocal;varying vec3 vUrbanN;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvUrbanLocal=position;vUrbanN=normal;');shader.fragmentShader='varying vec3 vUrbanLocal;varying vec3 vUrbanN;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  if(abs(vUrbanN.y)<.5){float u=abs(vUrbanN.x)>.5?vUrbanLocal.z:vUrbanLocal.x;float px=mod(u+18.,4.),py=mod(vUrbanLocal.y,3.5);float pane=step(.6,px)*step(px,3.4)*step(.7,py)*step(py,2.8);diffuseColor.rgb*=mix(1.,.40,pane);}else if(vUrbanN.y>.5)diffuseColor.rgb*=vec3(.66,.57,.46);`);};farMaterial.customProgramCacheKey=()=> 'urban-aerial-floor-pattern-v1';
- for(const b of buildings){const key=b.kind+':'+b.floors+':'+Math.floor(b.x/(mobile?1200:500))+':'+Math.floor(b.z/(mobile?1200:500));if(!bins.has(key))bins.set(key,[]);bins.get(key).push(b);}
- const prototypes=new Map(),farPrototypes=new Map(),detailBatches=[];for(const list of bins.values()){const first=list[0],key=first.kind+first.floors;if(!prototypes.has(key))prototypes.set(key,mobile?[]:prototype(first.kind,first.floors));if(!farPrototypes.has(key)){const g=new T.BoxGeometry(30,first.floors*3.5,34);g.translate(0,first.floors*3.5/2,0);farPrototypes.set(key,g);}
+ for(const b of buildings){const key=b.kind+':'+b.floors+':'+Math.floor(b.x/(mobile?2400:b.regional?1000:500))+':'+Math.floor(b.z/(mobile?2400:b.regional?1000:500));if(!bins.has(key))bins.set(key,[]);bins.get(key).push(b);}
+ const prototypes=new Map(),farPrototypes=new Map(),detailBatches=[];for(const list of bins.values()){const first=list[0],key=first.kind+first.floors;if(!prototypes.has(key))prototypes.set(key,mobile?[]:prototype(first.kind,first.floors));if(!farPrototypes.has(key)){farPrototypes.set(key,aerialPrototype(first.kind,first.floors));}
  const detailed=[];for(const part of [...prototypes.get(key),{geometry:farPrototypes.get(key),material:farMaterial}]){const mesh=new T.InstancedMesh(part.geometry,part.material,list.length);for(let i=0;i<list.length;i++){const b=list[i];dummy.position.set(b.x,b.y,b.z);dummy.scale.set(b.w/30,1,b.d/34);dummy.rotation.set(0,0,0);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);if(part.material===facade||part.material===farMaterial)mesh.setColorAt(i,new T.Color(palettes[(i+first.variant)%palettes.length]));}mesh.castShadow=part.material!==farMaterial;mesh.receiveShadow=true;mesh.computeBoundingSphere();root.add(mesh);if(part.material===farMaterial)detailBatches.push({detailed,far:mesh,x:list.reduce((a,b)=>a+b.x,0)/list.length,z:list.reduce((a,b)=>a+b.z,0)/list.length});else detailed.push(mesh);}}
  let lodX=Infinity,lodZ=Infinity,lodY=Infinity;function update(camera){if(Math.hypot(camera.position.x-lodX,camera.position.z-lodZ)<8&&Math.abs(camera.position.y-lodY)<5)return;lodX=camera.position.x;lodZ=camera.position.z;lodY=camera.position.y;for(const b of detailBatches){const close=!mobile&&Math.hypot(camera.position.x-b.x,camera.position.z-b.z)<550&&camera.position.y<220;for(const m of b.detailed)m.visible=close;b.far.visible=!close;}}
  roadParts.forEach(g=>g.dispose());
@@ -65,6 +76,6 @@ export function buildPlannedUrban(scene,city,architecture,m,data,{mobile=false}=
  function surfaces(items,material,lift,name){const groups=new Map();for(const p of items)for(const poly of p.polygons){if(poly[0].length<4)continue;const shape=new T.Shape(poly[0].map(v=>new T.Vector2(v[0],-v[1])));for(const h of poly.slice(1))shape.holes.push(new T.Path(h.map(v=>new T.Vector2(v[0],-v[1]))));const base=new T.ShapeGeometry(shape);base.rotateX(-Math.PI/2);const flat=base.toNonIndexed(),src=flat.getAttribute('position'),vertices=[],uv=[];
  function triangle(a,b,c,depth=0){const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),ab=dist(a,b),bc=dist(b,c),ca=dist(c,a);if(Math.max(ab,bc,ca)>(mobile?96:24)&&depth<18){if(ab>=bc&&ab>=ca){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];triangle(a,m,c,depth+1);triangle(m,b,c,depth+1);}else if(bc>=ca){const m=[(b[0]+c[0])/2,(b[1]+c[1])/2];triangle(a,b,m,depth+1);triangle(a,m,c,depth+1);}else{const m=[(c[0]+a[0])/2,(c[1]+a[1])/2];triangle(a,b,m,depth+1);triangle(m,b,c,depth+1);}return;}for(const[x,z]of[a,b,c]){vertices.push(x,(city.ground(x,z)||0)+lift+.18,z);uv.push(x/5,z/5);}}
  for(let i=0;i<src.count;i+=3)triangle([src.getX(i),src.getZ(i)],[src.getX(i+1),src.getZ(i+1)],[src.getX(i+2),src.getZ(i+2)]);flat.dispose();base.dispose();const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.computeVertexNormals();const key=Math.floor(p.bounds[0]/500)+':'+Math.floor(p.bounds[1]/500);if(!groups.has(key))groups.set(key,[]);groups.get(key).push(geo);}for(const parts of groups.values()){const mesh=new T.Mesh(mergeGeometries(parts),material);mesh.name=name;mesh.receiveShadow=true;root.add(mesh);parts.forEach(p=>p.dispose());}}
- surfaces(blues,m.water,.06,'Official planned water network');
- return {root,update,surface:(x,z)=>onRoad(x,z)?(city.ground(x,z)||0)+.33:undefined,buildings,blocks,parcels,greens,blocked,developmentAt,greenAt,waterAt,onRoad,roadSurfaceMode:'terrain-atlas',roadCount:roads.length,waterCount:blues.length,buildingCount:buildings.length,counts:Object.fromEntries(['housing','villas','offices','commercial','institutional'].map(k=>[k,buildings.filter(b=>b.kind===k).length]))};
+ const plannedWater=m.water.clone();plannedWater.onBeforeCompile=m.water.onBeforeCompile;plannedWater.customProgramCacheKey=m.water.customProgramCacheKey;plannedWater.polygonOffset=true;plannedWater.polygonOffsetFactor=-2;plannedWater.polygonOffsetUnits=-2;surfaces(blues,plannedWater,.06,'Official planned water network');
+ return {root,update,surface:(x,z)=>onRoad(x,z)?(city.ground(x,z)||0)+.33:undefined,buildings,blocks,parcels,greens,trafficLines:data.trafficLines||[],blocked,developmentAt,greenAt,waterAt,onRoad,roadSurfaceMode:'terrain-atlas',roadCount:roads.length,waterCount:blues.length,buildingCount:buildings.length,counts:Object.fromEntries(['housing','villas','offices','commercial','institutional'].map(k=>[k,buildings.filter(b=>b.kind===k).length]))};
 }
