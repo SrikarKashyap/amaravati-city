@@ -104,7 +104,7 @@ async function main(){
 
   $('#arrival-name').textContent=record.site.name;$('#arrival-note').textContent=record.unlocated?'Project gallery':'Explore on foot or from above';$('#arrival .eyebrow').textContent=placeType(record.site).toUpperCase();
 
-  const u=new URL(location.href);u.searchParams.set('site',record.site.id);history.replaceState(null,'',u);dirtyShadows=true;}
+  const u=new URL(location.href);u.searchParams.set('site',record.site.id);u.searchParams.delete('view');history.replaceState(null,'',u);dirtyShadows=true;}
 
  function details(record){selected=record;$('#building-info').hidden=false;$('#projects').hidden=true;$('#environment').hidden=true;$('#info-name').textContent=record.site.name;$('#info-summary').textContent=placeDescription(record.site);$('#info-kind').textContent=placeType(record.site).toUpperCase();$('#info-facts').replaceChildren();$('#cutaway').hidden=!record.canopy;$('#walk-here').hidden=Boolean(record.unlocated);focus(record);}
 
@@ -112,7 +112,7 @@ async function main(){
 
  $('#building-count').textContent=groups.length;listProjects();$('#project-search').oninput=listProjects;$('#close-projects').onclick=()=>$('#projects').hidden=true;$('#open-projects').onclick=()=>{if(mode!=='orbit')setMode('orbit');$('#projects').hidden=!$('#projects').hidden;$('#building-info').hidden=true;$('#environment').hidden=true};$('#close-info').onclick=()=>$('#building-info').hidden=true;$('#open-settings').onclick=()=>{if(mode!=='orbit')setMode('orbit');$('#environment').hidden=!$('#environment').hidden;$('#open-settings').setAttribute('aria-expanded',String(!$('#environment').hidden));$('#building-info').hidden=true;$('#projects').hidden=true};$('#close-settings').onclick=()=>{$('#environment').hidden=true;$('#open-settings').setAttribute('aria-expanded','false')};$('#walk-here').onclick=()=>setMode('walk');$('#orbit-here').onclick=()=>focus(selected);$('#cutaway').onclick=()=>{cutaway=!cutaway;architecture.setCutaway(cutaway);if(cutaway){const p=selected.group.position;tween={at:performance.now(),from:camera.position.clone(),to:p.clone().add(new T.Vector3(130,165,-155)),fromTarget:controls.target.clone(),toTarget:p.clone().add(new T.Vector3(0,7,0))};}else focus(selected);$('#cutaway').setAttribute('aria-pressed',String(cutaway));$('#cutaway').textContent=cutaway?'Restore canopy':'Reveal interior';dirtyShadows=true};
 
- document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));function masterplan(){focus(assemblyModel,true);const p=assemblyModel.group.position;camera.position.set(p.x+1050,p.y+650,p.z+1250);controls.target.set(p.x,p.y+40,p.z+100);controls.update();}
+ document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));function masterplan(){focus(assemblyModel,true);const p=assemblyModel.group.position;camera.position.set(p.x+1050,p.y+650,p.z+1250);controls.target.set(p.x,p.y+40,p.z+100);controls.update();const u=new URL(location.href);u.searchParams.set('view','masterplan');history.replaceState(null,'',u);}
 
  $('#home').onclick=()=>{masterplan();$('#building-info').hidden=true;$('#projects').hidden=true};
 
