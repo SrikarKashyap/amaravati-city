@@ -1,4 +1,5 @@
 export function placeType(site){
+ if(site.kind==='district-amenity')return site.category;
 
  const n=(site.id+' '+site.name).toLowerCase();
 
@@ -21,6 +22,7 @@ export function placeType(site){
 }
 
 export function placeDescription(site){
+ if(site.kind==='district-amenity')return site.description;
 
  const n=(site.id+' '+site.name).toLowerCase();
 
