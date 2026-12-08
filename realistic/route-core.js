@@ -1,0 +1,41 @@
+// Road distances follow the cached GIS topology. Coordinates never define new links.
+export const toWorld=([lon,lat])=>[(lon-80.607)*111320*Math.cos(16.511*Math.PI/180),-(lat-16.511)*110540];
+export const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+export function projectLine(point,line){
+ let best=null,total=0;const lengths=[];for(let i=1;i<line.length;i++){const length=distance(line[i-1],line[i]);lengths.push(length);total+=length;}
+ let travelled=0;for(let i=1;i<line.length;i++){const a=line[i-1],b=line[i],length=lengths[i-1],t=length?Math.max(0,Math.min(1,((point[0]-a[0])*(b[0]-a[0])+(point[1]-a[1])*(b[1]-a[1]))/(length*length))):0,p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],d=distance(point,p);if(!best||d<best.distance)best={point:p,distance:d,segment:i,t,fraction:total?(travelled+length*t)/total:0};travelled+=length;}
+ return best;
+}
+export function makeRouter(data){
+ const {nodes,edges,components}=data,adj=nodes.map(()=>[]),grid=new Map(),cell=250;
+ edges.forEach((e,index)=>{const[a,b,w,line]=e;adj[a].push({to:b,w,index,reverse:false});adj[b].push({to:a,w,index,reverse:true});const xs=line.map(p=>p[0]),zs=line.map(p=>p[1]);for(let x=Math.floor(Math.min(...xs)/cell);x<=Math.floor(Math.max(...xs)/cell);x++)for(let z=Math.floor(Math.min(...zs)/cell);z<=Math.floor(Math.max(...zs)/cell);z++){const key=x+','+z;if(!grid.has(key))grid.set(key,[]);grid.get(key).push(index);}});
+ function snaps(endpoint){
+  const p=endpoint.point,max=endpoint.rings?180:600,candidates=new Set(),cx=Math.floor(p[0]/cell),cz=Math.floor(p[1]/cell),radius=Math.ceil(max/cell);
+  for(let x=cx-radius;x<=cx+radius;x++)for(let z=cz-radius;z<=cz+radius;z++)for(const i of grid.get(x+','+z)||[])candidates.add(i);
+  let found=[];for(const index of candidates){const hit=projectLine(p,edges[index][3]);if(!hit)continue;let access=hit.distance,anchor=p;if(endpoint.rings){for(const ring of endpoint.rings){const boundary=projectLine(hit.point,ring);if(boundary&&boundary.distance<access){access=boundary.distance;anchor=boundary.point;}}}if(access<=max)found.push({...hit,access,anchor,index,component:components[edges[index][0]]});}
+  found.sort((a,b)=>a.access-b.access);if(!found.length)return[];return found.filter(h=>h.access<=found[0].access+(endpoint.rings?18:60)).slice(0,12);
+ }
+ function route(start,end){
+  const ss=snaps(start),es=snaps(end);if(!ss.length||!es.length)throw Error('No mapped road access was found close enough to '+(!ss.length?start.name:end.name)+'.');
+  let pairs=[];for(const a of ss)for(const b of es)if(a.component===b.component)pairs.push([a,b]);pairs.sort((a,b)=>a[0].access+a[1].access-b[0].access-b[1].access);
+  if(!pairs.length)throw Error('These locations are on disconnected sections of the GIS road network. Choose another destination.');
+  const [s,e]=pairs[0],sv=nodes.length,ev=sv+1,extra=new Map([[sv,[]],[ev,[]]]);
+  const link=(a,b,w,line)=>{if(!extra.has(a))extra.set(a,[]);if(!extra.has(b))extra.set(b,[]);extra.get(a).push({to:b,w,line});extra.get(b).push({to:a,w,line:[...line].reverse()});};
+  function split(hit,virtual){const[a,b,w,line]=edges[hit.index],before=[...line.slice(0,hit.segment),hit.point],after=[hit.point,...line.slice(hit.segment)];link(virtual,a,w*hit.fraction,[...before].reverse());link(virtual,b,w*(1-hit.fraction),after);}
+  split(s,sv);split(e,ev);
+  if(s.index===e.index){const line=edges[s.index][3],low=s.fraction<=e.fraction?s:e,high=low===s?e:s,coords=[low.point,...line.slice(low.segment,high.segment),high.point];link(sv,ev,edges[s.index][2]*Math.abs(e.fraction-s.fraction),low===s?coords:coords.reverse());}
+  const costs=new Float64Array(nodes.length+2);costs.fill(Infinity);costs[sv]=0;const prev=new Map(),heap=[];
+  function push(item){heap.push(item);let i=heap.length-1;while(i){const p=(i-1)>>1;if(heap[p][0]<=item[0])break;heap[i]=heap[p];i=p;}heap[i]=item;}
+  function pop(){const top=heap[0],last=heap.pop();if(heap.length){let i=0;while(i*2+1<heap.length){let c=i*2+1;if(c+1<heap.length&&heap[c+1][0]<heap[c][0])c++;if(heap[c][0]>=last[0])break;heap[i]=heap[c];i=c;}heap[i]=last;}return top;}
+  push([0,sv]);while(heap.length){const[cost,node]=pop();if(cost!==costs[node])continue;if(node===ev)break;for(const edge of [...(adj[node]||[]),...(extra.get(node)||[])]){const next=cost+edge.w;if(next<costs[edge.to]){costs[edge.to]=next;prev.set(edge.to,{from:node,edge});push([next,edge.to]);}}}
+  if(!Number.isFinite(costs[ev]))throw Error('A connected road route could not be found.');
+  const segments=[],edgeIds=[];let at=ev;while(at!==sv){const record=prev.get(at),edge=record.edge;let line=edge.line;if(!line){line=edges[edge.index][3];if(edge.reverse)line=[...line].reverse();edgeIds.push(edge.index);}segments.push(line);at=record.from;}
+  const points=[];for(const line of segments.reverse())for(const p of line)if(!points.length||distance(points.at(-1),p)>.01)points.push(p);
+  return {points,distanceM:costs[ev],startAccess:s.access,endAccess:e.access,startRoad:s.point,endRoad:e.point,startAnchor:s.anchor,endAnchor:e.anchor,edgeIds,startName:start.name,endName:end.name,resolutionM:data.resolutionM};
+ }
+ return{route,snaps,data};
+}
+export function makeJourney(points){
+ const cumulative=[0];for(let i=1;i<points.length;i++)cumulative.push(cumulative.at(-1)+distance(points[i-1],points[i]));const total=cumulative.at(-1);
+ return{total,sample(metres){const m=Math.max(0,Math.min(total,metres));let lo=1,hi=cumulative.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(cumulative[mid]<m)lo=mid+1;else hi=mid;}const i=lo,a=points[i-1]||points[0],b=points[i]||a,l=cumulative[i]-cumulative[i-1],t=l?(m-cumulative[i-1])/l:0;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}};
+}

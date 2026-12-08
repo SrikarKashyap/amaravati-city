@@ -22,6 +22,7 @@ export function installJoyride({showPanel,details,assemblyModel,setMode,masterpl
   [()=>touchLayout()?'#walk-controls':'#hint','Walk through the city','Use the movement buttons on a phone, or WASD and arrow keys on a keyboard. Drag the view to look around.',()=>{showPanel();setMode('walk');}],
   ['[data-mode="fly"]','Take to the sky','Fly lets you move freely above the streets and buildings.',()=>{placement.cancel();reset();setMode('fly');}],
   [()=>touchLayout()?'#altitude-controls':'#hint','Rise, lower and move','Use Rise and Lower on a phone, or Q and E on a keyboard. WASD moves you forward and sideways; Shift boosts speed.',()=>setMode('fly')],
+  ['#open-navigation','Find your road route','Search an APCRDA plot code or choose a place, then find its road distance. Fly the route or follow it by car inside the city.',reset],
   ['#home','Return to the capital’s heart','Overview brings you back to the government core at any time.',reset],
   ['#open-settings','Make the city your own','Settings brings the lighting, graphics and scene controls together.',reset],
   ['#time','Change the light','Move the time slider to see the city from morning through sunset and evening.',settings],
