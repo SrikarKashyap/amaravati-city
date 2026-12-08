@@ -1,0 +1,42 @@
+{
+  "source": "https://polyhaven.com/a/asphalt_01",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://polyhaven.com/license",
+  "authors": {
+    "Dario Barresi": "Processing ",
+    "Charlotte Baglioni": "Photography"
+  },
+  "asset": "Asphalt 01",
+  "maps": {
+    "Diffuse": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_01/asphalt_01_diff_1k.jpg",
+    "nor_gl": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_01/asphalt_01_nor_gl_1k.jpg",
+    "Rough": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_01/asphalt_01_rough_1k.jpg"
+  },
+  "normalPacking": "OpenGL normal RGB, photographed roughness in alpha",
+  "outputs": [
+    {
+      "file": "realistic-assets\\asphalt-color.webp",
+      "bytes": 247168,
+      "size": 1024,
+      "sha256": "3a943f038f9af6219ed1c9f31ccf18718ccbf15175a8da386893910e568f39b8"
+    },
+    {
+      "file": "realistic-assets\\asphalt-normal.webp",
+      "bytes": 832356,
+      "size": 1024,
+      "sha256": "ab48fa0f1b524fb1d6d0fff4f7f883b219603f5ade3d6ae84965220254c32083"
+    },
+    {
+      "file": "realistic-assets\\mobile\\asphalt-color.webp",
+      "bytes": 44424,
+      "size": 512,
+      "sha256": "ee3767ebd27cab7258917f366b0362d997bb5c39dd27e350f238611b31617b78"
+    },
+    {
+      "file": "realistic-assets\\mobile\\asphalt-normal.webp",
+      "bytes": 177792,
+      "size": 512,
+      "sha256": "bd537d938d517c4b4e33fab726c8f8130f3b06378741bfdd1c002b4c5044cb26"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {buildRoadDetails} from './road-details.js?v=e0cd3e6fbc';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
 import {installNavigation} from './navigation.js?v=cf0dfa215e';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
@@ -27,7 +28,7 @@ import {createRoadMaterials} from '../road-materials.js';
 
 import {chunkTerrain} from '../terrain-chunks.js';
 
-import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=6e9094eed0';
+import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=95bf0d42bf';
 
 import {buildCompletedCity} from './buildings.js?v=81cf825b50';
 
@@ -46,7 +47,7 @@ import {buildPlannedUrban} from './urban.js?v=e431f7fb5a';
 const profile=getRenderProfile({userAgent:navigator.userAgent,mobileHint:navigator.userAgentData?.mobile||false,viewportWidth:innerWidth,viewportHeight:innerHeight,touchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia('(pointer: coarse)').matches,deviceMemory:navigator.deviceMemory,forceMobile:new URLSearchParams(location.search).get('quality')==='mobile'});
 const PI=Math.PI,$=s=>document.querySelector(s),message=$('#load-message');
 
-const DATA_VERSIONS={"./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"144773e00e","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"0b5e63f193","./data/catalog.json":"bf141ac2ae","./data/completed-projects.json":"4bc198cafd","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"7080e4772c","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
+const DATA_VERSIONS={"./data/road-details.json.gz":"27c80bad8f","./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"144773e00e","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"0b5e63f193","./data/catalog.json":"bf141ac2ae","./data/completed-projects.json":"4bc198cafd","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"7080e4772c","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
 const dataUrl=url=>url+(url.includes('?')?'&':'?')+'v='+(DATA_VERSIONS[url]||'1');
 const startupAt=performance.now();
 const yieldStartup=()=>new Promise(resolve=>setTimeout(resolve,0));
@@ -62,7 +63,7 @@ async function main(){
 
  const scene=new T.Scene();scene.fog=new T.FogExp2(0xc8c7b1,.00015);const camera=new T.PerspectiveCamera(56,innerWidth/innerHeight,.3,28000);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.09;controls.minDistance=10;controls.maxDistance=14000;controls.maxPolarAngle=PI/2-.025;
 
- const [data,extra,manifest,meta,terrainBytes,m,urbanData,layout,themeDefinitions,naturalWaterData,parkDefinitions]=await Promise.all([json('./data/catalog.json'),json('./data/completed-projects.json'),json('./data/city-manifest.json'),unzip('./data/city-metadata.json.gz'),unzip(profile.terrain,false),createMaterials(renderer,scene,profile),unzip('./data/planned-urban.json.gz'),unzip('./data/scene-layout.json.gz'),json('./data/theme-venues.json'),unzip('./data/natural-water.json.gz'),json('./data/park-amenities.json')]);urbanData.layout=layout;const naturalWaterAt=makeNaturalWaterMask(naturalWaterData);
+ const [data,extra,manifest,meta,terrainBytes,m,urbanData,layout,themeDefinitions,naturalWaterData,parkDefinitions,roadDefinitions]=await Promise.all([json('./data/catalog.json'),json('./data/completed-projects.json'),json('./data/city-manifest.json'),unzip('./data/city-metadata.json.gz'),unzip(profile.terrain,false),createMaterials(renderer,scene,profile),unzip('./data/planned-urban.json.gz'),unzip('./data/scene-layout.json.gz'),json('./data/theme-venues.json'),unzip('./data/natural-water.json.gz'),json('./data/park-amenities.json'),unzip('./data/road-details.json.gz')]);urbanData.layout=layout;const naturalWaterAt=makeNaturalWaterMask(naturalWaterData);
 
  message.textContent='Opening Amaravati…';
 
@@ -190,11 +191,12 @@ async function main(){
 
  navigation=installNavigation({scene,camera,controls,city,groups,showPanel,prepare(){setMode('orbit');showGallery(false);},loadJSON:json,loadGzip:unzip});$('#route-to-project').onclick=()=>navigation.openTo(selected);
  installCityGuide({initialDistrict:query.get('district'),themeVenues,details,data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
+ const roadDetails=buildRoadDetails(scene,city,m,roadDefinitions,profile);
  let lastFrame=0,lastShadowAnimation=0,lastList=0;const lastGroundFocus=new T.Vector3();function frame(now){requestAnimationFrame(frame);if(profile.frameInterval&&now-lastFrame<profile.frameInterval)return;lastFrame=now;const frameStart=performance.now();let dt=Math.min((now-last)/1000,.04);last=now;if(document.hidden)return;time+=dt;
 
   m.water.userData.time.value=time;lake.material.uniforms.rippleTime.value=time;lake.visible=!profile.mobile&&quality==='high'&&!gallery&&camera.position.distanceTo(assemblyModel.group.position)<2000;if(tween){const t=Math.min(1,(now-tween.at)/1100),f=t*t*(3-2*t);camera.position.lerpVectors(tween.from,tween.to,f);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,f);controls.update();if(t===1)tween=null;}else if(!navigation.active){if(mode==='orbit')controls.update();else updateWalking(dt);}navigation.update(dt);
 
-  const focusPoint=viewBounds();urban.update(camera);if(!gallery)existing.update({position:focusPoint},now);for(const r of architecture.models)if(!r.unlocated)r.group.visible=!gallery&&Math.hypot(camera.position.x-r.group.position.x,camera.position.z-r.group.position.z)<16000;
+  const focusPoint=viewBounds();roadDetails.root.visible=!gallery;roadDetails.update(camera,day,focusPoint);urban.update(camera);if(!gallery)existing.update({position:focusPoint},now);for(const r of architecture.models)if(!r.unlocated)r.group.visible=!gallery&&Math.hypot(camera.position.x-r.group.position.x,camera.position.z-r.group.position.z)<16000;
 
   if(treesEnabled&&!gallery){landscape.update(camera,time,mode==='walk',quality);if(botanical.update(camera,time,quality))dirtyShadows=true;}streetscape.update?.(time);const cars=trafficEnabled&&!gallery?street.update(time,camera):0;shadows(focusPoint);if(trafficEnabled&&mode==='walk'&&now-lastShadowAnimation>120){renderer.shadowMap.needsUpdate=true;lastShadowAnimation=now;}if(now-lastList>140){lastList=now;labels();}atmosphere.update(camera,day);const renderStart=performance.now();renderer.render(scene,camera);renderer.domElement.dataset.cpuUpdate=(renderStart-frameStart).toFixed(1);renderer.domElement.dataset.cpuRender=(performance.now()-renderStart).toFixed(1);frameCount++;
 
