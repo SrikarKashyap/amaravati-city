@@ -1,5 +1,5 @@
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
-import {installNavigation} from './navigation.js?v=a414e04eeb';
+import {installNavigation} from './navigation.js?v=cf0dfa215e';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
 import {buildThemeVenues} from './theme-venues.js?v=1ff8b26baa';
 import {installJoyride} from './joyride.js?v=7b626402a9';
