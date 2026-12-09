@@ -1,6 +1,6 @@
 import {buildRoadDetails} from './road-details.js?v=365e9e7f2c';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
-import {installNavigation} from './navigation.js?v=dd9d38e176';
+import {installNavigation} from './navigation.js?v=6fb45d259a';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
 import {buildThemeVenues} from './theme-venues.js?v=1ff8b26baa';
 import {installJoyride} from './joyride.js?v=ae0f29a6f0';
