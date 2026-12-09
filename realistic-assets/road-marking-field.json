@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "bounds": [
+    -24000,
+    -9000,
+    -1000,
+    13000
+  ],
+  "phasePeriodM": 96.0,
+  "lateralEncoding": "(red*255-128)/8 metres",
+  "phaseEncoding": "green=cos, blue=sin",
+  "alphaEncoding": "128=two lanes,255=four lanes",
+  "cameraDependent": false,
+  "fieldProfiles": [
+    {
+      "profile": "mobile",
+      "size": 2048,
+      "downloadBytes": 918054,
+      "gpuBytes": 16777216,
+      "bounds": [
+        -24000,
+        -9000,
+        -1000,
+        13000
+      ],
+      "markedFieldPixels": 520236
+    },
+    {
+      "profile": "desktop",
+      "size": 4096,
+      "downloadBytes": 2116135,
+      "gpuBytes": 67108864,
+      "bounds": [
+        -24000,
+        -9000,
+        -1000,
+        13000
+      ],
+      "markedFieldPixels": 2083574
+    }
+  ]
+}

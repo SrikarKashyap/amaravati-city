@@ -1,4 +1,4 @@
-import {buildRoadDetails} from './road-details.js?v=e0cd3e6fbc';
+import {buildRoadDetails} from './road-details.js?v=365e9e7f2c';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
 import {installNavigation} from './navigation.js?v=cf0dfa215e';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
@@ -28,7 +28,7 @@ import {createRoadMaterials} from '../road-materials.js';
 
 import {chunkTerrain} from '../terrain-chunks.js';
 
-import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=95bf0d42bf';
+import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=601cf71335';
 
 import {buildCompletedCity} from './buildings.js?v=81cf825b50';
 

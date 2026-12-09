@@ -4,7 +4,7 @@ import {HDRLoader} from 'three/addons/HDRLoader.js';
 export async function createMaterials(renderer,scene,{mobile=false}={}){
  const loader=new T.TextureLoader(),max=Math.min(mobile?2:8,renderer.capabilities.getMaxAnisotropy()),assetRoot=mobile?'./realistic-assets/mobile/':'./realistic-assets/';
  const tex=async(name,color=false)=>{const t=await loader.loadAsync(assetRoot+name+'.webp'+(name.startsWith('asphalt-')?'?v=photo-roads-1':''));if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=max;return t};
- const leafTask=tex('leaf-single',true),roadTask=Promise.all(['road-atlas.png?v=citywide2','regional-road-atlas.png?v=citywide2'].map(n=>loader.loadAsync(assetRoot+n))),envTask=mobile?null:new HDRLoader().loadAsync('./realistic-assets/daylight-1k.hdr');
+ const leafTask=tex('leaf-single',true),roadTask=Promise.all(['road-atlas.png?v=citywide2','regional-road-atlas.png?v=citywide2','road-marking-field.png?v=permanent1'].map(n=>loader.loadAsync(assetRoot+n))),envTask=mobile?null:new HDRLoader().loadAsync('./realistic-assets/daylight-1k.hdr');
  const maps={};await Promise.all(['grass','concrete','paving','asphalt','bark'].map(async n=>{maps[n]=await Promise.all(mobile&&n!=='asphalt'?[tex(n+'-color',true)]:[tex(n+'-color',true),tex(n+'-normal')])}));
  const pbr=(name,color,repeat=1)=>{const map=maps[name][0].clone(),normalMap=maps[name][1]?.clone()||null;map.repeat.setScalar(repeat);map.needsUpdate=true;if(normalMap){normalMap.repeat.setScalar(repeat);normalMap.needsUpdate=true;}return new T.MeshStandardMaterial({map,normalMap,normalScale:new T.Vector2(.4,.4),color,roughness:.88})};
  const m={
@@ -27,8 +27,7 @@ export async function createMaterials(renderer,scene,{mobile=false}={}){
  m.leaf=new T.MeshStandardMaterial({map:await leafTask,color:0xdbe8db,alphaTest:.42,side:T.DoubleSide,roughness:.8});m.leaf.map.wrapS=m.leaf.map.wrapT=T.ClampToEdgeWrapping;
  m.water.userData.time={value:0};m.water.onBeforeCompile=shader=>{shader.uniforms.uWaterTime=m.water.userData.time;shader.vertexShader='varying vec3 vWaterWorld;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWaterWorld=(modelMatrix*vec4(transformed,1.)).xyz;');shader.fragmentShader='varying vec3 vWaterWorld;\nuniform float uWaterTime;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(normal+vec3(sin(vWaterWorld.x*1.8+uWaterTime)*.035,cos(vWaterWorld.z*2.1+uWaterTime*.7)*.035,0.));');};m.water.customProgramCacheKey=()=> 'amaravati-lake-ripples-v1';
  let env;if(mobile){const sky=document.createElement('canvas');sky.width=64;sky.height=32;const c=sky.getContext('2d'),g=c.createLinearGradient(0,0,0,32);g.addColorStop(0,'#66879d');g.addColorStop(.5,'#bfc6bf');g.addColorStop(1,'#77846a');c.fillStyle=g;c.fillRect(0,0,64,32);env=new T.CanvasTexture(sky);env.colorSpace=T.SRGBColorSpace;env.mapping=T.EquirectangularReflectionMapping;m.silver.metalness=.08;m.glass.metalness=.05;m.water.metalness=0;}else{env=await envTask;env.mapping=T.EquirectangularReflectionMapping;const gen=new T.PMREMGenerator(renderer);scene.environment=gen.fromEquirectangular(env).texture;gen.dispose();}scene.background=env;scene.backgroundBlurriness=.03;scene.environmentIntensity=.65;
- const emptyRoadPaint=new T.DataTexture(new Uint8Array([0,0,0,255]),1,1);emptyRoadPaint.needsUpdate=true;m.roadPaint={texture:{value:emptyRoadPaint},bounds:{value:new T.Vector4(0,0,1,1)},night:{value:0}};
- [m.roadAtlas,m.regionalRoadAtlas]=await roadTask;m.roadAtlas.userData.regional=m.regionalRoadAtlas;m.roadAtlas.userData.paint=m.roadPaint;m.roadAtlas.userData.asphaltColor=m.asphalt.map;m.roadAtlas.userData.asphaltSurface=m.asphalt.normalMap;m.roadAtlas.wrapS=m.roadAtlas.wrapT=m.regionalRoadAtlas.wrapS=m.regionalRoadAtlas.wrapT=T.ClampToEdgeWrapping;m.roadAtlas.anisotropy=max;
+ const [roadAtlas,regionalAtlas,markingField]=await roadTask;m.roadAtlas=roadAtlas;m.regionalRoadAtlas=regionalAtlas;markingField.colorSpace=T.NoColorSpace;markingField.generateMipmaps=false;markingField.minFilter=markingField.magFilter=T.LinearFilter;markingField.wrapS=markingField.wrapT=T.ClampToEdgeWrapping;m.roadPaint={texture:{value:markingField},bounds:{value:new T.Vector4(-24000,-9000,23000,22000)},night:{value:0}};m.roadAtlas.userData.regional=m.regionalRoadAtlas;m.roadAtlas.userData.paint=m.roadPaint;m.roadAtlas.userData.asphaltColor=m.asphalt.map;m.roadAtlas.userData.asphaltSurface=m.asphalt.normalMap;m.roadAtlas.wrapS=m.roadAtlas.wrapT=m.regionalRoadAtlas.wrapS=m.regionalRoadAtlas.wrapT=T.ClampToEdgeWrapping;m.roadAtlas.anisotropy=m.regionalRoadAtlas.anisotropy=max;
  m.grass.userData.landscape=true;
  return m;
 }
@@ -72,7 +71,11 @@ export function withRoadAtlas(source,atlas,legacyOverlay=false){
   Object.assign(shader.uniforms,{uRoadAtlas:{value:atlas},uRegionalRoadAtlas:{value:atlas.userData.regional||atlas},uAsphaltColor:{value:atlas.userData.asphaltColor},uAsphaltSurface:{value:atlas.userData.asphaltSurface},uRoadPaint:atlas.userData.paint.texture,uRoadPaintBounds:atlas.userData.paint.bounds,uRoadNight:atlas.userData.paint.night});
   shader.vertexShader='varying vec2 vRoadWorld;\n'+shader.vertexShader;
   shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvRoadWorld=(modelMatrix*vec4(transformed,1.)).xz;');
-  shader.fragmentShader='uniform sampler2D uRoadAtlas;uniform sampler2D uRegionalRoadAtlas;uniform sampler2D uAsphaltColor;uniform sampler2D uAsphaltSurface;uniform sampler2D uRoadPaint;uniform vec4 uRoadPaintBounds;uniform float uRoadNight;varying vec2 vRoadWorld;\n'+shader.fragmentShader;
+  shader.fragmentShader=`uniform sampler2D uRoadAtlas;uniform sampler2D uRegionalRoadAtlas;uniform sampler2D uAsphaltColor;uniform sampler2D uAsphaltSurface;uniform sampler2D uRoadPaint;uniform vec4 uRoadPaintBounds;uniform float uRoadNight;varying vec2 vRoadWorld;
+float roadStripe(float d,float width){float aa=max(fwidth(d),.015);return (1.-smoothstep(width*.5-aa*.5,width*.5+aa*.5,abs(d)))*min(1.,width/aa);}
+float roadWindow(float s,float low,float high){float aa=max(fwidth(s),.025);return smoothstep(low-aa,low+aa,s)*(1.-smoothstep(high-aa,high+aa,s));}
+float roadArrow(float lateral,float along){float shaft=roadStripe(lateral,.26)*roadWindow(along,-1.4,.3);float head=roadStripe(lateral,max(0.,1.6-along))*roadWindow(along,.3,1.6);return max(shaft,head);}
+`+shader.fragmentShader;
   if(legacyOverlay)shader.fragmentShader=shader.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nvec2 legacyUV=(vRoadWorld-vec2(-24000.,-9000.))/vec2(23000.,22000.);if(all(greaterThanEqual(legacyUV,vec2(0.)))&&all(lessThanEqual(legacyUV,vec2(1.)))){vec3 legacyRoad=texture2D(uRegionalRoadAtlas,legacyUV).rgb;if(max(legacyRoad.r,legacyRoad.g)>.1)discard;}');
   shader.fragmentShader=shader.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
  vec3 roadClass=vec3(0.);
@@ -83,7 +86,14 @@ export function withRoadAtlas(source,atlas,legacyOverlay=false){
  float roadAmount=smoothstep(.35,.65,roadClass.r);
  vec2 paintUV=(vRoadWorld-uRoadPaintBounds.xy)/uRoadPaintBounds.zw;
  vec3 paintSample=vec3(0.);
- if(all(greaterThanEqual(paintUV,vec2(0.)))&&all(lessThanEqual(paintUV,vec2(1.)))){float edgeFade=smoothstep(0.,.08,min(min(paintUV.x,paintUV.y),min(1.-paintUV.x,1.-paintUV.y)));paintSample=texture2D(uRoadPaint,vec2(paintUV.x,1.-paintUV.y)).rgb*edgeFade;}
+ if(all(greaterThanEqual(paintUV,vec2(0.)))&&all(lessThanEqual(paintUV,vec2(1.)))){
+  vec4 roadField=texture2D(uRoadPaint,vec2(paintUV.x,1.-paintUV.y));
+  if(roadField.a>.2){float lateral=(roadField.r*255.-128.)/8.;vec2 phaseVector=roadField.gb*2.-1.;float confidence=smoothstep(.4,.9,length(phaseVector));float station=mod(atan(phaseVector.y,phaseVector.x+1e-7)/6.28318530718*96.+96.,96.);float four=step(.75,roadField.a);float halfWidth=mix(3.5,6.8,four);float phaseAA=clamp(fwidth(station),.03,3.);float dash=1.-smoothstep(3.-phaseAA,3.+phaseAA,mod(station,12.));
+   paintSample.r=max(roadStripe(abs(lateral)-halfWidth,.15),mix(roadStripe(lateral,.13),roadStripe(abs(lateral)-3.4,.13),four)*dash);
+   paintSample.g=roadStripe(abs(lateral)-.13,.10)*four;
+   float arrowS=(mod(station-35.+48.,96.)-48.)*(lateral<0.?1.:-1.);float arrows=roadArrow(abs(lateral)-1.7,arrowS);if(four>.5)arrows=max(arrows,roadArrow(abs(lateral)-5.05,arrowS));paintSample.r=max(paintSample.r,arrows);paintSample*=confidence;
+  }
+ }
  vec2 asphaltUV=vRoadWorld/3.;
  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.19,.22,.15),roadClass.g);
  if(roadAmount>.005){
@@ -96,10 +106,9 @@ export function withRoadAtlas(source,atlas,legacyOverlay=false){
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.82,.59,.13),paintSample.g*roadAmount);
  }
  `);
-  shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=vec3(1.,.72,.39)*paintSample.b*uRoadNight*max(roadClass.r,roadClass.g)*.22;');
   shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
  if(roadAmount>.005){vec3 roadBump=texture2D(uAsphaltSurface,asphaltUV).rgb*2.-1.;vec3 roadN=normalize(mat3(viewMatrix)*vec3(roadBump.x*.18,1.,-roadBump.y*.18));normal=normalize(mix(normal,roadN,roadAmount*.7));}
  `);
  };
- material.customProgramCacheKey=()=>key+'-photographic-terrain-roads-v3-'+legacyOverlay;return material;
+ material.customProgramCacheKey=()=>key+'-permanent-road-field-v4-'+legacyOverlay;return material;
 }
