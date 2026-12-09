@@ -30,9 +30,9 @@ import {chunkTerrain} from '../terrain-chunks.js';
 
 import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=601cf71335';
 
-import {buildCompletedCity} from './buildings.js?v=81cf825b50';
+import {buildCompletedCity} from './buildings.js?v=337cc9fbeb';
 
-import {buildLandscape} from './landscape.js?v=ca026162b2';
+import {buildLandscape} from './landscape.js?v=ebabca76d4';
 
 import {buildStreetLife} from './street-life.js?v=02e4a2f261';
 
@@ -47,7 +47,7 @@ import {buildPlannedUrban} from './urban.js?v=e431f7fb5a';
 const profile=getRenderProfile({userAgent:navigator.userAgent,mobileHint:navigator.userAgentData?.mobile||false,viewportWidth:innerWidth,viewportHeight:innerHeight,touchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia('(pointer: coarse)').matches,deviceMemory:navigator.deviceMemory,forceMobile:new URLSearchParams(location.search).get('quality')==='mobile'});
 const PI=Math.PI,$=s=>document.querySelector(s),message=$('#load-message');
 
-const DATA_VERSIONS={"./data/road-details.json.gz":"27c80bad8f","./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"144773e00e","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"0b5e63f193","./data/catalog.json":"bf141ac2ae","./data/completed-projects.json":"4bc198cafd","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"7080e4772c","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
+const DATA_VERSIONS={"./data/road-details.json.gz":"27c80bad8f","./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"144773e00e","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"0b5e63f193","./data/catalog.json":"c895ff4724","./data/completed-projects.json":"4bc198cafd","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"7080e4772c","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
 const dataUrl=url=>url+(url.includes('?')?'&':'?')+'v='+(DATA_VERSIONS[url]||'1');
 const startupAt=performance.now();
 const yieldStartup=()=>new Promise(resolve=>setTimeout(resolve,0));

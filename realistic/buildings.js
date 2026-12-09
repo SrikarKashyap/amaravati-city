@@ -127,9 +127,48 @@ export function buildCompletedCity(scene,city,sites,m,additions=[],{mobile=false
   else {const n=Math.max(2,Math.min(6,Math.floor(d/55))),h=/group d/i.test(site.name)?29:42;for(let i=0;i<n;i++)apartment(b,0,(i-(n-1)/2)*Math.min(60,d/(n+.2)),Math.min(45,w*.65),26,h);}
   b.finish();register(site,b.group,{height:61,entrance:[x+w*.45,z-d*.45],radius:Math.max(w,d)*.55,design:site.id==='happynest'?'12 towers, G+18 floors, documented by APCRDA. Facade and amenity details interpreted.':'Confirmed housing project and official parcel; completed elevations and block counts are representative.'});
  }
- function quantum(site){const[x,z]=site.world;let xx=x,zz=z;if(site.id==='quantum-t1')xx-=135;if(site.id==='quantum-t2')xx+=135;const b=batch(site.name,site,xx,zz);platform(b,105,100);
-  if(site.id==='quantum-centre'){b.box(0,0,0,88,17,54,m.glass);for(let y=0;y<20;y+=5)b.box(0,y,0,92,.5,58,m.ivory);for(let i=-8;i<=8;i++)b.box(i*5,.5,-27.5,.35,16,.5,m.silver);b.box(0,17,0,42,5,30,m.ivory);b.collider(0,0,88,54);buildingCount++}else tower(b,0,0,52,58,205,false);
-  b.finish();register(site,b.group,{height:site.id==='quantum-centre'?23:205,entrance:[xx,zz-73],radius:100,design:site.id==='quantum-centre'?'Confirmed AQCC facility; architectural skin interpreted.':'L&T confirms twin B+G+47 office towers. Height and facade interpreted; placement schematic within official Quantum Valley parcel.'});}
+ function quantumCentre(b){
+  // D-shaped G+1 building and paired flared fins from APCRDA's published banner.
+  const rx=34,rz=24,back=12,bodyHeight=12.2,frontZ=x=>-rz*Math.sqrt(Math.max(0,1-(x/rx)**2));
+  platform(b,100,90,true);
+  const plan=new T.Shape();plan.moveTo(-rx,0);plan.absellipse(0,0,rx,rz,PI,0,true);plan.lineTo(rx,-back);plan.lineTo(-rx,-back);plan.closePath();
+  function slab(shape,y,height,material){const g=new T.ExtrudeGeometry(shape,{depth:height,bevelEnabled:false,curveSegments:mobile?40:80});g.rotateX(-PI/2);g.translate(0,y,0);b.add(g,material);}
+  const glass=new T.MeshStandardMaterial({name:'AQCC continuous blue curved glazing',color:0x315a71,roughness:.23,metalness:.38});
+  slab(plan,.6,bodyHeight-.6,glass);slab(plan,.35,.38,m.ivory);slab(plan,bodyHeight,.5,m.ivory);
+  // Slender vertical frames trace the actual curved facade, rather than a box grid.
+  const n=mobile?56:88;
+  for(let i=0;i<=n;i++){const a=PI-i/n*PI,x=rx*Math.cos(a),z=-rz*Math.sin(a)-.12;b.beam([x,.72,z],[x,bodyHeight+.15,z],.07,m.silver);}
+  for(const y of [6.3,11.95])for(let i=0;i<n;i++){const a=PI-i/n*PI,c=PI-(i+1)/n*PI;b.beam([rx*Math.cos(a),y,-rz*Math.sin(a)-.13],[rx*Math.cos(c),y,-rz*Math.sin(c)-.13],.065,m.silver);}
+  for(const side of [-1,1])for(let z=1;z<back;z+=2.7)b.box(side*(rx+.04),.75,z,.14,11.2,.13,m.silver);
+  // The white emblem is architectural volume: two slim masts flare across the glass.
+  function finBand(sign,lo,hi,height,segments){const v=[],indices=[];
+   for(let i=0;i<=segments;i++){const x=lo+(hi-lo)*i/segments,z=frontZ(x)-.75,top=height(x);for(const [y,d]of [[.55,0],[top,0],[.55,1.15],[top,1.15]])v.push(sign*x,y,z+d);}
+   for(let i=0;i<segments;i++){const a=i*4,c=a+4;indices.push(a,c,a+1,a+1,c,c+1,a+2,a+3,c+2,a+3,c+3,c+2,a+1,c+1,a+3,a+3,c+1,c+3,a,a+2,c,a+2,c+2,c);}
+   const end=segments*4;indices.push(0,1,2,1,3,2,end,end+2,end+1,end+1,end+2,end+3);
+   if(sign>0)for(let i=0;i<indices.length;i+=3)[indices[i+1],indices[i+2]]=[indices[i+2],indices[i+1]];
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(indices);g.computeVertexNormals();b.add(g,m.ivory);
+  }
+  for(const sign of [-1,1]){finBand(sign,.48,4.4,()=>25.4,12);finBand(sign,4.4,25,x=>.8+12.2*((25-x)/20.6)**2.15,mobile?32:64);}
+  // Recessed rear roof terraces and screened services visible in the reference.
+  b.box(0,12.7,5,46,1.45,12,m.ivory);b.box(0,14.15,7,35,.4,8,m.ivory);b.box(0,12.9,-1.2,40,.8,.12,glass);
+  for(const x of [-11,0,11]){b.box(x,14.55,7,6,1.1,3,m.silver);for(let i=-2;i<=2;i++)b.box(x+i,15.65,7,.12,.12,3.2,m.dark);}
+  // Curved pedestrian apron, front lawns and entry walk stay inside the campus.
+  const apron=new T.Shape();apron.moveTo(-40,0);apron.absellipse(0,0,40,31.5,PI,0,true);apron.lineTo(36,0);apron.absellipse(0,0,36,26,0,PI,false);apron.closePath();slab(apron,.14,.12,m.stone);
+  b.box(0,.16,-37,4,.12,15,m.stone);for(const side of [-1,1]){b.box(side*43,.13,0,4,.12,70,m.stone);b.box(side*18,.14,-36,20,.08,1.4,m.stone);for(const x of [8,27])b.cylinder(side*x,.18,-34,1.1,.55,m.leaf,1.35,12);}
+  // Segmented collision follows the curved footprint and leaves the outer corners clear.
+  for(let x=-32;x<=32;x+=4){const z=frontZ(x);b.collider(x,(z+back)/2,4,back-z);}
+  publicSpaces.push({x:b.group.position.x,z:b.group.position.z-34,w:58,d:24,noTrees:true,site:'quantum-centre'});
+  b.group.userData.form='D-shaped footprint, curved curtain wall and paired sweeping white fins';
+  if(typeof document!=='undefined')for(const [word,x]of [['QUANTUM',18],['VALLEY',-18]]){
+   const canvas=document.createElement('canvas');canvas.width=mobile?512:1024;canvas.height=128;const ctx=canvas.getContext('2d');ctx.fillStyle='#17283c';ctx.font='bold 98px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(word,canvas.width/2,65,canvas.width-12);
+   const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;const label=new T.Mesh(new T.PlaneGeometry(word==='QUANTUM'?14:11,2.25),new T.MeshBasicMaterial({map:texture,transparent:true,alphaTest:.1,side:T.DoubleSide,depthWrite:false}));label.position.set(x,13.65,frontZ(x)-.6);label.rotation.y=Math.atan2(x/(rx*rx),frontZ(x)/(rz*rz));label.name='Quantum Valley roof signage';b.group.add(label);
+  }
+  buildingCount++;
+ }
+ function quantum(site){const[x,z]=site.world;let xx=x,zz=z;if(site.id==='quantum-t1')xx-=135;if(site.id==='quantum-t2')xx+=135;const b=batch(site.name,site,xx,zz);
+  if(site.id==='quantum-centre')quantumCentre(b);else{platform(b,105,100);tower(b,0,0,52,58,205,false);}
+  b.finish();register(site,b.group,{height:site.id==='quantum-centre'?25.4:205,entrance:[xx,zz-(site.id==='quantum-centre'?43:73)],radius:site.id==='quantum-centre'?70:100,design:site.id==='quantum-centre'?'Curved glass frontage, twin flared white fins and stepped roof from APCRDA’s design and construction reference.':'L&T confirms twin B+G+47 office towers. Height and facade interpreted; placement schematic within official Quantum Valley parcel.'});}
+
  for(const site of sites){if(!site.world||site.status!=='construction')continue;if(site.id==='agc-e-01b')legislature(site);else if(site.id==='agc-f-01')court(site);else if(['agc-e-11','agc-e-12'].includes(site.id))offices(site);else if(site.id.startsWith('quantum-'))quantum(site);else residential(site);}
  for(let idx=0;idx<additions.length;idx++){
   const site=additions[idx],unlocated=!site.world,[x,z]=site.world||[100000+idx*500,100000];

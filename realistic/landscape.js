@@ -3,7 +3,7 @@ import {mergeGeometries} from 'three/addons/BufferGeometryUtils.js';
 const PI=Math.PI;
 export function buildLandscape(scene,city,architecture,m,urban=null,{impostors=false,preparedPoints=null}={}){
  let seed=8871;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
- const root=new T.Group();root.name='Photographic foliage and landscaping';scene.add(root);const patches=[],treePoints=preparedPoints?(impostors?preparedPoints:preparedPoints.map(p=>({...p,color:new T.Color(0xc1ccb3)}))):[],dummy=new T.Object3D();
+ const root=new T.Group();root.name='Photographic foliage and landscaping';scene.add(root);if(preparedPoints)preparedPoints=preparedPoints.filter(p=>!(architecture.publicSpaces||[]).some(s=>s.site==='quantum-centre'&&s.noTrees&&Math.abs(p.x-s.x)<s.w/2&&Math.abs(p.z-s.z)<s.d/2));const patches=[],treePoints=preparedPoints?(impostors?preparedPoints:preparedPoints.map(p=>({...p,color:new T.Color(0xc1ccb3)}))):[],dummy=new T.Object3D();
  const template=new T.Group(),trunks=[],leaves=[];
  function branch(a,b,r1,r2){const d=new T.Vector3(...b).sub(new T.Vector3(...a)),g=new T.CylinderGeometry(r2,r1,d.length(),7);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),d.clone().normalize()));g.translate(...a.map((v,i)=>(v+b[i])/2));trunks.push(g)}
  branch([0,0,0],[0,6,0],.27,.10);
