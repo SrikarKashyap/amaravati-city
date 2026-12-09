@@ -1,6 +1,15 @@
 // Road distances follow the cached GIS topology. Coordinates never define new links.
 export const toWorld=([lon,lat])=>[(lon-80.607)*111320*Math.cos(16.511*Math.PI/180),-(lat-16.511)*110540];
 export const distance=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+export function roadDirections(points){
+ const cumulative=[0];for(let i=1;i<points.length;i++)cumulative.push(cumulative.at(-1)+distance(points[i-1],points[i]));
+ const keep=new Set([0,points.length-1]),stack=[[0,points.length-1]];
+ while(stack.length){const[a,b]=stack.pop();let far=12,index=-1;const dx=points[b][0]-points[a][0],dz=points[b][1]-points[a][1],length=dx*dx+dz*dz;for(let i=a+1;i<b;i++){const t=length?Math.max(0,Math.min(1,((points[i][0]-points[a][0])*dx+(points[i][1]-points[a][1])*dz)/length)):0,d=Math.hypot(points[i][0]-points[a][0]-t*dx,points[i][1]-points[a][1]-t*dz);if(d>far){far=d;index=i;}}if(index>=0){keep.add(index);stack.push([a,index],[index,b]);}}
+ const indices=[...keep].sort((a,b)=>a-b),bearing=(a,b)=>(Math.atan2(b[0]-a[0],a[1]-b[1])*180/Math.PI+360)%360;
+ const steps=[];if(indices.length>1)steps.push({kind:'head',atM:0,bearing:bearing(points[indices[0]],points[indices[1]])});
+ for(let j=1;j<indices.length-1;j++){const a=indices[j-1],b=indices[j],c=indices[j+1],before=bearing(points[a],points[b]),after=bearing(points[b],points[c]),angle=((after-before+540)%360)-180;if(Math.abs(angle)>35)steps.push({kind:Math.abs(angle)>145?'uturn':angle>0?'right':'left',atM:cumulative[b],bearing:after});}
+ return{steps,totalM:cumulative.at(-1)};
+}
 export function projectLine(point,line){
  let best=null,total=0;const lengths=[];for(let i=1;i<line.length;i++){const length=distance(line[i-1],line[i]);lengths.push(length);total+=length;}
  let travelled=0;for(let i=1;i<line.length;i++){const a=line[i-1],b=line[i],length=lengths[i-1],t=length?Math.max(0,Math.min(1,((point[0]-a[0])*(b[0]-a[0])+(point[1]-a[1])*(b[1]-a[1]))/(length*length))):0,p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],d=distance(point,p);if(!best||d<best.distance)best={point:p,distance:d,segment:i,t,fraction:total?(travelled+length*t)/total:0};travelled+=length;}

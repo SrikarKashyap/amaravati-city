@@ -1,9 +1,9 @@
 import {buildRoadDetails} from './road-details.js?v=365e9e7f2c';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
-import {installNavigation} from './navigation.js?v=cf0dfa215e';
+import {installNavigation} from './navigation.js?v=dd9d38e176';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
 import {buildThemeVenues} from './theme-venues.js?v=1ff8b26baa';
-import {installJoyride} from './joyride.js?v=7b626402a9';
+import {installJoyride} from './joyride.js?v=ae0f29a6f0';
 import {getRenderProfile} from './profile.js?v=4b98dece23';
 import {unpackTerrain} from './packed-terrain.js?v=a8c2c0664e';
 import {installWalkPlacement} from './walk-placement.js?v=a3626970ea';
@@ -189,10 +189,10 @@ async function main(){
  if(query.get('view')==='masterplan'||(!query.has('mode')&&!query.has('site')&&!query.has('district')))masterplan();
  else if(query.get('mode')==='walk'||query.get('mode')==='fly')setMode(query.get('mode'));
 
- navigation=installNavigation({scene,camera,controls,city,groups,showPanel,prepare(){setMode('orbit');showGallery(false);},loadJSON:json,loadGzip:unzip});$('#route-to-project').onclick=()=>navigation.openTo(selected);
+ navigation=installNavigation({scene,camera,controls,city,groups,showPanel,prepare(){setMode('orbit');showGallery(false);},loadJSON:json,loadGzip:unzip,mapData:urbanData});$('#route-to-project').onclick=()=>navigation.openTo(selected);
  installCityGuide({initialDistrict:query.get('district'),themeVenues,details,data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
  const roadDetails=buildRoadDetails(scene,city,m,roadDefinitions,profile);
- let lastFrame=0,lastShadowAnimation=0,lastList=0;const lastGroundFocus=new T.Vector3();function frame(now){requestAnimationFrame(frame);if(profile.frameInterval&&now-lastFrame<profile.frameInterval)return;lastFrame=now;const frameStart=performance.now();let dt=Math.min((now-last)/1000,.04);last=now;if(document.hidden)return;time+=dt;
+ let lastFrame=0,lastShadowAnimation=0,lastList=0;const lastGroundFocus=new T.Vector3();function frame(now){requestAnimationFrame(frame);if(profile.frameInterval&&now-lastFrame<profile.frameInterval)return;lastFrame=now;const frameStart=performance.now();let dt=Math.min((now-last)/1000,.04);last=now;if(document.hidden||navigation?.mapActive)return;time+=dt;
 
   m.water.userData.time.value=time;lake.material.uniforms.rippleTime.value=time;lake.visible=!profile.mobile&&quality==='high'&&!gallery&&camera.position.distanceTo(assemblyModel.group.position)<2000;if(tween){const t=Math.min(1,(now-tween.at)/1100),f=t*t*(3-2*t);camera.position.lerpVectors(tween.from,tween.to,f);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,f);controls.update();if(t===1)tween=null;}else if(!navigation.active){if(mode==='orbit')controls.update();else updateWalking(dt);}navigation.update(dt);
 
