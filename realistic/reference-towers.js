@@ -50,5 +50,9 @@ export function referenceTowerParts(style,block){
   // Paired offset office wings above a common street block.
   block(-7,-3,11,26,[14,0],[0,1]);block(7,5,11,22,[14,0],[0,.72]);block(-7,-3,12,27,[-1,1],[0,1],1);
  }
+ if(style===13){block(-2,-2,5,6,[0,1],[2.1,1],3);block(6,4,2.6,3.2,[0,1],[1.15,1],3);block(-6,6,5,3,[0,1],[.25,1],4);}
+ if(style===15){block(-2,-5,5,6,[0,1],[2.1,1],3);block(6,1,2.6,3.2,[0,1],[1.15,1],3);block(-6,3,5,3,[0,1],[.25,1],4);}
+ if(style===16){block(-7,-5,5,6,[0,1],[2.1,1],3);block(7,5,2.6,3.2,[0,.72],[1.15,.72],3);block(-7,5,5,3,[0,1],[.25,1],4);}
+
  return parts;
 }
