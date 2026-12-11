@@ -20,9 +20,9 @@ export async function sendFeedback(draft,{fetchImpl=fetch,signal,honey='',timeou
  const request=async()=>{
   if(signal?.aborted)throw new FeedbackError('cancelled');
   let response;
-  const payload={url:'https://formsubmit.co/ajax/660593d9ea7519d6df8cd3bcdea5c4e9',body:new URLSearchParams({_subject:draft.subject,message:draft.body,_url:'https://amaravati-city.onrender.com/',_template:'table',_honey:honey})};
+  const payload={url:'https://formsubmit.co/ajax/660593d9ea7519d6df8cd3bcdea5c4e9',body:new URLSearchParams({_subject:draft.subject,message:draft.body,_url:'https://amaravati-city.onrender.com/',_template:'table',_honey:honey,...(draft.reference?{Reference:draft.reference}:{})})};
   try{response=await fetchImpl(payload.url,{
-   method:'POST',headers:{Accept:'application/json'},signal:controller.signal,credentials:'omit',
+   method:'POST',headers:{Accept:'application/json'},signal:controller.signal,credentials:'omit',keepalive:true,
    body:payload.body
   });}catch(error){if(error instanceof FeedbackError)throw error;throw new FeedbackError('network');}
   if(!response.ok)throw new FeedbackError(response.status===429?'rate-limit':'service',response.status);
@@ -34,24 +34,50 @@ export async function sendFeedback(draft,{fetchImpl=fetch,signal,honey='',timeou
 }
 export function saveFeedbackDraft(storage,draft){try{storage?.setItem(FEEDBACK_DRAFT_KEY,JSON.stringify(draft));return true;}catch{return false;}}
 export function loadFeedbackDraft(storage){try{const d=JSON.parse(storage?.getItem(FEEDBACK_DRAFT_KEY)||'null');return d&&typeof d.message==='string'?d:null;}catch{return null;}}
-export function installFeedback({showPanel,getContext,stop}){
- const $=s=>document.querySelector(s),form=$('#feedback-form'),status=$('#feedback-status'),button=form.querySelector('[type=submit]'),copy=$('#copy-feedback');let context={},sending=false,attempt=null,storage;try{storage=localStorage;}catch{}
- const fields=()=>({type:$('#feedback-type').value,message:$('#feedback-message').value,includeView:$('#feedback-context').checked});
- const draft=()=>buildFeedbackDraft({...fields(),context});
- const save=()=>saveFeedbackDraft(storage,{...fields(),attempt});
- const showPending=()=>{status.textContent='Awaiting delivery confirmation…';status.dataset.state='pending';button.textContent='Awaiting confirmation';copy.disabled=false;};
- const restore=()=>{const saved=loadFeedbackDraft(storage);if(saved&&!$('#feedback-message').value){attempt=saved.attempt||null;$('#feedback-message').value=saved.message;if([...$('#feedback-type').options].some(o=>o.value===saved.type))$('#feedback-type').value=saved.type;$('#feedback-context').checked=saved.includeView!==false;}};
- for(const id of ['feedback-message','feedback-type','feedback-context'])$('#'+id).addEventListener('input',()=>{if(!sending){attempt=null;status.textContent='';button.textContent='Send feedback';}save();});
- $('#open-feedback').onclick=()=>{restore();context=getContext();stop();showPanel('feedback');if(sending&&status.dataset.state==='pending')showPending();else if(!sending){if(attempt?.message===$('#feedback-message').value&&attempt.state!=='error'){status.textContent='Confirmation unavailable. Your feedback may already have been delivered.';status.dataset.state='unconfirmed';button.textContent='Send again';}else{status.textContent='';button.textContent='Send feedback';}}$('#feedback-message').focus({preventScroll:true});};
- $('#close-feedback').onclick=()=>{save();showPanel();$('#open-feedback').focus({preventScroll:true});};
- form.onsubmit=async event=>{
-  event.preventDefault();if(sending||!form.reportValidity())return;
-  if(!$('#feedback-message').value.trim()){status.textContent='Enter your feedback.';$('#feedback-message').focus();return;}
-  const content=draft(),message=$('#feedback-message').value,started=performance.now();attempt={message,state:'pending',at:Date.now()};const saved=save();
-  sending=true;button.disabled=copy.disabled=true;button.textContent='Sending…';form.setAttribute('aria-busy','true');status.textContent='';status.dataset.state='sending';
-  try{await sendFeedback(content,{honey:$('#feedback-website').value,onSlow:showPending});attempt=null;if($('#feedback-message').value===message){$('#feedback-message').value='';try{storage?.removeItem(FEEDBACK_DRAFT_KEY);}catch{}}else save();status.textContent='Feedback sent. Thank you.';status.dataset.state='sent';}
-  catch(error){const retained=saved?'Your draft is saved.':'Your message is still here.';const uncertain=!['rejected','rate-limit'].includes(error.code);status.textContent=(uncertain?'Confirmation unavailable. Your feedback may already have been delivered.':error.code==='rate-limit'?'Too many attempts. Try again shortly.':'The feedback service did not accept this message.')+' '+retained;status.dataset.state=uncertain?'unconfirmed':'error';attempt={message,state:status.dataset.state,at:Date.now()};save();console.warn('Feedback delivery:',error.code||'error',error.status||0);}
-  finally{sending=false;button.disabled=copy.disabled=false;button.textContent=status.dataset.state==='unconfirmed'?'Send again':'Send feedback';form.setAttribute('aria-busy','false');status.dataset.durationMs=String(Math.round(performance.now()-started));}
+export const FEEDBACK_OUTBOX_KEY='amaravati.feedback.outbox.v1';
+export function createFeedbackOutbox({storage,deliver=sendFeedback,now=Date.now,makeId=()=>crypto.randomUUID(),setTimer=setTimeout,clearTimer=clearTimeout}={}){
+ let running=false,timer=null;
+ const read=()=>{const items=JSON.parse(storage.getItem(FEEDBACK_OUTBOX_KEY)||'[]');if(!Array.isArray(items))throw Error('Invalid outbox');return items;};
+ const write=items=>{storage.setItem(FEEDBACK_OUTBOX_KEY,JSON.stringify(items));};
+ const schedule=()=>{clearTimer(timer);timer=null;try{const items=read();if(items.length)timer=setTimer(()=>{void flush();},Math.max(1000,Math.min(...items.map(i=>Math.max(i.nextAttempt||0,i.leaseUntil||0)))-now()));}catch{}};
+ async function flushUnlocked(){
+  if(running)return;running=true;clearTimer(timer);timer=null;
+  try{
+   let item;while((item=read().find(i=>Math.max(i.nextAttempt||0,i.leaseUntil||0)<=now()))){
+    const items=read(),stored=items.find(i=>i.id===item.id);if(!stored)continue;stored.leaseUntil=now()+FEEDBACK_TIMEOUT_MS+10000;write(items);
+    try{await deliver({...item.draft,reference:item.id});write(read().filter(i=>i.id!==item.id));}
+    catch{const latest=read(),retry=latest.find(i=>i.id===item.id);if(retry){retry.attempts=(retry.attempts||0)+1;retry.nextAttempt=now()+Math.min(86400000,120000*4**Math.min(retry.attempts-1,5));retry.leaseUntil=0;write(latest);}}
+   }
+  }catch{}finally{running=false;schedule();}
+ }
+ async function flush(){const locks=globalThis.navigator?.locks;if(locks)return locks.request('amaravati-feedback-outbox',{ifAvailable:true},lock=>lock?flushUnlocked():schedule());return flushUnlocked();}
+ return {
+  enqueue(draft){const items=read(),existing=items.find(i=>i.draft.body===draft.body&&i.draft.subject===draft.subject);if(existing)return existing.id;if(items.length>=100)throw Error('Outbox full');const id=makeId();items.push({id,draft:{subject:draft.subject,body:draft.body},createdAt:now(),attempts:0,nextAttempt:now(),leaseUntil:0});write(items);return id;},
+  flush,
+  wake(){clearTimer(timer);timer=setTimer(()=>{void flush();},0);},
+  stop(){clearTimer(timer);timer=null;}
  };
- copy.onclick=async()=>{try{if(!form.reportValidity())return;await navigator.clipboard.writeText(draft().body);status.textContent='Copied';}catch{status.textContent='Copy unavailable';}};
+}
+export function installFeedback({showPanel,getContext,stop}){
+ const $=s=>document.querySelector(s),form=$('#feedback-form'),status=$('#feedback-status'),button=form.querySelector('[type=submit]');let context={},submitting=false,storage;try{storage=localStorage;}catch{}
+ const outbox=createFeedbackOutbox({storage});
+ const fields=()=>({type:$('#feedback-type').value,message:$('#feedback-message').value,includeView:$('#feedback-context').checked});
+ const save=()=>saveFeedbackDraft(storage,fields());
+ const restore=()=>{const saved=loadFeedbackDraft(storage);if(saved&&!$('#feedback-message').value){$('#feedback-message').value=saved.message;if([...$('#feedback-type').options].some(o=>o.value===saved.type))$('#feedback-type').value=saved.type;$('#feedback-context').checked=saved.includeView!==false;}};
+ const close=()=>{save();showPanel();$('#open-feedback').focus({preventScroll:true});};
+ for(const id of ['feedback-message','feedback-type','feedback-context'])$('#'+id).addEventListener('input',()=>{save();status.textContent='';});
+ $('#open-feedback').onclick=()=>{restore();context=getContext();stop();form.hidden=false;$('#feedback-confirmation').hidden=true;status.textContent='';showPanel('feedback');$('#feedback-message').focus({preventScroll:true});};
+ $('#close-feedback').onclick=close;$('#feedback-done').onclick=close;
+ form.onsubmit=event=>{
+  event.preventDefault();if(submitting||!form.reportValidity())return;
+  if(!$('#feedback-message').value.trim()){status.textContent='Enter your feedback.';$('#feedback-message').focus();return;}
+  submitting=true;button.disabled=true;
+  try{
+   if(!$('#feedback-website').value)outbox.enqueue(buildFeedbackDraft({...fields(),context}));
+   $('#feedback-message').value='';try{storage?.removeItem(FEEDBACK_DRAFT_KEY);}catch{}
+   form.hidden=true;$('#feedback-confirmation').hidden=false;$('#feedback-done').focus({preventScroll:true});outbox.wake();
+  }catch{status.textContent='Couldn’t save your feedback. Please try again.';}
+  finally{submitting=false;button.disabled=false;}
+ };
+ addEventListener('online',()=>outbox.wake());addEventListener('storage',event=>{if(event.key===FEEDBACK_OUTBOX_KEY)outbox.wake();});document.addEventListener('visibilitychange',()=>{if(!document.hidden)outbox.wake();});outbox.wake();
 }
