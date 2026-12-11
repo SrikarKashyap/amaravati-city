@@ -9,7 +9,7 @@ import {getRenderProfile,renderPixelRatio} from './profile.js?v=a16f9401b6';
 import {unpackTerrain} from './packed-terrain.js?v=2825cf706a';
 import {installWalkPlacement} from './walk-placement.js?v=932849b0a1';
 import {installCityGuide} from './city-guide.js?v=7d00ad4343';
-import {installPhoneCanopies} from './phone-canopies.js?v=4e506a6296';
+import {installPhoneCanopies,preparePhoneCanopies} from './phone-canopies.js?v=c58ef47a16';
 import {installMobileTrees} from './mobile-trees.js?v=f53a11c405';
 import {placeType,placeDescription,statusLabel} from '../place-copy.js?v=9a0db0902c';
 
@@ -21,7 +21,7 @@ import {Reflector} from 'three/addons/Reflector.js';
 
 import {CityStream} from '../stream.js';
 
-import {setupCityBuildings} from '../city-buildings.js?v=e449606a19';
+import {setupCityBuildings,prepareCityBuildingAssets} from '../city-buildings.js?v=47a818c669';
 
 import {contextMaterials} from '../context.js';
 
@@ -64,7 +64,8 @@ async function main(){
 
  const scene=new T.Scene();scene.fog=new T.FogExp2(0xc8c7b1,.00015);const camera=new T.PerspectiveCamera(56,innerWidth/innerHeight,.3,28000);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.09;controls.minDistance=10;controls.maxDistance=14000;controls.maxPolarAngle=PI/2-.025;
 
- const [data,extra,manifest,meta,terrainBytes,m,urbanData,layout,themeDefinitions,naturalWaterData,parkDefinitions,roadDefinitions,roadGeometryBytes]=await Promise.all([json('./data/catalog.json'),json('./data/completed-projects.json'),json('./data/city-manifest.json'),unzip('./data/city-metadata.json.gz'),unzip(profile.terrain,false),createMaterials(renderer,scene,profile),unzip('./data/planned-urban.json.gz'),unzip('./data/scene-layout.json.gz'),json('./data/theme-venues.json'),unzip('./data/natural-water.json.gz'),json('./data/park-amenities.json'),unzip('./data/road-details.json.gz'),unzip('./data/road-geometry.bin.gz',false)]);phase('assets-fetch-decompress-parse');urbanData.layout=layout;const naturalWaterAt=makeNaturalWaterMask(naturalWaterData);
+ const existingAssetTask=prepareCityBuildingAssets(profile),phoneCanopyTask=profile.mobile?preparePhoneCanopies():null;
+ const [data,extra,manifest,meta,terrainBytes,m,urbanData,layout,themeDefinitions,naturalWaterData,parkDefinitions,roadDefinitions,roadGeometryBytes]=await Promise.all([json('./data/catalog.json'),json('./data/completed-projects.json'),json('./data/city-manifest.json'),unzip('./data/city-metadata.json.gz'),unzip(profile.terrain,false),createMaterials(renderer,scene,profile),unzip('./data/planned-urban.json.gz'),unzip('./data/scene-layout.json.gz'),json('./data/theme-venues.json'),unzip('./data/natural-water.json.gz'),json('./data/park-amenities.json'),unzip('./data/road-details.json.gz'),unzip('./data/road-geometry.bin.gz',false),existingAssetTask,phoneCanopyTask]);phase('assets-fetch-decompress-parse');urbanData.layout=layout;const naturalWaterAt=makeNaturalWaterMask(naturalWaterData);
 
  message.textContent='Loading…';
 
@@ -92,7 +93,7 @@ async function main(){
 
  const existing=await setupCityBuildings(city,scene,profile);phase('existing-building-assets');message.textContent='Loading…';
 
- const landscape=buildLandscape(scene,city,architecture,m,urban,{impostors:true,preparedPoints:urbanData.layout.trees});phase('landscape');const street=buildStreetLife(scene,city,architecture,m,urbanData,profile);phase('street-life');const streetscape=buildStreetscape(scene,city,architecture,m,street.roads.filter(r=>!r.regional));phase('streetscape');assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Loading…';let botanical=profile.mobile?await installPhoneCanopies(landscape):await installMobileTrees(landscape,{mobile:false}),botanicalRequested=false;phase('tree-assets-and-batches');
+ const landscape=buildLandscape(scene,city,architecture,m,urban,{impostors:true,preparedPoints:urbanData.layout.trees});phase('landscape');const street=buildStreetLife(scene,city,architecture,m,urbanData,profile);phase('street-life');const streetscape=buildStreetscape(scene,city,architecture,m,street.roads.filter(r=>!r.regional));phase('streetscape');assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Loading…';let botanical=profile.mobile?await installPhoneCanopies(landscape,{assets:phoneCanopyTask}):await installMobileTrees(landscape,{mobile:false}),botanicalRequested=false;phase('tree-assets-and-batches');
  function ensureBotanical(){if(profile.mobile||botanicalRequested)return;botanicalRequested=true;installBotanical(landscape,m,botanical).then(detail=>{botanical=detail;dirtyShadows=true;}).catch(error=>console.warn('Detailed trees unavailable',error));}
 
  const activeModels=architecture.models.filter(r=>!r.unlocated),groups=[...architecture.models];

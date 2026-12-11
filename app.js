@@ -8,7 +8,7 @@ import {OrbitControls} from 'three/addons/OrbitControls.js';
 
 import {CityStream} from './stream.js';
 
-import {setupCityBuildings} from './city-buildings.js?v=e449606a19';
+import {setupCityBuildings} from './city-buildings.js?v=47a818c669';
 
 import {contextMaterials} from './context.js';
 

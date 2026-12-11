@@ -1,8 +1,9 @@
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/BufferGeometryUtils.js';
 // One shared atlas lets mixed species use two draw calls per geographic batch.
-export async function installPhoneCanopies(landscape){
- const [sideMap,topMap]=await Promise.all(['side','top'].map(n=>new T.TextureLoader().loadAsync('./realistic-assets/mobile/tree-atlas-'+n+'.webp')));
+export function preparePhoneCanopies(){return Promise.all(['side','top'].map(n=>new T.TextureLoader().loadAsync('./realistic-assets/mobile/tree-atlas-'+n+'.webp')));}
+export async function installPhoneCanopies(landscape,{assets=null}={}){
+ const [sideMap,topMap]=await (assets||Promise.all(['side','top'].map(n=>new T.TextureLoader().loadAsync('./realistic-assets/mobile/tree-atlas-'+n+'.webp'))));
  for(const t of[sideMap,topMap])t.colorSpace=T.SRGBColorSpace;
  const material=map=>{const m=new T.MeshBasicMaterial({map,alphaTest:.4,alphaToCoverage:true,side:T.DoubleSide});m.onBeforeCompile=s=>{s.vertexShader='attribute float treeTile;attribute float treeFlower;varying float vTreeFlower;\n'+s.vertexShader;s.vertexShader=s.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\nvMapUv.x=vMapUv.x/3.+treeTile/3.;vTreeFlower=treeFlower;');s.fragmentShader='varying float vTreeFlower;\n'+s.fragmentShader;s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\nif(vTreeFlower>.5){float lum=dot(sampledDiffuseColor.rgb,vec3(.299,.587,.114));diffuseColor.rgb=mix(vec3(.35,.12,.19),vec3(.94,.59,.73),clamp(lum*3.,0.,1.));}');};m.customProgramCacheKey=()=> 'phone-mixed-canopy-atlas';return m;};
  const sideMat=material(sideMap),topMat=material(topMap),parts=[];for(const a of[0,Math.PI/2]){const g=new T.PlaneGeometry(1,1);g.translate(0,.5,0);g.rotateY(a);parts.push(g);}const sideGeo=mergeGeometries(parts);parts.forEach(g=>g.dispose());const topGeo=new T.PlaneGeometry(1,1);topGeo.rotateX(-Math.PI/2);
