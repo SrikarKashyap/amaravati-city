@@ -2,7 +2,7 @@ import {installAddressMap} from './address-map.js?v=e93f73a592';
 import * as T from 'three';
 import {makeRouter,toWorld,makeJourney,distance,roadDirections} from './route-core.js?v=22b486eaaa';
 
-export function installNavigation({scene,camera,controls,city,groups,showPanel,prepare,loadJSON,loadGzip,mapData}){
+export function installNavigation({scene,camera,controls,city,groups,showPanel,prepare,loadJSON,loadGzip,mapData,carriageways=null}){
  const $=s=>document.querySelector(s),root=new T.Group();root.name='Plot lookup and GIS road navigation';scene.add(root);
  const eligible=groups.filter(r=>!r.unlocated&&r.site.kind!=='district-amenity'),byName=new Map(eligible.map(r=>[r.site.name.toLowerCase(),r]));
  for(const r of eligible){const option=document.createElement('option');option.value=r.site.name;$('#route-places').append(option);}
@@ -68,7 +68,7 @@ export function installNavigation({scene,camera,controls,city,groups,showPanel,p
 
  async function calculate(){
   if(!lookups.every(Boolean))return;clearRoute();const snapshot=[...lookups],ids=[...requestIds];$('#calculate-route').disabled=true;status('Finding the road route…');
-  try{routerPromise??=loadGzip('./data/navigation-graph.json.gz').then(data=>makeRouter(data,{roads:mapData.roads})).catch(e=>{routerPromise=null;throw e;});const router=await routerPromise;if(ids.some((id,i)=>id!==requestIds[i]))return;route=router.route(...snapshot);if(route.distanceM<1)throw Error('These locations use the same road access. Choose another destination.');drawRoute(route);gis.set(lookups,route);directions(route);$('#road-distance').textContent=km(route.distanceM);$('#road-route-names').textContent=route.startName+' → '+route.endName;$('#road-access').textContent='Road access: '+Math.round(route.startAccess)+' m from origin · '+Math.round(route.endAccess)+' m from destination';$('#route-result').hidden=false;status('APCRDA GIS road network');if(gis.active)gis.fit();else overview();$('#route-result').scrollIntoView({block:'nearest'});}
+  try{routerPromise??=loadGzip('./data/navigation-graph.json.gz').then(data=>makeRouter(data,{roads:carriageways?carriageways.map(p=>({polygons:[p]})):mapData.roads})).catch(e=>{routerPromise=null;throw e;});const router=await routerPromise;if(ids.some((id,i)=>id!==requestIds[i]))return;route=router.route(...snapshot);if(route.distanceM<1)throw Error('These locations use the same road access. Choose another destination.');drawRoute(route);gis.set(lookups,route);directions(route);$('#road-distance').textContent=km(route.distanceM);$('#road-route-names').textContent=route.startName+' → '+route.endName;$('#road-access').textContent='Road access: '+Math.round(route.startAccess)+' m from origin · '+Math.round(route.endAccess)+' m from destination';$('#route-result').hidden=false;status('APCRDA GIS road network');if(gis.active)gis.fit();else overview();$('#route-result').scrollIntoView({block:'nearest'});}
   catch(error){status(error.message||'The road route could not load. Try again.',true);}
   finally{$('#calculate-route').disabled=!lookups.every(Boolean);}
  }
