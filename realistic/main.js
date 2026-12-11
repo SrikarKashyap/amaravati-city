@@ -1,16 +1,16 @@
 import {buildRoadDetails} from './road-details.js?v=05b1e99e38';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
-import {installNavigation} from './navigation.js?v=f560bb53d5';
+import {installNavigation} from './navigation.js?v=e2d9ec2449';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
 import {buildThemeVenues} from './theme-venues.js?v=1ff8b26baa';
-import {installJoyride} from './joyride.js?v=ae0f29a6f0';
+import {installJoyride} from './joyride.js?v=98d4666868';
 import {getRenderProfile} from './profile.js?v=4b98dece23';
 import {unpackTerrain} from './packed-terrain.js?v=a8c2c0664e';
-import {installWalkPlacement} from './walk-placement.js?v=a3626970ea';
-import {installCityGuide} from './city-guide.js?v=7a073bad28';
+import {installWalkPlacement} from './walk-placement.js?v=932849b0a1';
+import {installCityGuide} from './city-guide.js?v=d445f84f81';
 import {installPhoneCanopies} from './phone-canopies.js?v=9b0b73d5f5';
 import {installMobileTrees} from './mobile-trees.js?v=f53a11c405';
-import {placeType,placeDescription,statusLabel} from '../place-copy.js?v=f809eb7e5d';
+import {placeType,placeDescription,statusLabel} from '../place-copy.js?v=9a0db0902c';
 
 import * as T from 'three';
 
@@ -65,7 +65,7 @@ async function main(){
 
  const [data,extra,manifest,meta,terrainBytes,m,urbanData,layout,themeDefinitions,naturalWaterData,parkDefinitions,roadDefinitions]=await Promise.all([json('./data/catalog.json'),json('./data/completed-projects.json'),json('./data/city-manifest.json'),unzip('./data/city-metadata.json.gz'),unzip(profile.terrain,false),createMaterials(renderer,scene,profile),unzip('./data/planned-urban.json.gz'),unzip('./data/scene-layout.json.gz'),json('./data/theme-venues.json'),unzip('./data/natural-water.json.gz'),json('./data/park-amenities.json'),unzip('./data/road-details.json.gz')]);urbanData.layout=layout;const naturalWaterAt=makeNaturalWaterMask(naturalWaterData);
 
- message.textContent='Opening Amaravati…';
+ message.textContent='Loading…';
 
  const atmosphere=buildAtmosphere(scene);
 
@@ -89,9 +89,9 @@ async function main(){
  buildParkAmenities(city,architecture,m,urbanData,parkDefinitions);
  const urban=buildPlannedUrban(scene,city,architecture,m,urbanData,profile);await yieldStartup();
 
- const existing=await setupCityBuildings(city,scene,profile);message.textContent='Opening Amaravati…';
+ const existing=await setupCityBuildings(city,scene,profile);message.textContent='Loading…';
 
- const landscape=buildLandscape(scene,city,architecture,m,urban,{impostors:true,preparedPoints:urbanData.layout.trees}),street=buildStreetLife(scene,city,architecture,m,urbanData,profile),streetscape=buildStreetscape(scene,city,architecture,m,street.roads.filter(r=>!r.regional));assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Opening Amaravati…';let botanical=profile.mobile?await installPhoneCanopies(landscape):await installMobileTrees(landscape,{mobile:false}),botanicalRequested=false;
+ const landscape=buildLandscape(scene,city,architecture,m,urban,{impostors:true,preparedPoints:urbanData.layout.trees}),street=buildStreetLife(scene,city,architecture,m,urbanData,profile),streetscape=buildStreetscape(scene,city,architecture,m,street.roads.filter(r=>!r.regional));assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Loading…';let botanical=profile.mobile?await installPhoneCanopies(landscape):await installMobileTrees(landscape,{mobile:false}),botanicalRequested=false;
  function ensureBotanical(){if(profile.mobile||botanicalRequested)return;botanicalRequested=true;installBotanical(landscape,m,botanical).then(detail=>{botanical=detail;dirtyShadows=true;}).catch(error=>console.warn('Detailed trees unavailable',error));}
 
  const activeModels=architecture.models.filter(r=>!r.unlocated),groups=[...architecture.models];
@@ -119,7 +119,7 @@ async function main(){
 
   const e=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');yaw=e.y;pitch=value==='walk'?0:e.x;
 
-  $('#hint').textContent=value==='walk'?'WASD / arrows to walk · drag to look · click for mouse look · Shift to hurry · Esc to release':value==='fly'?'WASD to fly · drag to look · Q / E down / up · Shift to boost':'Drag to orbit · scroll to zoom · choose a building to explore';
+  $('#hint').textContent='';
 
  }
 
@@ -127,11 +127,11 @@ async function main(){
 
  function focus(record,instant=false){if(cutaway&&!record.canopy){cutaway=false;architecture.setCutaway(false);$('#cutaway').setAttribute('aria-pressed','false');$('#cutaway').textContent='Reveal interior';}selected=record;setMode('orbit');showGallery(Boolean(record.unlocated));const p=record.group.position,h=Math.min(800,Math.max(80,record.height||30)),r=Math.max(record.radius||100,h*.9),destination=p.clone().add(new T.Vector3(r*1.5,h*.65+r*.55,-r*1.9)),target=p.clone().add(new T.Vector3(0,h*.36,0));if(instant){camera.position.copy(destination);controls.target.copy(target);controls.update()}else tween={at:performance.now(),from:camera.position.clone(),to:destination,fromTarget:controls.target.clone(),toTarget:target};
 
-  $('#arrival-name').textContent=record.site.name;$('#arrival-note').textContent=record.unlocated?'Project gallery':'Explore on foot or from above';$('#arrival .eyebrow').textContent=placeType(record.site).toUpperCase();
+  $('#arrival-name').textContent=record.site.name;$('#arrival-note').textContent='';$('#arrival .eyebrow').textContent=placeType(record.site).toUpperCase();
 
   const u=new URL(location.href);u.searchParams.set('site',record.site.id);u.searchParams.delete('view');u.searchParams.delete('district');history.replaceState(null,'',u);dirtyShadows=true;}
 
- function details(record){$('#route-to-project').hidden=Boolean(record.unlocated||record.site.kind==='district-amenity');selected=record;updateProjectNavigation(record);showPanel('building-info');$('#info-name').textContent=record.site.name;$('#info-summary').textContent=placeDescription(record.site);$('#info-kind').textContent=placeType(record.site).toUpperCase();$('#info-facts').replaceChildren();const documentUrl=record.site.id==='happynest'?'https://www.happynest.live/assets/img/broucher/HAPPYNEST-BROCHURE.pdf':/^agc-[dgh]-/.test(record.site.id)?'https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32':null;if(documentUrl){const a=document.createElement('a');a.href=documentUrl;a.target='_blank';a.rel='noopener';a.textContent=record.site.id==='happynest'?'Explore the HappyNest brochure':'Housing designs · APCRDA';$('#info-facts').append(a);}$('#cutaway').hidden=!record.canopy;$('#walk-here').hidden=Boolean(record.unlocated);focus(record);}
+ function details(record){$('#route-to-project').hidden=Boolean(record.unlocated||record.site.kind==='district-amenity');selected=record;updateProjectNavigation(record);showPanel('building-info');$('#info-name').textContent=record.site.name;$('#info-summary').textContent=placeDescription(record.site);$('#info-summary').hidden=!$('#info-summary').textContent;$('#info-kind').textContent=placeType(record.site).toUpperCase();$('#info-facts').replaceChildren();const documentUrl=record.site.id==='happynest'?'https://www.happynest.live/assets/img/broucher/HAPPYNEST-BROCHURE.pdf':/^agc-[dgh]-/.test(record.site.id)?'https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32':null;if(documentUrl){const a=document.createElement('a');a.href=documentUrl;a.target='_blank';a.rel='noopener';a.textContent=record.site.id==='happynest'?'HappyNest brochure':'Housing designs · APCRDA';$('#info-facts').append(a);}$('#cutaway').hidden=!record.canopy;$('#walk-here').hidden=Boolean(record.unlocated);focus(record);}
 
  let projectOrder=[],defaultProjectOrder=[];
  function listProjects(){
@@ -139,7 +139,7 @@ async function main(){
   const civic=r=>/^(agc-e-|agc-f-01$|governor|central-offices|interim-government$|high-court-existing$|crda-headquarters$)/.test(r.site.id),real=r=>r.site.kind!=='district-amenity';
   const buckets=[['Government core',r=>real(r)&&civic(r)],['Technology & education',r=>real(r)&&/quantum|bits|vit|srm|amrita|nid/.test(r.site.id)],['Financial institutions',r=>real(r)&&/financial-|rbi-/.test(r.site.id)],['Housing & other projects',real],...data.districts.map(d=>[d.name,r=>r.site.kind==='district-amenity'&&r.site.district===d.id]),['City venues',()=>true]],added=new Set();
   const civicOrder=['agc-e-01b','agc-e-11','agc-e-12','agc-f-01'];
-  for(const[name,test]of buckets){const matches=groups.filter(r=>!added.has(r)&&test(r)&&r.site.name.toLowerCase().includes(q));if(!matches.length)continue;if(name==='Government core')matches.sort((a,b)=>(civicOrder.includes(a.site.id)?civicOrder.indexOf(a.site.id):99)-(civicOrder.includes(b.site.id)?civicOrder.indexOf(b.site.id):99));const h=document.createElement('p');h.className='group-label';h.textContent=name.toUpperCase();list.append(h);for(const r of matches){projectOrder.push(r);added.add(r);const b=document.createElement('button');b.className='project-row';b.dataset.projectKind=r.site.kind||'project';const strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=r.site.name;small.textContent=placeType(r.site);b.append(strong,small);b.onclick=()=>details(r);list.append(b);}}
+  for(const[name,test]of buckets){const matches=groups.filter(r=>!added.has(r)&&test(r)&&r.site.name.toLowerCase().includes(q));if(!matches.length)continue;if(name==='Government core')matches.sort((a,b)=>(civicOrder.includes(a.site.id)?civicOrder.indexOf(a.site.id):99)-(civicOrder.includes(b.site.id)?civicOrder.indexOf(b.site.id):99));const h=document.createElement('p');h.className='group-label';h.textContent=name.toUpperCase();list.append(h);for(const r of matches){projectOrder.push(r);added.add(r);const b=document.createElement('button');b.className='project-row';b.dataset.projectKind=r.site.kind||'project';const strong=document.createElement('strong');strong.textContent=r.site.name;b.append(strong);b.onclick=()=>details(r);list.append(b);}}
   if(!q)defaultProjectOrder=[...projectOrder];
  }
 
@@ -214,7 +214,7 @@ async function main(){
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 
  const joyride=installJoyride({restoreView:snapshot=>{focus(snapshot.selected,true);setMode(snapshot.mode);camera.position.copy(snapshot.position);controls.target.copy(snapshot.target);camera.quaternion.copy(snapshot.rotation);const restored=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');yaw=restored.y;pitch=restored.x;if(snapshot.mode==='orbit')controls.update();history.replaceState(null,'',snapshot.url);},allowWelcome:!query.has('site')&&!query.has('mode')&&!query.has('district'),showPanel,details,assemblyModel,setMode,masterplan,placement,camera,controls,getSelected:()=>selected,getMode:()=>mode,focus});
- $('#loading').style.opacity='0';setTimeout(()=>{$('#loading').remove();joyride.welcome();},700);
+ $('#loading').style.opacity='0';setTimeout(()=>{$('#loading').remove();},700);
 
  canvas.dataset.startupMs=String(Math.round(performance.now()-startupAt));
  window.amaravatiCompleted={themeVenues,placement,scene,city,camera,controls,architecture,urban,landscape,street,groups,renderer,get mode(){return mode},select:id=>{const r=groups.find(r=>r.site.id===id);if(r)details(r)},get selected(){return selected}};

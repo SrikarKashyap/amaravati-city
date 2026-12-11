@@ -26,7 +26,7 @@ export function placeDescription(site){
 
  const n=(site.id+' '+site.name).toLowerCase();
 
- if(/assembly|legislat/.test(n))return 'Amaravati’s central landmark rises from a lakeside setting, crowned by a sweeping roof and slender spire. Explore the promenade or step inside the chambers.';
+ if(/assembly|legislat/.test(n))return 'Amaravati’s central landmark rises from a lakeside setting, crowned by a sweeping roof and slender spire.';
 
  if(/high.court|agc-f-01/.test(n))return 'Terraced rooflines frame the High Court, with a broad entrance, reflecting water and landscaped public spaces.';
 
@@ -38,15 +38,15 @@ export function placeDescription(site){
 
  const type=placeType(site);
 
- if(type==='Homes')return 'A residential neighbourhood with homes, gardens and tree-lined streets.';
+ if(type==='Homes')return '';
 
- if(type==='Education')return 'An education campus with academic buildings, shared spaces and landscaped grounds.';
+ if(type==='Education')return '';
 
- if(type==='Finance')return 'Part of Amaravati’s growing network of banking, financial services and business destinations.';
+ if(type==='Finance')return '';
 
- if(type==='City district')return site.description||'Explore this district of Amaravati.';
+ if(type==='City district')return site.description||'';
 
- return 'Explore this destination in Amaravati’s government and civic district.';
+ return '';
 
 }
 

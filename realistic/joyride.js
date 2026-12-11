@@ -19,9 +19,9 @@ export function installJoyride({showPanel,details,assemblyModel,setMode,masterpl
   ['#cutaway','Look inside the Assembly','Reveal interior lifts the Assembly canopy so you can explore the chambers and public spaces.',()=>details(assemblyModel)],
   ['[data-mode="orbit"]','Explore from above','Drag to orbit, scroll or pinch to zoom, and use two fingers to pan on a phone.',reset],
   ['#landing-prompt','Choose where to land','Tap Walk, then point at a street or clear ground. A ground marker shows where you can land.',()=>{reset();placement.start();}],
-  [()=>touchLayout()?'#walk-controls':'#hint','Walk through the city','Use the movement buttons on a phone, or WASD and arrow keys on a keyboard. Drag the view to look around.',()=>{showPanel();setMode('walk');}],
+  [()=>touchLayout()?'#walk-controls':'#world','Walk through the city','Use the movement buttons on a phone, or WASD and arrow keys on a keyboard. Drag the view to look around.',()=>{showPanel();setMode('walk');}],
   ['[data-mode="fly"]','Take to the sky','Fly lets you move freely above the streets and buildings.',()=>{placement.cancel();reset();setMode('fly');}],
-  [()=>touchLayout()?'#altitude-controls':'#hint','Rise, lower and move','Use Rise and Lower on a phone, or Q and E on a keyboard. WASD moves you forward and sideways; Shift boosts speed.',()=>setMode('fly')],
+  [()=>touchLayout()?'#altitude-controls':'#world','Rise, lower and move','Use Rise and Lower on a phone, or Q and E on a keyboard. WASD moves you forward and sideways; Shift boosts speed.',()=>setMode('fly')],
   ['#open-navigation','Address explorer','Find a plot code, inspect its GIS boundaries in 2D or 3D, and pick another plot or point for road distance and directions. Fly the route or follow it by car.',reset],
   ['#home','Return to the capital’s heart','Overview brings you back to the government core at any time.',reset],
   ['#open-settings','Make the city your own','Settings brings the lighting, graphics and scene controls together.',reset],
@@ -61,7 +61,7 @@ export function installJoyride({showPanel,details,assemblyModel,setMode,masterpl
  function start(){
   welcomeOpen=false;returnFocus=document.activeElement;snapshot={selected:getSelected(),mode:getMode(),position:camera.position.clone(),target:controls.target.clone(),rotation:camera.quaternion.clone(),url:location.href};active=true;root.hidden=false;document.body.classList.add('tour-running');index=0;remember();draw();
  }
- $('#start-tour').onclick=start;$('#restart-tour').onclick=start;
+ $('#start-tour').onclick=start;$('#restart-tour')?.addEventListener('click',start);
  $('#tour-close').onclick=close;$('#tour-skip').onclick=close;$('#tour-back').onclick=()=>{if(index>0){index--;draw();}};
  $('#tour-next').onclick=()=>{if(welcomeOpen){start();return;}if(index===steps.length-1)close();else{index++;draw();}};
  document.addEventListener('keydown',e=>{

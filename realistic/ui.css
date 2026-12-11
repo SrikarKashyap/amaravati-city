@@ -52,3 +52,45 @@ body.immersive .panel:not([hidden]){display:block}
 @media(max-width:760px){.address-2d #navigation{inset:auto 8px 8px;max-height:43dvh;width:auto;padding:14px;box-sizing:border-box}.address-2d .top{background:#173238}.gis-toolbar{top:78px;left:8px;max-width:calc(100vw - 16px);padding:5px}.gis-toolbar strong{display:none}.gis-toolbar button{font-size:12px;min-height:40px}.gis-compass{top:132px;left:12px;padding:9px}.gis-legend{bottom:calc(43dvh + 28px);left:8px;max-width:calc(100% - 40px);gap:8px;font-size:10px}.gis-legend small{display:none}#gis-message{top:180px;left:8px;max-width:250px}.address-2d #navigation h2{font-size:20px}.address-2d .panel-head{margin-bottom:4px}}
 
 #clear-route[hidden]{display:none}#clear-route{position:fixed;z-index:40;left:24px;bottom:110px;background:#163238f5;color:#fff;border:1px solid #9ad7e1;border-radius:9px;min-height:44px;padding:10px 16px;font-size:14px;box-shadow:0 4px 18px #0003}#reset-addresses{font-size:12px;min-height:38px;width:100%;margin:0 0 8px}body.panel-open #clear-route{display:none}@media(max-width:760px){#clear-route{left:10px;bottom:calc(var(--dock-bottom) + 66px);padding:9px 13px;font-size:13px}}
+
+/* Keep the address pair fixed; only route details scroll. */
+#navigation{display:flex;flex-direction:column;inset:100px 24px auto auto;width:390px;max-height:calc(100dvh - 220px);padding:12px;overflow:hidden;gap:10px}
+#navigation[hidden],#navigation [hidden]{display:none!important}
+#navigation .navigation-head{display:flex;align-items:center;gap:6px;flex:none}
+#navigation h2{font:22px Georgia;margin:0 auto 0 0;white-space:nowrap}
+#navigation .address-views{display:flex;flex:none;gap:2px;margin:0}
+#navigation .address-views button{flex:none;min-height:34px;padding:5px 8px;font-size:13px}
+#navigation #reset-addresses,#navigation #close-navigation{width:32px;min-width:32px;min-height:34px;margin:0;padding:2px;border:0;background:transparent;font-size:23px;line-height:1}
+#navigation .route-form{flex:none}
+#navigation .route-inputs{display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:8px 6px;align-items:center}
+#navigation .route-endpoint{display:grid;grid-template-columns:16px minmax(0,1fr);align-items:center;gap:6px;min-width:0}
+#navigation [data-endpoint=from]{grid-column:1;grid-row:1}
+#navigation [data-endpoint=to]{grid-column:1;grid-row:2}
+#navigation .route-endpoint label{margin:0}
+#navigation .endpoint-symbol{font-size:11px;font-weight:700;text-align:center;color:#f6c96b}
+#navigation [data-endpoint=to] .endpoint-symbol{color:#8cdae4}
+#navigation .route-search{display:flex;align-items:center;gap:0;border:1px solid #ffffff30;border-radius:7px;background:#ffffff09;overflow:hidden;min-width:0}
+#navigation .route-search:focus-within{outline:2px solid #dce99c;outline-offset:1px}
+#navigation .route-search input{width:100%;min-width:0;min-height:44px;flex:1;border:0;border-radius:0;background:transparent;padding:9px 8px;font:16px system-ui;outline:none;text-overflow:ellipsis}
+#navigation .route-search input[aria-invalid=true]{box-shadow:inset 0 -2px #efad8f}
+#navigation .route-search button{display:inline-flex;align-items:center;justify-content:center;width:32px;min-width:32px;min-height:44px;margin:0;padding:5px;border:0;background:transparent;color:#d4e2d9}
+#navigation svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#navigation #swap-route{grid-column:2;grid-row:1 / 3;display:flex;align-items:center;justify-content:center;min-height:44px;width:32px;margin:0;padding:5px;border:0;background:transparent}
+#navigation #calculate-route{min-height:40px;margin:9px 0 0;font-size:14px}
+#navigation #route-status{min-height:0;margin:6px 0 0;font-size:12px;line-height:1.35}
+#navigation #route-status:empty{display:none}
+#route-extra{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#navigation #route-result{padding:8px 0 0}
+#navigation #road-distance{font:28px Georgia;margin:0}
+#navigation #road-access{font-size:11px;margin:5px 0 8px;line-height:1.4}
+#navigation .route-actions{display:flex;flex-wrap:nowrap;gap:5px}
+#navigation .route-actions button{flex:1;min-height:38px;padding:6px 8px;font-size:13px}
+#navigation #route-directions,#navigation #plot-details{margin-top:9px;padding-top:6px;border-top:1px solid #ffffff20;font-size:13px}
+#navigation summary{cursor:pointer;min-height:32px;padding:6px 0}
+#navigation .route-location{font-size:12px;margin:4px 0 10px;gap:3px}
+#navigation .route-location:empty{display:none}
+#hint,#arrival-note{display:none!important}
+@media(max-width:760px),(max-width:1100px) and (max-height:600px),(max-width:1100px) and (pointer:coarse){#navigation{inset:auto 8px calc(var(--dock-bottom) + 66px);width:auto;max-height:min(62dvh,580px);padding:12px}.address-2d #navigation{inset:auto 8px 8px;width:auto;max-height:43dvh;padding:12px}.address-2d #navigation h2{font-size:22px}.gis-legend{bottom:auto;top:133px}.gis-compass{top:175px}}
+@media(max-height:500px) and (min-width:600px) and (max-width:1100px){#navigation,.address-2d #navigation{inset:70px 8px 64px auto;width:min(370px,55vw);max-height:none;padding:10px;gap:7px}#navigation h2{font-size:19px}#navigation .route-inputs{gap:6px}#navigation .route-search input,#navigation .route-search button{min-height:40px}#navigation #calculate-route{min-height:36px;margin-top:7px}}
+
+@media(max-width:599px) and (max-height:500px){#navigation,.address-2d #navigation{inset:auto 8px 8px;width:auto;max-height:calc(100dvh - 84px);padding:10px;gap:8px}#navigation .route-search input,#navigation .route-search button{min-height:40px}#navigation #calculate-route{min-height:36px;margin-top:7px}}

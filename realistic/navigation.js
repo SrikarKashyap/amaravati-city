@@ -1,4 +1,4 @@
-import {installAddressMap} from './address-map.js?v=e93f73a592';
+import {installAddressMap} from './address-map.js?v=831d1c7819';
 import * as T from 'three';
 import {makeRouter,toWorld,makeJourney,distance,roadDirections,fitRouteOverview} from './route-core.js?v=1eb2738207';
 
@@ -9,14 +9,14 @@ export function installNavigation({scene,camera,controls,city,groups,showPanel,p
  let routerPromise=null,manifestPromise=null,route=null,journey=null,playing=false,travel=0,journeyMode='aerial',saved=null,routeGroup=null,lookups=[null,null],requestIds=[0,0],drawn=[null,null];const shards=new Map(),labels=[];
  const gis=installAddressMap({data:mapData,loadJSON,loadGzip,places:eligible.map(r=>destination(r)),onPick(i,endpoint){clearEndpoint(i);endpoints[i].input.value=endpoint.name;resolvedValues[i]=endpoint.name;lookups[i]=endpoint;drawEndpoint(endpoint,i);renderEndpoint(endpoint,i);readiness();},on3D(){showPanel('navigation');if(route)overview();else if(lookups.some(Boolean))frameEndpoint(lookups.find(Boolean));}});
  const routeCar=makeCar();routeCar.visible=false;root.add(routeCar);
- const endpoints=[{input:$('#route-from'),result:$('#route-from-result')},{input:$('#route-to'),result:$('#route-to-result')}],timers=[null,null],pending=[false,false],pendingValues=[null,null],resolvedValues=[null,null];
+ const endpoints=[{input:$('#route-from'),result:$('#route-from-result')},{input:$('#route-to'),result:$('#route-to-result')}],timers=[null,null],pending=[false,false],pendingValues=[null,null],resolvedValues=[null,null],errors=[null,null];
  const normalize=value=>value.trim().replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\s*-\s*/g,'-').toUpperCase();
  const km=value=>value>=1000?(value/1000).toFixed(2)+' km':Math.round(value)+' m';
  function status(message,error=false){$('#route-status').textContent=message;$('#route-status').classList.toggle('route-error',error);}
  function remove(group){if(!group)return;root.remove(group);group.traverse(o=>{o.geometry?.dispose();if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])m.dispose();});}
  function stop(restore=true){if(!journey)return;playing=false;journey=null;routeStyle(false);routeCar.visible=false;if(routeGroup)for(const o of routeGroup.children)if(o.userData.routeEndpoint)o.visible=true;$('#journey-controls').hidden=true;document.body.classList.remove('route-journey');controls.enabled=true;if(restore&&saved){camera.position.copy(saved.position);controls.target.copy(saved.target);controls.update();}saved=null;}
- function clearRoute(){stop();remove(routeGroup);routeGroup=null;route=null;$('#route-result').hidden=true;$('#route-directions').hidden=true;gis.set(lookups,null);}
- function clearEndpoint(i){clearTimeout(timers[i]);pending[i]=false;pendingValues[i]=resolvedValues[i]=null;endpoints[i].input.setAttribute('aria-busy','false');requestIds[i]++;lookups[i]=null;endpoints[i].result.replaceChildren();remove(drawn[i]);drawn[i]=null;clearRoute();$('#calculate-route').disabled=true;}
+ function clearRoute(){stop();remove(routeGroup);routeGroup=null;route=null;$('#route-result').hidden=true;$('#route-directions').hidden=true;$('#calculate-route').hidden=false;gis.set(lookups,null);}
+ function clearEndpoint(i){clearTimeout(timers[i]);pending[i]=false;errors[i]=null;pendingValues[i]=resolvedValues[i]=null;$('#locate-'+(i?'to':'from')).hidden=true;endpoints[i].input.removeAttribute('aria-invalid');endpoints[i].input.setAttribute('aria-busy','false');requestIds[i]++;lookups[i]=null;endpoints[i].result.replaceChildren();remove(drawn[i]);drawn[i]=null;clearRoute();$('#calculate-route').disabled=true;}
  function reset(){stop(false);for(let i=0;i<2;i++){endpoints[i].input.value='';clearEndpoint(i);}gis.cancelPick();gis.set(lookups,null);$('#directions-list').replaceChildren();$('#road-distance').textContent='';$('#road-route-names').textContent='';$('#road-access').textContent='';$('#clear-route').hidden=true;readiness();}
  function frameEndpoint(endpoint){prepare();const[x,z]=endpoint.point,y=city.ground(x,z)||0;camera.position.set(x+100,y+130,z+150);controls.target.set(x,y,z);controls.update();}
  function drawEndpoint(endpoint,i){
@@ -29,7 +29,7 @@ export function installNavigation({scene,camera,controls,city,groups,showPanel,p
  function destination(record){return{name:record.site.name,point:[...(record.entrance||record.site.world)],record};}
  function readiness(){
   $('#calculate-route').disabled=!lookups.every(Boolean)||pending.some(Boolean);
-  status(pending.some(Boolean)?'Finding locations…':lookups.every(Boolean)?'Ready to find a road route.':lookups.some(Boolean)?'Choose the other end of your journey.':'');
+  const error=errors.find(Boolean);status(error||(pending.some(Boolean)?'Searching…':''),Boolean(error));$('#plot-details').hidden=!lookups.some(e=>e?.rings);
  }
  async function lookup(i,{quiet=false}={}){
   const field=endpoints[i],value=field.input.value.trim();clearTimeout(timers[i]);
@@ -38,37 +38,38 @@ export function installNavigation({scene,camera,controls,city,groups,showPanel,p
   if(!value){readiness();return;}
   const code=normalize(value);
   if(!record&&(!/^[A-Z0-9]+(?:-[A-Z0-9]+){2,9}$/.test(code)||code.length>80)){
-   if(!quiet)field.result.textContent='Enter the full plot code, or choose a place from the suggestions.';
+   if(!quiet){errors[i]='No matching place or plot.';field.input.setAttribute('aria-invalid','true');}
    readiness();return;
   }
-  pending[i]=true;pendingValues[i]=value;field.input.setAttribute('aria-busy','true');field.result.textContent='Looking up…';readiness();
+  pending[i]=true;pendingValues[i]=value;field.input.setAttribute('aria-busy','true');readiness();
   try{
    let endpoint;if(record)endpoint=destination(record);else{
-    manifestPromise??=loadJSON('./data/plots/manifest.json').catch(error=>{manifestPromise=null;throw error;});const manifest=await manifestPromise,prefix=code.split('-')[0],shard=manifest.shards[prefix];if(!shard)throw Error('That plot code was not found. Check the code and try again.');
+    manifestPromise??=loadJSON('./data/plots/manifest.json').catch(error=>{manifestPromise=null;throw error;});const manifest=await manifestPromise,prefix=code.split('-')[0],shard=manifest.shards[prefix];if(!shard)throw Error('Plot not found.');
     if(!shards.has(prefix)&&shards.size>=4)shards.delete(shards.keys().next().value);if(!shards.has(prefix))shards.set(prefix,loadGzip('./data/plots/'+shard.file).catch(error=>{shards.delete(prefix);throw error;}));
-    const matches=(await shards.get(prefix)).filter(p=>p[0]===code);if(!matches.length)throw Error('That plot code was not found. Check the code and try again.');if(matches.length>1)throw Error('This code matches more than one boundary. Use its full unique APCRDA plot code.');
+    const matches=(await shards.get(prefix)).filter(p=>p[0]===code);if(!matches.length)throw Error('Plot not found.');if(matches.length>1)throw Error('Multiple plots match this code.');
     const p=matches[0],rings=p[1].map(r=>r.map(toWorld)),outer=rings[0].slice(0,-1),point=outer.reduce((a,p)=>[a[0]+p[0]/outer.length,a[1]+p[1]/outer.length],[0,0]);endpoint={name:code,point,rings,village:p[2],category:p[3],area:p[4]};
    }
    if(id!==requestIds[i])return;
    if(endpoint.rings)field.input.value=endpoint.name;
    resolvedValues[i]=field.input.value.trim();lookups[i]=endpoint;drawEndpoint(endpoint,i);renderEndpoint(endpoint,i);
-  }catch(error){if(id===requestIds[i])field.result.textContent=quiet?'Enter a full plot code or choose a place.':error.message||'Plot data could not load. Try again.';}
+  }catch(error){if(id===requestIds[i]){errors[i]=error.message||'Plot lookup failed.';field.input.setAttribute('aria-invalid','true');}}
   finally{if(id===requestIds[i]){pending[i]=false;pendingValues[i]=null;field.input.setAttribute('aria-busy','false');readiness();}}
  }
 
  function renderEndpoint(endpoint,i){
-  const field=endpoints[i];field.result.replaceChildren();const strong=document.createElement('strong');strong.textContent=endpoint.name;field.result.append(strong);
-  if(endpoint.rings){let twiceArea=0;for(const [j,ring]of endpoint.rings.entries()){let a=0;for(let k=1;k<ring.length;k++)a+=ring[k-1][0]*ring[k][1]-ring[k][0]*ring[k-1][1];twiceArea+=(j?-1:1)*Math.abs(a);}const area=endpoint.area||Math.abs(twiceArea)/2;const small=document.createElement('small');small.textContent=[endpoint.village,endpoint.category?'Category '+endpoint.category:'',area?Math.round(area)+' m²':''].filter(Boolean).join(' · ');field.result.append(small);const bounds=endpoint.rings[0],xs=bounds.map(p=>p[0]),zs=bounds.map(p=>p[1]),span=document.createElement('small');span.textContent='E–W span '+Math.round(Math.max(...xs)-Math.min(...xs))+' m · N–S span '+Math.round(Math.max(...zs)-Math.min(...zs))+' m';field.result.append(span);}
-  const view=document.createElement('button');view.type='button';view.textContent='Explore in 2D';view.onclick=()=>{gis.set(lookups,route);gis.show();requestAnimationFrame(()=>gis.focus(endpoint));};field.result.append(view);const three=document.createElement('button');three.textContent='View in 3D';three.onclick=()=>{gis.show(false);frameEndpoint(endpoint);showPanel();};field.result.append(three);gis.set(lookups,route);
+  const field=endpoints[i];field.result.replaceChildren();const key=i?'to':'from',locate=$('#locate-'+key);locate.hidden=false;locate.onclick=()=>{if(gis.active){gis.set(lookups,route);gis.focus(endpoint);}else frameEndpoint(endpoint);};
+  if(endpoint.rings){const heading=document.createElement('strong');heading.textContent=i?'Destination':'Starting point';field.result.append(heading);let twiceArea=0;for(const [j,ring]of endpoint.rings.entries()){let a=0;for(let k=1;k<ring.length;k++)a+=ring[k-1][0]*ring[k][1]-ring[k][0]*ring[k-1][1];twiceArea+=(j?-1:1)*Math.abs(a);}const area=endpoint.area||Math.abs(twiceArea)/2,small=document.createElement('small');small.textContent=[endpoint.village,endpoint.category?'Category '+endpoint.category:'',area?Math.round(area)+' m²':''].filter(Boolean).join(' · ');field.result.append(small);const bounds=endpoint.rings[0],xs=bounds.map(p=>p[0]),zs=bounds.map(p=>p[1]),span=document.createElement('small');span.textContent=Math.round(Math.max(...xs)-Math.min(...xs))+' m E–W · '+Math.round(Math.max(...zs)-Math.min(...zs))+' m N–S';field.result.append(span);}
+  gis.set(lookups,route);
  }
- function directions(result){const list=$('#directions-list');list.replaceChildren();const names=['north','northeast','east','southeast','south','southwest','west','northwest'],add=text=>{const li=document.createElement('li');li.textContent=text;list.append(li);},guide=roadDirections(result.points);add('Join the mapped road '+Math.round(result.startAccess)+' m from '+result.startName+'.');let previous=0;
+
+ function directions(result){const list=$('#directions-list');list.replaceChildren();const names=['north','northeast','east','southeast','south','southwest','west','northwest'],add=text=>{const li=document.createElement('li');li.textContent=text;list.append(li);},guide=roadDirections(result.points);let previous=0;
   for(const step of guide.steps){const heading=names[Math.round(step.bearing/45)%8];if(step.kind==='head')add('Head '+heading+'.');else{add('After '+km(step.atM-previous)+', '+(step.kind==='uturn'?'turn around':step.kind==='right'?'turn right':'turn left')+' towards '+heading+'.');previous=step.atM;}}
-  add('Continue '+km(guide.totalM-previous)+' to the destination road access.');add(result.endName+' is '+Math.round(result.endAccess)+' m from the road.');$('#route-directions').hidden=false;
+  add('Continue '+km(guide.totalM-previous)+' to the destination.');$('#route-directions').hidden=false;
  }
 
  async function calculate(){
-  if(!lookups.every(Boolean))return;clearRoute();const snapshot=[...lookups],ids=[...requestIds];$('#calculate-route').disabled=true;status('Finding the road route…');
-  try{routerPromise??=loadGzip('./data/navigation-graph.json.gz').then(data=>makeRouter(data,{roads:carriageways?carriageways.map(p=>({polygons:[p]})):mapData.roads})).catch(e=>{routerPromise=null;throw e;});const router=await routerPromise;if(ids.some((id,i)=>id!==requestIds[i]))return;route=router.route(...snapshot);if(route.distanceM<1)throw Error('These locations use the same road access. Choose another destination.');drawRoute(route);gis.set(lookups,route);directions(route);$('#road-distance').textContent=km(route.distanceM);$('#road-route-names').textContent=route.startName+' → '+route.endName;$('#road-access').textContent='Road access: '+Math.round(route.startAccess)+' m from origin · '+Math.round(route.endAccess)+' m from destination';$('#route-result').hidden=false;status('APCRDA GIS road network');if(gis.active)gis.fit();else overview();$('#route-result').scrollIntoView({block:'nearest'});}
+  if(!lookups.every(Boolean))return;clearRoute();const snapshot=[...lookups],ids=[...requestIds];$('#calculate-route').disabled=true;status('Routing…');
+  try{routerPromise??=loadGzip('./data/navigation-graph.json.gz').then(data=>makeRouter(data,{roads:carriageways?carriageways.map(p=>({polygons:[p]})):mapData.roads})).catch(e=>{routerPromise=null;throw e;});const router=await routerPromise;if(ids.some((id,i)=>id!==requestIds[i]))return;route=router.route(...snapshot);if(route.distanceM<1)throw Error('These locations use the same road access. Choose another destination.');drawRoute(route);gis.set(lookups,route);directions(route);$('#road-distance').textContent=km(route.distanceM);$('#road-route-names').textContent=route.startName+' → '+route.endName;$('#road-access').textContent='Access: '+Math.round(route.startAccess)+' m at start · '+Math.round(route.endAccess)+' m at destination';$('#route-result').hidden=false;$('#calculate-route').hidden=true;status('');if(gis.active)gis.fit();else overview();$('#route-extra').scrollTop=0;}
   catch(error){status(error.message||'The road route could not load. Try again.',true);}
   finally{$('#calculate-route').disabled=!lookups.every(Boolean);}
  }
@@ -100,7 +101,7 @@ export function installNavigation({scene,camera,controls,city,groups,showPanel,p
   e.input.oncompositionstart=()=>{composing=true;clearEndpoint(i);readiness();};e.input.oncompositionend=()=>{composing=false;schedule();};
   e.input.onkeydown=event=>{if(event.key==='Enter'&&!composing){event.preventDefault();lookup(i);}};
  });
- $('#clear-route').onclick=reset;$('#reset-addresses').onclick=reset;$('#home').addEventListener('click',reset);$('#calculate-route').onclick=calculate;$('#close-navigation').onclick=()=>{gis.show(false);showPanel();};$('#address-2d').onclick=()=>{stop();gis.set(lookups,route);gis.show();};$('#address-3d').onclick=()=>{gis.show(false);if(route)overview();};$('#pick-from').onclick=()=>gis.pick(0);$('#pick-to').onclick=()=>gis.pick(1);$('#open-navigation').onclick=()=>{stop();const opening=$('#navigation').hidden;if(!opening)gis.show(false);showPanel(opening?'navigation':null);if(opening)$('#navigation').scrollTop=0;};$('#route-overview').onclick=()=>{if(gis.active)gis.fit();else{overview();showPanel();}};$('#route-aerial').onclick=()=>start('aerial');$('#route-car').onclick=()=>start('car');$('#journey-stop').onclick=()=>{stop();showPanel('navigation');};$('#journey-pause').onclick=()=>{if(travel>=journey.total)travel=0;playing=!playing;$('#journey-pause').textContent=playing?'Pause':'Resume';};$('#journey-progress').oninput=e=>{if(journey){travel=journey.total*Number(e.target.value)/100;update(0,true);}};
+ $('#clear-route').onclick=reset;$('#reset-addresses').onclick=reset;$('#home').addEventListener('click',reset);$('#calculate-route').onclick=calculate;$('#close-navigation').onclick=()=>{gis.show(false);showPanel();};$('#address-2d').onclick=()=>{stop();gis.set(lookups,route);gis.show();};$('#address-3d').onclick=()=>{gis.show(false);if(route)overview();else if(lookups.some(Boolean))frameEndpoint(lookups.find(Boolean));};$('#pick-from').onclick=()=>gis.pick(0);$('#pick-to').onclick=()=>gis.pick(1);$('#open-navigation').onclick=()=>{stop();const opening=$('#navigation').hidden;if(!opening)gis.show(false);showPanel(opening?'navigation':null);if(opening)$('#navigation').scrollTop=0;};$('#route-overview').onclick=()=>{if(gis.active)gis.fit();else{overview();showPanel();}};$('#route-aerial').onclick=()=>start('aerial');$('#route-car').onclick=()=>start('car');$('#journey-stop').onclick=()=>{stop();showPanel('navigation');};$('#journey-pause').onclick=()=>{if(travel>=journey.total)travel=0;playing=!playing;$('#journey-pause').textContent=playing?'Pause':'Resume';};$('#journey-progress').oninput=e=>{if(journey){travel=journey.total*Number(e.target.value)/100;update(0,true);}};
  $('#swap-route').onclick=()=>{stop();const values=endpoints.map(e=>e.input.value);endpoints[0].input.value=values[1];endpoints[1].input.value=values[0];for(let i=0;i<2;i++)clearEndpoint(i);Promise.all([lookup(0),lookup(1)]);};
  addEventListener('keydown',e=>{if(e.key==='Escape')stop();});for(const selector of ['button[data-mode]','#home','#open-projects','#open-guide','#start-tour'])for(const button of document.querySelectorAll(selector))button.addEventListener('click',()=>{stop();gis.show(false);});
  return{update,get mapActive(){return gis.active;},get active(){return !!journey;},stop,openTo(record){if(!eligible.includes(record))return;stop();endpoints[1].input.value=record.site.name;lookup(1);showPanel('navigation');},dispose(){stop();remove(root);}};
