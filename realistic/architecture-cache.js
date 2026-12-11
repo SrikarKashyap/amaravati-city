@@ -1,0 +1,15 @@
+import * as T from 'three';
+import {MeshoptDecoder} from '../vendor/meshopt_decoder.module.js';
+export async function unpackArchitecture(bytes,materials,applyMaterial){
+ await MeshoptDecoder.ready;
+ const length=new DataView(bytes.buffer,bytes.byteOffset).getUint32(0,true),header=JSON.parse(new TextDecoder().decode(bytes.subarray(4,4+length))),start=4+length;
+ if(header.version!==1)throw Error('Unsupported architecture cache');
+ const decode=a=>{const out=new Uint8Array(a.count*a.stride);MeshoptDecoder.decodeGltfBuffer(out,a.count,a.stride,bytes.subarray(start+a.offset,start+a.offset+a.bytes),a.mode);return out.buffer;};
+ const geometries=header.geometries.map(item=>{const g=new T.BufferGeometry();for(const [key,a]of Object.entries(item.attributes))g.setAttribute(key,new T.BufferAttribute(new Float32Array(decode(a)),a.size));g.setIndex(new T.BufferAttribute(new Uint32Array(decode(item.index)),1));g.boundingSphere=new T.Sphere(new T.Vector3(...item.sphere.slice(0,3)),item.sphere[3]);return g;});
+ const mats=header.materials.map(item=>{const source=materials[item.base];let m=source?(item.clone?source.clone():source):item.type==='MeshBasicMaterial'?new T.MeshBasicMaterial():new T.MeshStandardMaterial();for(const [key,value]of Object.entries(item.props)){if(Array.isArray(value)&&m[key]?.fromArray)m[key].fromArray(value);else m[key]=value;}if(item.clearMap)m.map=null;if(item.label){const canvas=document.createElement('canvas');canvas.width=item.label.width;canvas.height=item.label.height;const c=canvas.getContext('2d');c.fillStyle='#17283c';c.font='bold 98px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(item.label.text,canvas.width/2,65,canvas.width-12);m.map=new T.CanvasTexture(canvas);m.map.colorSpace=T.SRGBColorSpace;}if(item.ground)m.userData.cityGroundSurface=true;if(item.shader)applyMaterial(m,item.shader);return m;});
+ const nodes=header.nodes.map(n=>{const o=n.geometry!==undefined?new T.Mesh(geometries[n.geometry],mats[n.material]):new T.Group();o.name=n.name;o.position.fromArray(n.position);o.quaternion.fromArray(n.quaternion);o.scale.fromArray(n.scale);o.castShadow=n.castShadow;o.receiveShadow=n.receiveShadow;o.renderOrder=n.renderOrder||0;o.userData=n.userData||{};return o;});
+ header.nodes.forEach((n,i)=>{for(const child of n.children)nodes[i].add(nodes[child]);});
+ const models=header.models.map(item=>{const r={...item,group:nodes[item.group]};if(item.roof!==undefined)r.roof=nodes[item.roof];if(item.ribGroup!==undefined)r.ribGroup=nodes[item.ribGroup];return r;});
+ const records=(header.themes?.recordIds||[]).map(id=>models.find(r=>r.site.id===id));const themes=header.themes?{records,reserves:header.themes.reserves,trees:header.themes.trees,byDistrict:id=>records.filter(r=>r.site.district===id)}:null;
+ return {themes,root:nodes[header.root],models,colliders:header.colliders,grounds:header.grounds,publicSpaces:header.publicSpaces,canopy:header.canopy.map(i=>nodes[i]),buildingCount:header.buildingCount,sourceHash:header.sourceHash};
+}

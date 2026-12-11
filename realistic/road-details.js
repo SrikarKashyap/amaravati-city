@@ -7,7 +7,7 @@ export function buildRoadDetails(scene,city,m,data,{mobile=false,preparedGeometr
  const root=new T.Group();root.name='Permanent GIS streetlight placements';scene.add(root);
 
  // Smooth source polygons and fixed vector lane paint share one explicit road elevation.
- if(data.surfaces){
+ if(data.surfaces||preparedGeometry){
   const baseBins=new Map(),paintBins=new Map(),walkBins=new Map(),lift=.36;
   const push=(bins,key,values,uv)=>{if(!bins.has(key))bins.set(key,{positions:[],uv:[]});const b=bins.get(key);b.positions.push(...values);b.uv.push(...uv);};
   function tri(a,b,c,depth=0,bins=baseBins,elevation=lift){const ab=Math.hypot(a[0]-b[0],a[1]-b[1]),bc=Math.hypot(b[0]-c[0],b[1]-c[1]),ca=Math.hypot(c[0]-a[0],c[1]-a[1]);if(Math.max(ab,bc,ca)>64&&depth<20){if(ab>=bc&&ab>=ca){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];tri(a,m,c,depth+1,bins,elevation);tri(m,b,c,depth+1,bins,elevation);}else if(bc>=ca){const m=[(b[0]+c[0])/2,(b[1]+c[1])/2];tri(a,b,m,depth+1,bins,elevation);tri(a,m,c,depth+1,bins,elevation);}else{const m=[(c[0]+a[0])/2,(c[1]+a[1])/2];tri(a,b,m,depth+1,bins,elevation);tri(m,b,c,depth+1,bins,elevation);}return;}const key=Math.floor((a[0]+b[0]+c[0])/6000)+','+Math.floor((a[1]+b[1]+c[1])/6000),positions=[],uv=[];for(const [x,z]of[a,b,c]){positions.push(x,(city.ground(x,z)||0)+elevation,z);uv.push(x/3,z/3);}push(bins,key,positions,uv);}
@@ -60,9 +60,9 @@ float arrowS=(mod(station-35.+48.,96.)-48.)*(side<0.?1.:-1.);if(halfWidth>2.8){w
 export async function unpackRoadGeometry(bytes){
  await MeshoptDecoder.ready;
  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),length=view.getUint32(0,true),header=JSON.parse(new TextDecoder().decode(bytes.subarray(4,4+length))),offset=bytes.byteOffset+4+length;
- if(header.version!==3)throw Error('Unsupported road geometry');
+ if(![3,4].includes(header.version))throw Error('Unsupported road geometry');
  const decode=a=>{const target=new Uint8Array(a.count*a.stride);MeshoptDecoder.decodeGltfBuffer(target,a.count,a.stride,bytes.subarray(4+length+a.offset,4+length+a.offset+a.bytes),a.mode);return target.buffer;};
  return header.meshes.map(item=>{const geometry=new T.BufferGeometry(),packed=new Int32Array(decode(item.position)),positions=new Float32Array(packed.length);for(let i=0;i<packed.length;i++)positions[i]=packed[i]/1000+item.origin[i%3];geometry.setAttribute('position',new T.BufferAttribute(positions,3));geometry.setIndex(new T.BufferAttribute(new Uint32Array(decode(item.index)),1));
- for(const [name,a]of Object.entries(item.attributes))geometry.setAttribute(name,new T.BufferAttribute(new Float32Array(decode(a)),a.size));
- if(!geometry.hasAttribute('uv')){const uv=new Float32Array(positions.length/3*2);for(let i=0;i<positions.length/3;i++){uv[i*2]=positions[i*3]/3;uv[i*2+1]=positions[i*3+2]/3;}geometry.setAttribute('uv',new T.BufferAttribute(uv,2));}geometry.computeVertexNormals();geometry.boundingSphere=new T.Sphere(new T.Vector3(...item.sphere.slice(0,3)),item.sphere[3]);return {kind:item.kind,name:item.name,geometry};});
+ for(const [name,a]of Object.entries(item.attributes)){if(a.component==='snorm16x4'||a.component==='snorm8x4'){const buffer=new T.InterleavedBuffer(a.component==='snorm8x4'?new Int8Array(decode(a)):new Int16Array(decode(a)),4);geometry.setAttribute(name,new T.InterleavedBufferAttribute(buffer,3,0,true));}else geometry.setAttribute(name,new T.BufferAttribute(new Float32Array(decode(a)),a.size));}
+ if(!geometry.hasAttribute('uv')){const uv=new Float32Array(positions.length/3*2);for(let i=0;i<positions.length/3;i++){uv[i*2]=positions[i*3]/3;uv[i*2+1]=positions[i*3+2]/3;}geometry.setAttribute('uv',new T.BufferAttribute(uv,2));}if(!geometry.hasAttribute('normal')&&item.kind!=='paint')geometry.computeVertexNormals();geometry.boundingSphere=new T.Sphere(new T.Vector3(...item.sphere.slice(0,3)),item.sphere[3]);return {kind:item.kind,name:item.name,geometry};});
 }

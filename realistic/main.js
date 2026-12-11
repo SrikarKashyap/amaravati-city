@@ -1,11 +1,13 @@
+import {installMobilePanels} from './mobile-panels.js?v=a7804c73d7';
+import {unpackArchitecture} from './architecture-cache.js?v=83877f5bc9';
 import {installFeedback} from './feedback.js?v=8fbead1c5d';
-import {buildRoadDetails,unpackRoadGeometry} from './road-details.js?v=73efd0c45a';
+import {buildRoadDetails,unpackRoadGeometry} from './road-details.js?v=e26e66d0ff';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
-import {installNavigation} from './navigation.js?v=6b4f726c74';
+import {installNavigation} from './navigation.js?v=3eafbfec41';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
-import {buildThemeVenues} from './theme-venues.js?v=1ff8b26baa';
+import {buildThemeVenues} from './theme-venues.js?v=6ef1285ed3';
 import {installJoyride} from './joyride.js?v=a767dfd2f9';
-import {getRenderProfile,renderPixelRatio} from './profile.js?v=a16f9401b6';
+import {getRenderProfile,renderPixelRatio} from './profile.js?v=e1536e9f2a';
 import {unpackTerrain} from './packed-terrain.js?v=2825cf706a';
 import {installWalkPlacement} from './walk-placement.js?v=932849b0a1';
 import {installCityGuide} from './city-guide.js?v=7d00ad4343';
@@ -31,7 +33,7 @@ import {chunkTerrain} from '../terrain-chunks.js';
 
 import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=7435b284a2';
 
-import {buildCompletedCity} from './buildings.js?v=59c9ade7f1';
+import {buildCompletedCity,applyArchitectureMaterial} from './buildings.js?v=bedcf8e67a';
 
 import {buildLandscape} from './landscape.js?v=ebabca76d4';
 
@@ -43,12 +45,12 @@ import {installBotanical} from './botanical.js?v=f8eff2bb27';
 
 import {buildAtmosphere} from './atmosphere.js?v=52eaf64900';
 
-import {buildPlannedUrban} from './urban.js?v=b6dd8574f5';
+import {buildPlannedUrban,unpackUrbanWater} from './urban.js?v=3eaf3b7cef';
 
 const profile=getRenderProfile({userAgent:navigator.userAgent,mobileHint:navigator.userAgentData?.mobile||false,viewportWidth:innerWidth,viewportHeight:innerHeight,touchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia('(pointer: coarse)').matches,deviceMemory:navigator.deviceMemory,forceMobile:new URLSearchParams(location.search).get('quality')==='mobile'});
 const PI=Math.PI,$=s=>document.querySelector(s),message=$('#load-message');
 
-const DATA_VERSIONS={"./data/road-geometry.bin.gz":"494cf8570a","./data/address-places.json":"d16748de35","./data/road-details.json.gz":"d0763e2a26","./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"fabcb13f66","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"647f4000a6","./data/catalog.json":"c895ff4724","./data/completed-projects.json":"294c61fef6","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"83bd7db8ca","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
+const DATA_VERSIONS={"./data/urban-water-mobile.bin.gz":"03dc4b36fb","./data/planned-urban-ready.json.gz":"bdd6107117","./data/road-geometry-v4.bin.gz":"1d13135c44","./data/architecture-mobile.bin.gz":"e8a8f59f47","./data/architecture-desktop.bin.gz":"126227ea6f","./data/road-render.json.gz":"f181833baa","./data/road-geometry.bin.gz":"494cf8570a","./data/address-places.json":"d16748de35","./data/road-details.json.gz":"d0763e2a26","./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"fabcb13f66","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"647f4000a6","./data/catalog.json":"c895ff4724","./data/completed-projects.json":"294c61fef6","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"83bd7db8ca","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile-fast.bin.gz":"384b386780","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
 const dataUrl=url=>url+(url.includes('?')?'&':'?')+'v='+(DATA_VERSIONS[url]||'1');
 const startupAt=performance.now(),startupPhases=[];let phaseAt=startupAt;const phase=name=>{const at=performance.now();startupPhases.push({name,ms:Math.round(at-phaseAt)});phaseAt=at;};
 const yieldStartup=()=>new Promise(resolve=>setTimeout(resolve,0));
@@ -65,7 +67,7 @@ async function main(){
  const scene=new T.Scene();scene.fog=new T.FogExp2(0xc8c7b1,.00015);const camera=new T.PerspectiveCamera(56,innerWidth/innerHeight,.3,28000);const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.09;controls.minDistance=10;controls.maxDistance=14000;controls.maxPolarAngle=PI/2-.025;
 
  const existingAssetTask=prepareCityBuildingAssets(profile),phoneCanopyTask=profile.mobile?preparePhoneCanopies():null;
- const [data,extra,manifest,meta,terrainBytes,m,urbanData,layout,themeDefinitions,naturalWaterData,parkDefinitions,roadDefinitions,roadGeometryBytes]=await Promise.all([json('./data/catalog.json'),json('./data/completed-projects.json'),json('./data/city-manifest.json'),unzip('./data/city-metadata.json.gz'),unzip(profile.terrain,false),createMaterials(renderer,scene,profile),unzip('./data/planned-urban.json.gz'),unzip('./data/scene-layout.json.gz'),json('./data/theme-venues.json'),unzip('./data/natural-water.json.gz'),json('./data/park-amenities.json'),unzip('./data/road-details.json.gz'),unzip('./data/road-geometry.bin.gz',false),existingAssetTask,phoneCanopyTask]);phase('assets-fetch-decompress-parse');urbanData.layout=layout;const naturalWaterAt=makeNaturalWaterMask(naturalWaterData);
+ const [data,extra,manifest,meta,terrainBytes,m,urbanData,layout,themeDefinitions,naturalWaterData,parkDefinitions,roadDefinitions,roadGeometryBytes,architectureBytes,urbanWaterBytes]=await Promise.all([json('./data/catalog.json'),json('./data/completed-projects.json'),json('./data/city-manifest.json'),unzip('./data/city-metadata.json.gz'),unzip(profile.terrain,false),createMaterials(renderer,scene,profile),unzip('./data/planned-urban-ready.json.gz'),unzip('./data/scene-layout.json.gz'),json('./data/theme-venues.json'),unzip('./data/natural-water.json.gz'),json('./data/park-amenities.json'),unzip('./data/road-render.json.gz'),unzip('./data/road-geometry-v4.bin.gz',false),unzip('./data/architecture-'+(profile.mobile?'mobile':'desktop')+'.bin.gz',false),(profile.mobile?unzip('./data/urban-water-mobile.bin.gz',false):null),existingAssetTask,phoneCanopyTask]);phase('assets-fetch-decompress-parse');urbanData.layout=layout;const naturalWaterAt=makeNaturalWaterMask(naturalWaterData);
 
  message.textContent='Loading…';
 
@@ -83,17 +85,17 @@ async function main(){
 
  const city=new CityStream(scene,materials,manifest);for(const[key,value]of Object.entries(meta.tiles))city.loaded.set(key,{meta:value,lod:'high',style:'variants',collisions:[],group:new T.Group(),pilot:{count:value.boxes.length}});city.update=(x,z)=>{city.focus=[x,z]};
 
- phase('metadata-index');const architecture=buildCompletedCity(scene,city,data.sites,m,extra.additionalProjects,profile);phase('architecture');await yieldStartup();
+ phase('metadata-index');const architecture=buildCompletedCity(scene,city,data.sites,m,extra.additionalProjects,{...profile,preparedArchitecture:await unpackArchitecture(architectureBytes,m,applyArchitectureMaterial)});phase('architecture');await yieldStartup();
 
- const themeVenues=buildThemeVenues(scene,city,architecture,m,urbanData,themeDefinitions,profile);
+ const themeVenues=buildThemeVenues(scene,city,architecture,m,urbanData,themeDefinitions,{...profile,preparedThemes:architecture.preparedThemes});
  const assemblyModel=architecture.models.find(r=>r.canopy),lake=new Reflector(new T.CircleGeometry(180,128),{color:0x658584,textureWidth:profile.mobile?64:1024,textureHeight:profile.mobile?64:1024,clipBias:.003});lake.name='High-detail planar lake reflection';lake.rotation.x=-PI/2;lake.position.set(assembly.world[0],assemblyModel.group.position.y-.12,assembly.world[1]);lake.visible=false;lake.material.uniforms.rippleTime={value:0};lake.material.fragmentShader='uniform float rippleTime;\n'+lake.material.fragmentShader.replace('texture2DProj( tDiffuse, vUv )','texture2DProj( tDiffuse, vUv + vec4(sin(vUv.y*80.+rippleTime)*.0007*vUv.w,cos(vUv.x*75.+rippleTime*.7)*.0007*vUv.w,0.,0.) )');scene.add(lake);
 
  phase('thematic-models');buildParkAmenities(city,architecture,m,urbanData,parkDefinitions);phase('park-amenities');
- const urban=buildPlannedUrban(scene,city,architecture,m,urbanData,profile);phase('urban-districts');await yieldStartup();
+ const urban=buildPlannedUrban(scene,city,architecture,m,urbanData,{...profile,preparedWater:urbanWaterBytes?await unpackUrbanWater(urbanWaterBytes):null});phase('urban-districts');await yieldStartup();
 
  const existing=await setupCityBuildings(city,scene,profile);phase('existing-building-assets');message.textContent='Loading…';
 
- const landscape=buildLandscape(scene,city,architecture,m,urban,{impostors:true,preparedPoints:urbanData.layout.trees});phase('landscape');const street=buildStreetLife(scene,city,architecture,m,urbanData,profile);phase('street-life');const streetscape=buildStreetscape(scene,city,architecture,m,street.roads.filter(r=>!r.regional));phase('streetscape');assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Loading…';let botanical=profile.mobile?await installPhoneCanopies(landscape,{assets:phoneCanopyTask}):await installMobileTrees(landscape,{mobile:false}),botanicalRequested=false;phase('tree-assets-and-batches');
+ const landscape=buildLandscape(scene,city,architecture,m,urban,{impostors:true,preparedPoints:urbanData.layout.trees});phase('landscape');const street=buildStreetLife(scene,city,architecture,m,urbanData,profile);phase('street-life');let streetscape={root:new T.Group(),surface:()=>null,update:()=>{}};const buildSecondaryScenery=()=>{streetscape=buildStreetscape(scene,city,architecture,m,street.roads.filter(r=>!r.regional));streetscape.root.visible=!gallery;dirtyShadows=true;canvas.dataset.secondarySceneryMs=String(Math.round(performance.now()));};phase('streetscape');assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Loading…';let botanical=profile.mobile?await installPhoneCanopies(landscape,{assets:phoneCanopyTask}):await installMobileTrees(landscape,{mobile:false}),botanicalRequested=false;phase('tree-assets-and-batches');
  function ensureBotanical(){if(profile.mobile||botanicalRequested)return;botanicalRequested=true;installBotanical(landscape,m,botanical).then(detail=>{botanical=detail;dirtyShadows=true;}).catch(error=>console.warn('Detailed trees unavailable',error));}
 
  const activeModels=architecture.models.filter(r=>!r.unlocated),groups=[...architecture.models];
@@ -102,12 +104,12 @@ async function main(){
 
  for(const site of data.sites.filter(s=>s.status==='operational'))groups.push({site,group:{position:new T.Vector3(site.world[0],city.ground(...site.world)||0,site.world[1])},height:35,radius:180,entrance:[site.world[0],site.bounds[1]-10],design:'Existing campus buildings from the recorded regional map; individual facades generalized.',existing:true});
 
- let navigation=null;
+ let navigation=null,mobilePanels=null;
  let selected=architecture.models.find(r=>r.canopy),mode='orbit',quality='balanced',time=0,day=14,drag=null,yaw=0,pitch=0,last=performance.now(),lastStats=0,frameCount=0,cutaway=false,gallery=false,trafficEnabled=true,treesEnabled=true,labelsEnabled=true,tween=null,dirtyShadows=true;
 
  const keys=new Set(),sunFocus=new T.Vector3(Infinity,0,Infinity);
  const panelIds=['projects','building-info','environment','city-guide','navigation','address-explorer','feedback'];
- function showPanel(id=null){$('#open-navigation').setAttribute('aria-expanded',String(id==='navigation'));$('#open-address-explorer').setAttribute('aria-expanded',String(id==='address-explorer'));$('#open-feedback').setAttribute('aria-expanded',String(id==='feedback'));if(id)placement?.cancel();keys.clear();drag=null;document.exitPointerLock?.();for(const name of panelIds)$('#'+name).hidden=name!==id;document.body.classList.toggle('panel-open',Boolean(id));$('#open-guide').setAttribute('aria-expanded',String(id==='city-guide'));$('#open-projects').setAttribute('aria-expanded',String(id==='projects'));$('#open-settings').setAttribute('aria-expanded',String(id==='environment'));if(!id&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))document.activeElement.blur();}
+ function showPanel(id=null){mobilePanels?.open(id);$('#open-navigation').setAttribute('aria-expanded',String(id==='navigation'));$('#open-address-explorer').setAttribute('aria-expanded',String(id==='address-explorer'));$('#open-feedback').setAttribute('aria-expanded',String(id==='feedback'));if(id)placement?.cancel();keys.clear();drag=null;document.exitPointerLock?.();for(const name of panelIds)$('#'+name).hidden=name!==id;document.body.classList.toggle('panel-open',Boolean(id));$('#open-guide').setAttribute('aria-expanded',String(id==='city-guide'));$('#open-projects').setAttribute('aria-expanded',String(id==='projects'));$('#open-settings').setAttribute('aria-expanded',String(id==='environment'));if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')&&document.activeElement.closest('.panel')?.id!==id)document.activeElement.blur();}
  function togglePanel(id){showPanel($('#'+id).hidden?id:null);}
 
 
@@ -198,21 +200,22 @@ async function main(){
  if(query.get('view')==='masterplan'||(!query.has('mode')&&!query.has('site')&&!query.has('district')))masterplan();
  else if(query.get('mode')==='walk'||query.get('mode')==='fly')setMode(query.get('mode'));
 
- navigation=installNavigation({scene,camera,controls,city,groups,showPanel,districts:data.districts,focusPlace:record=>focus(record,true),prepare(){setMode('orbit');showGallery(false);},loadJSON:json,loadGzip:unzip,mapData:urbanData,carriageways:roadDefinitions.surfaces});$('#route-to-project').onclick=()=>navigation.openTo(selected);
+ navigation=installNavigation({scene,camera,controls,city,groups,showPanel,districts:data.districts,focusPlace:record=>focus(record,true),prepare(){setMode('orbit');showGallery(false);},loadJSON:json,loadGzip:unzip,mapData:urbanData,carriageways:()=>unzip('./data/road-details.json.gz').then(data=>data.surfaces)});$('#route-to-project').onclick=()=>navigation.openTo(selected);
  installFeedback({showPanel,getContext:()=>({url:location.href,view:[camera.position.x,camera.position.y,camera.position.z].map(n=>Math.round(n)),mobile:profile.mobile}),stop:()=>navigation.stop(false)});
  installCityGuide({initialDistrict:query.get('district'),themeVenues,details,data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
- phase('controls-and-ui');const roadDetails=buildRoadDetails(scene,city,m,roadDefinitions,{...profile,preparedGeometry:await unpackRoadGeometry(roadGeometryBytes)});phase('road-geometry');
+ mobilePanels=installMobilePanels(panelIds);phase('controls-and-ui');const roadDetails=buildRoadDetails(scene,city,m,roadDefinitions,{...profile,preparedGeometry:await unpackRoadGeometry(roadGeometryBytes)});phase('road-geometry');
  const initialFocus=viewBounds();urban.update(camera);existing.update({position:initialFocus},performance.now());roadDetails.update(camera,day,initialFocus);landscape.update(camera,time,false,quality);botanical.update(camera,time,quality);street.update(time,camera);atmosphere.update(camera,day);
  for(const record of architecture.models)if(!record.unlocated)record.group.visible=!gallery&&Math.hypot(camera.position.x-record.group.position.x,camera.position.z-record.group.position.z)<16000;
  if(profile.mobile){const fine=camera.position.distanceTo(assemblyModel.group.position)<350;assemblyModel.ribGroup.visible=fine;assemblyModel.roof.material.userData.ribPattern.value=fine?0:1;}
- phase('initial-view');renderer.domElement.dataset.parallelShaders=String(renderer.extensions.has('KHR_parallel_shader_compile'));await renderer.compileAsync(scene,camera);phase('shader-compilation');
+ phase('initial-view');renderer.domElement.dataset.parallelShaders=String(renderer.extensions.has('KHR_parallel_shader_compile'));
+ scene.updateMatrixWorld(true);camera.updateMatrixWorld();const startupFrustum=new T.Frustum().setFromProjectionMatrix(new T.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse)),startupMeshes=new T.Group();scene.traverseVisible(o=>{if(!o.isMesh||!startupFrustum.intersectsObject(o))return;const materials=Array.isArray(o.material)?[...new Set(o.geometry.groups.map(g=>o.material[g.materialIndex]).filter(m=>m?.visible))]:o.material;const mesh=new T.Mesh(o.geometry,materials);if(o.isInstancedMesh){mesh.isInstancedMesh=true;mesh.instanceMatrix=o.instanceMatrix;mesh.instanceColor=o.instanceColor;}startupMeshes.add(mesh);});await renderer.compileAsync(startupMeshes,camera,scene);phase('shader-compilation');
  let lastFrame=0,lastShadowAnimation=0,lastList=0;const lastGroundFocus=new T.Vector3();function frame(now){requestAnimationFrame(frame);if(profile.frameInterval&&now-lastFrame<profile.frameInterval)return;lastFrame=now;const frameStart=performance.now();let dt=Math.min((now-last)/1000,.04);last=now;if(document.hidden||navigation?.mapActive||!$('#feedback').hidden)return;time+=dt;
 
   m.water.userData.time.value=time;lake.material.uniforms.rippleTime.value=time;lake.visible=!profile.mobile&&quality==='high'&&!gallery&&camera.position.distanceTo(assemblyModel.group.position)<2000;if(tween){const t=Math.min(1,(now-tween.at)/1100),f=t*t*(3-2*t);camera.position.lerpVectors(tween.from,tween.to,f);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,f);controls.update();if(t===1)tween=null;}else if(!navigation.active){if(mode==='orbit')controls.update();else updateWalking(dt);}navigation.update(dt);const near=mode==='walk'?.15:mode==='orbit'&&!navigation.active?Math.max(2,Math.min(250,camera.position.distanceTo(controls.target)/80)):2;if(Math.abs(camera.near-near)>Math.max(.01,near*.02)){camera.near=near;camera.updateProjectionMatrix();}
 
   const focusPoint=viewBounds();if(profile.mobile){const fine=camera.position.distanceTo(assemblyModel.group.position)<350;assemblyModel.ribGroup.visible=fine;assemblyModel.roof.material.userData.ribPattern.value=fine?0:1;}roadDetails.root.visible=!gallery;roadDetails.update(camera,day,focusPoint);urban.update(camera);if(!gallery)existing.update({position:focusPoint},now);for(const r of architecture.models)if(!r.unlocated)r.group.visible=!gallery&&Math.hypot(camera.position.x-r.group.position.x,camera.position.z-r.group.position.z)<16000;
 
-  if(treesEnabled&&!gallery){landscape.update(camera,time,mode==='walk',quality);if(botanical.update(camera,time,quality))dirtyShadows=true;}streetscape.update?.(time);const cars=trafficEnabled&&!gallery?street.update(time,camera):0;shadows(focusPoint);if(trafficEnabled&&mode==='walk'&&now-lastShadowAnimation>120){renderer.shadowMap.needsUpdate=true;lastShadowAnimation=now;}if(now-lastList>140){lastList=now;labels();}atmosphere.update(camera,day);scene.fog.density=.00015*Math.min(1,1800/Math.max(1800,camera.position.y-(city.ground(camera.position.x,camera.position.z)||0)));const renderStart=performance.now();renderer.render(scene,camera);if(!canvas.dataset.firstCityFrameMs){phase('first-update-and-gpu-upload');Object.assign(canvas.dataset,{renderPixelRatio:renderer.getPixelRatio().toFixed(2),firstCityFrameMs:String(Math.round(performance.now())),startupPhases:JSON.stringify(startupPhases),moduleReadyMs:String(Math.round(startupAt))});requestAnimationFrame(()=>{$('#loading')?.remove();canvas.dataset.cityVisibleMs=String(Math.round(performance.now()));});}renderer.domElement.dataset.cpuUpdate=(renderStart-frameStart).toFixed(1);renderer.domElement.dataset.cpuRender=(performance.now()-renderStart).toFixed(1);frameCount++;
+  if(treesEnabled&&!gallery){landscape.update(camera,time,mode==='walk',quality);if(botanical.update(camera,time,quality))dirtyShadows=true;}streetscape.update?.(time);const cars=trafficEnabled&&!gallery?street.update(time,camera):0;shadows(focusPoint);if(trafficEnabled&&mode==='walk'&&now-lastShadowAnimation>120){renderer.shadowMap.needsUpdate=true;lastShadowAnimation=now;}if(now-lastList>140){lastList=now;labels();}atmosphere.update(camera,day);scene.fog.density=.00015*Math.min(1,1800/Math.max(1800,camera.position.y-(city.ground(camera.position.x,camera.position.z)||0)));const renderStart=performance.now();renderer.render(scene,camera);if(!canvas.dataset.firstCityFrameMs){phase('first-update-and-gpu-upload');Object.assign(canvas.dataset,{renderPixelRatio:renderer.getPixelRatio().toFixed(2),firstCityFrameMs:String(Math.round(performance.now())),startupPhases:JSON.stringify(startupPhases),moduleReadyMs:String(Math.round(startupAt))});requestAnimationFrame(()=>{$('#loading')?.remove();canvas.dataset.cityVisibleMs=String(Math.round(performance.now()));requestAnimationFrame(()=>{if('requestIdleCallback'in window)requestIdleCallback(buildSecondaryScenery,{timeout:1500});else setTimeout(buildSecondaryScenery,0);});});}renderer.domElement.dataset.cpuUpdate=(renderStart-frameStart).toFixed(1);renderer.domElement.dataset.cpuRender=(performance.now()-renderStart).toFixed(1);frameCount++;
 
   if(now-lastStats>1000){const fps=Math.round(frameCount*1000/(now-lastStats));lastStats=now;frameCount=0;$('#fps').textContent=fps+' fps';const lat=16.511-camera.position.z/110540,lon=80.607+camera.position.x/(111320*Math.cos(16.511*PI/180));$('#location').textContent=gallery?'Neutral design study':lat.toFixed(4)+'° N  '+lon.toFixed(4)+'° E';Object.assign(canvas.dataset,{mode,profile:profile.mobile?'mobile':'desktop',completedBuildings:String(architecture.buildingCount),projects:String(groups.length),plannedBuildings:String(urban.buildingCount),plannedBlocks:String(urban.blocks.length),trees:String(landscape.treeCount),cars:String(cars),drawCalls:String(renderer.info.render.calls),triangles:String(renderer.info.render.triangles),fps:String(fps),cameraE:camera.position.x.toFixed(2),cameraS:camera.position.z.toFixed(2),cameraY:camera.position.y.toFixed(2),selection:selected.site.id,quality,treeDesigns:String(botanical.speciesCount||4),buses:String(street.busCount)});}
 

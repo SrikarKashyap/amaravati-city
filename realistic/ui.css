@@ -125,3 +125,34 @@ body.immersive .panel:not([hidden]){display:block}
 @media(min-width:600px) and (max-width:1100px) and (max-height:500px){#address-explorer,#feedback,.address-2d #address-explorer{inset:70px 8px 64px auto;width:min(370px,55vw);max-height:none}}
 
 .feedback-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;pointer-events:none}
+
+.panel-grip,.mobile-credit{display:none}
+@media(max-width:760px),(max-width:1100px) and (max-height:600px),(max-width:1100px) and (pointer:coarse){
+ .panel,#building-info,#environment,#city-guide,#address-explorer,#feedback,#navigation{inset:auto 8px calc(var(--dock-bottom) + 62px);width:auto;max-height:min(var(--panel-room),36dvh);padding:0 12px 12px;border-radius:14px;scroll-padding-top:70px}
+ #navigation{max-height:min(var(--panel-room),max(245px,36dvh))}
+ #address-explorer{max-height:min(var(--panel-room),34dvh);gap:7px}
+ #feedback{max-height:min(var(--panel-room),max(270px,36dvh))}
+ .panel[data-expanded=true],#navigation[data-expanded=true],#address-explorer[data-expanded=true],#feedback[data-expanded=true]{max-height:min(var(--panel-room),66dvh)}
+ .panel-grip{display:flex;position:sticky;top:0;z-index:5;align-items:center;justify-content:center;width:80px;min-height:23px;height:23px;margin:0 auto;padding:0;background:#142c32;border:0;border-radius:0 0 10px 10px;touch-action:none;color:#b4c9c1}
+ .panel-grip svg{width:23px;height:12px;fill:none;stroke:currentColor;stroke-width:2}.panel[data-expanded=true]>.panel-grip svg{transform:rotate(180deg)}
+ .panel>.panel-head,.panel>.navigation-head{position:sticky;top:23px;z-index:4;background:#142c32;padding:5px 0 7px;margin:0;min-height:36px}
+ .panel-head h1,.panel-head h2{font-size:20px;margin:0}.panel-head button{min-height:36px;min-width:36px;padding:3px}
+ #projects #project-search{position:sticky;top:65px;z-index:3;min-height:42px;padding:9px;font-size:16px;margin:0 0 5px;background:#203c40}
+ .group-label{margin:12px 0 3px}.project-row{padding:10px 3px;min-height:43px}.project-row strong{font-size:13px;line-height:1.35}
+ #building-info h2{font-size:22px;margin:8px 0}.info-actions{margin:10px 0}.info-actions button{min-height:42px;padding:8px 11px}.project-pagination{margin-top:8px;padding-top:7px}
+ #building-info:not([data-expanded=true]) #info-summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:6px 0;font-size:13px;line-height:1.45}
+ #environment .setting{margin:9px 0;gap:9px}#environment>label{margin:8px 0;font-size:13px}#environment select{min-height:40px}#environment .toggle{min-height:32px;display:flex;align-items:center}
+ #maker-credit{display:none}.mobile-credit{display:flex;gap:8px 13px;flex-wrap:wrap;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid #ffffff20;font-size:11px}.mobile-credit a,.mobile-credit button{min-height:34px;display:flex;align-items:center}.mobile-credit button{border:0;padding:0;color:#dce7c3}
+ #feedback-form>label:not(.toggle){margin:6px 0 4px}#feedback-form>label.sr-only{position:absolute!important;margin:0}#feedback-message{min-height:72px;max-height:140px;resize:vertical}#feedback-form .toggle{margin:6px 0;font-size:12px}.feedback-actions{margin:7px 0 0}
+ #journey-controls{padding:8px 11px}#journey-controls>div:first-child{font-size:12px}.journey-buttons button,.journey-buttons select{min-height:36px;padding:6px 10px}
+ body.keyboard-open .top,body.keyboard-open .bottom{display:none}body.keyboard-open .panel,body.keyboard-open #navigation,body.keyboard-open #address-explorer,body.keyboard-open #feedback{bottom:calc(var(--keyboard-inset) + 8px);max-height:var(--panel-room)}
+ .address-2d #navigation,.address-2d #address-explorer{bottom:8px;max-height:min(var(--panel-room),max(245px,36dvh))}
+}
+@media(orientation:landscape) and (max-width:1100px) and (max-height:600px){
+ .panel,#building-info,#environment,#city-guide,#address-explorer,#feedback,#navigation,.address-2d #navigation,.address-2d #address-explorer{inset:68px 8px 62px auto;width:min(360px,48vw);max-height:none}
+ .panel[data-expanded=true],#navigation[data-expanded=true],#address-explorer[data-expanded=true],#feedback[data-expanded=true]{width:min(470px,60vw);max-height:none}
+ #navigation h2,#address-explorer h2{font-size:18px}#navigation .route-search input,#navigation .route-search button{min-height:36px}#navigation .route-search input{padding:6px}#navigation #calculate-route{min-height:34px;margin-top:6px}.panel-grip{height:18px;min-height:18px}.panel>.panel-head,.panel>.navigation-head{top:18px;padding-top:1px;padding-bottom:3px}
+}
+
+@media(max-width:760px),(max-width:1100px) and (max-height:600px),(max-width:1100px) and (pointer:coarse){.panel-grip{flex:none}#navigation:has(#route-result:not([hidden])){max-height:min(var(--panel-room),max(275px,38dvh))}#route-result{padding-top:8px}#road-distance{font-size:26px;margin:0 0 5px}.route-actions{gap:5px}.route-actions button{min-height:38px;padding:7px 11px}}
+@media(orientation:landscape) and (max-width:1100px) and (max-height:600px){#projects[data-expanded=true],#building-info[data-expanded=true],#environment[data-expanded=true],#city-guide[data-expanded=true]{width:min(470px,60vw)}#navigation:has(#route-result:not([hidden])){max-height:none}}

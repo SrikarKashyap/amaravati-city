@@ -1,7 +1,8 @@
 import * as T from 'three';
 
 const PI=Math.PI;
-export function buildThemeVenues(scene,city,architecture,m,planning,definitions,{mobile=false}={}){
+export function buildThemeVenues(scene,city,architecture,m,planning,definitions,{mobile=false,preparedThemes=null}={}){
+ if(preparedThemes){const previous=city.omitBuilding;city.omitBuilding=(key,index,x,z)=>preparedThemes.reserves.some(r=>Math.abs(x-r.x)<r.w/2&&Math.abs(z-r.z)<r.d/2)||previous(key,index,x,z);return preparedThemes;}
  const records=[],reserves=[],trees=[];
  const mat=(color,roughness=.75)=>new T.MeshStandardMaterial({color,roughness});
  const turf=mat(0x447448),track=mat(0x9c5446),blue=mat(0x416f86),ochre=mat(0xc8ac77),rose=mat(0xb48c75),white=mat(0xe4e7df),paving=m.stone;

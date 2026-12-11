@@ -1,5 +1,5 @@
 import {unpackTerrain} from './realistic/packed-terrain.js?v=2825cf706a';
-import {getRenderProfile} from './realistic/profile.js?v=a16f9401b6';
+import {getRenderProfile} from './realistic/profile.js?v=e1536e9f2a';
 import {placeType,placeDescription,statusLabel,placeName,imageCredit} from './place-copy.js?v=9a0db0902c';
 
 import * as T from 'three';
