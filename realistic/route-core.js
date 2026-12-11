@@ -16,14 +16,17 @@ export function projectLine(point,line){
  return best;
 }
 export function makeRouter(data,{roads=null}={}){
- const roadConstraint=roads?makeRoadConstraint(roads):null;
+ const roadConstraint=roads?makeRoadConstraint(roads,.95):null;
  const {nodes,edges,components}=data,adj=nodes.map(()=>[]),grid=new Map(),cell=250;
  edges.forEach((e,index)=>{const[a,b,w,line]=e;adj[a].push({to:b,w,index,reverse:false});adj[b].push({to:a,w,index,reverse:true});const xs=line.map(p=>p[0]),zs=line.map(p=>p[1]);for(let x=Math.floor(Math.min(...xs)/cell);x<=Math.floor(Math.max(...xs)/cell);x++)for(let z=Math.floor(Math.min(...zs)/cell);z<=Math.floor(Math.max(...zs)/cell);z++){const key=x+','+z;if(!grid.has(key))grid.set(key,[]);grid.get(key).push(index);}});
  function snaps(endpoint){
   const p=endpoint.point,max=endpoint.rings?180:600,candidates=new Set(),cx=Math.floor(p[0]/cell),cz=Math.floor(p[1]/cell),radius=Math.ceil(max/cell);
   for(let x=cx-radius;x<=cx+radius;x++)for(let z=cz-radius;z<=cz+radius;z++)for(const i of grid.get(x+','+z)||[])candidates.add(i);
   let found=[];for(const index of candidates){const hit=projectLine(p,edges[index][3]);if(!hit)continue;let access=hit.distance,anchor=p;if(endpoint.rings){for(const ring of endpoint.rings){const boundary=projectLine(hit.point,ring);if(boundary&&boundary.distance<access){access=boundary.distance;anchor=boundary.point;}}}if(access<=max)found.push({...hit,access,anchor,index,component:components[edges[index][0]]});}
-  found.sort((a,b)=>a.access-b.access);if(!found.length)return[];return found.filter(h=>h.access<=found[0].access+(endpoint.rings?18:60)).slice(0,12);
+  found.sort((a,b)=>a.access-b.access);if(!found.length)return[];
+  const nearby=found.filter(h=>h.access<=found[0].access+(endpoint.rings?18:60)).slice(0,12),represented=new Set(nearby.map(h=>h.component));
+  // A nearby isolated extraction island must not hide a reachable public road.
+  for(const hit of found)if(!represented.has(hit.component)){nearby.push(hit);represented.add(hit.component);if(represented.size>=12)break;}return nearby;
  }
  function route(start,end){
   const ss=snaps(start),es=snaps(end);if(!ss.length||!es.length)throw Error('No mapped road access was found close enough to '+(!ss.length?start.name:end.name)+'.');
@@ -41,7 +44,7 @@ export function makeRouter(data,{roads=null}={}){
   if(!Number.isFinite(costs[ev]))throw Error('A connected road route could not be found.');
   const segments=[],edgeIds=[];let at=ev;while(at!==sv){const record=prev.get(at),edge=record.edge;let line=edge.line;if(!line){line=edges[edge.index][3];if(edge.reverse)line=[...line].reverse();edgeIds.push(edge.index);}segments.push(line);at=record.from;}
   let points=[];for(const line of segments.reverse())for(const p of line)if(!points.length||distance(points.at(-1),p)>.01)points.push(p);
-  if(roadConstraint)points=normaliseRoadLine(points,roadConstraint,6);
+  if(roadConstraint)points=roadConstraint(points[0],points.at(-1))?[points[0],points.at(-1)]:roundRoadCorners(normaliseRoadLine(points,roadConstraint,12),roadConstraint);
   const routeDistance=roadConstraint?points.slice(1).reduce((sum,p,i)=>sum+geographicMetres(points[i],p),0):costs[ev];
   return {points,distanceM:routeDistance,startAccess:s.access,endAccess:e.access,startRoad:s.point,endRoad:e.point,startAnchor:s.anchor,endAnchor:e.anchor,edgeIds,startName:start.name,endName:end.name,resolutionM:data.resolutionM};
  }
@@ -58,12 +61,23 @@ export function normaliseRoadLine(points,allowed,tolerance=6){
  while(stack.length){const [a,b]=stack.pop();if(b-a<2)continue;const p=points[a],q=points[b],dx=q[0]-p[0],dz=q[1]-p[1],len=dx*dx+dz*dz;let far=-1,index=a+1;
   for(let i=a+1;i<b;i++){const t=len?Math.max(0,Math.min(1,((points[i][0]-p[0])*dx+(points[i][1]-p[1])*dz)/len)):0,d=Math.hypot(points[i][0]-p[0]-t*dx,points[i][1]-p[1]-t*dz);if(d>far){far=d;index=i;}}
   if(far<=tolerance&&allowed(p,q))continue;if(far<.01)index=(a+b)>>1;keep.add(index);stack.push([a,index],[index,b]);
- }return [...keep].sort((a,b)=>a-b).map(i=>points[i]);
+ }const result=[...keep].sort((a,b)=>a-b).map(i=>points[i]);
+ // Remove local extraction elbows left at the boundaries of RDP partitions.
+ for(let i=1;i<result.length-1;){const a=result[i-1],p=result[i],b=result[i+1],dx=b[0]-a[0],dz=b[1]-a[1],len=dx*dx+dz*dz,t=len?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/len)):0,offset=Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz);if(offset<=tolerance&&allowed(a,b)){result.splice(i,1);i=Math.max(1,i-1);}else i++;}return result;
 }
-export function makeRoadConstraint(roads){
- const bins=new Map(),cell=500,features=[];
- for(const f of roads)for(const rings of f.polygons){const coords=rings.flat(),b=[Infinity,Infinity,-Infinity,-Infinity];for(const p of coords){b[0]=Math.min(b[0],p[0]);b[1]=Math.min(b[1],p[1]);b[2]=Math.max(b[2],p[0]);b[3]=Math.max(b[3],p[1]);}const feature={rings,b};features.push(feature);for(let x=Math.floor(b[0]/cell);x<=Math.floor(b[2]/cell);x++)for(let z=Math.floor(b[1]/cell);z<=Math.floor(b[3]/cell);z++){const key=x+','+z;if(!bins.has(key))bins.set(key,[]);bins.get(key).push(feature);}}
- function inside(p,list){for(const {rings,b}of list){if(p[0]<b[0]-.001||p[0]>b[2]+.001||p[1]<b[1]-.001||p[1]>b[3]+.001)continue;let hit=false;for(const ring of rings)for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],c=ring[j],dx=c[0]-a[0],dz=c[1]-a[1],len=dx*dx+dz*dz,t=len?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/len)):0;if(Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz)<.001)return true;if((a[1]>p[1])!==(c[1]>p[1])&&p[0]<(c[0]-a[0])*(p[1]-a[1])/(c[1]-a[1])+a[0])hit=!hit;}if(hit)return true;}return false;}
- return(a,b)=>{const xmin=Math.min(a[0],b[0]),xmax=Math.max(a[0],b[0]),zmin=Math.min(a[1],b[1]),zmax=Math.max(a[1],b[1]),found=new Set();for(let x=Math.floor(xmin/cell);x<=Math.floor(xmax/cell);x++)for(let z=Math.floor(zmin/cell);z<=Math.floor(zmax/cell);z++)for(const f of bins.get(x+','+z)||[])if(f.b[2]>=xmin&&f.b[0]<=xmax&&f.b[3]>=zmin&&f.b[1]<=zmax)found.add(f);const list=[...found];if(!inside(a,list)||!inside(b,list))return false;const dx=b[0]-a[0],dz=b[1]-a[1],cuts=[0,1];for(const f of list)for(const ring of f.rings)for(let i=1;i<ring.length;i++){const c=ring[i-1],d=ring[i],ex=d[0]-c[0],ez=d[1]-c[1],det=dx*ez-dz*ex;if(Math.abs(det)<1e-10)continue;const cx=c[0]-a[0],cz=c[1]-a[1],t=(cx*ez-cz*ex)/det,u=(cx*dz-cz*dx)/det;if(t>0&&t<1&&u>=0&&u<=1)cuts.push(t);}cuts.sort((a,b)=>a-b);for(let i=1;i<cuts.length;i++){if(cuts[i]-cuts[i-1]<1e-9)continue;const t=(cuts[i]+cuts[i-1])/2;if(!inside([a[0]+dx*t,a[1]+dz*t],list))return false;}return true;};
+// Small tangent arcs make car journeys turn naturally, only inside the carriageway.
+export function roundRoadCorners(points,allowed){
+ if(points.length<3)return points;const out=[points[0]];
+ for(let i=1;i<points.length-1;i++){const a=points[i-1],b=points[i],c=points[i+1],la=distance(a,b),lb=distance(b,c),trim=Math.min(7,la*.3,lb*.3);if(trim<.3){out.push(b);continue;}const ux=(b[0]-a[0])/la,uz=(b[1]-a[1])/la,vx=(c[0]-b[0])/lb,vz=(c[1]-b[1])/lb,dot=ux*vx+uz*vz;if(dot>.995||dot<-.7){out.push(b);continue;}const p=[b[0]-ux*trim,b[1]-uz*trim],q=[b[0]+vx*trim,b[1]+vz*trim],arc=[];for(let k=0;k<=8;k++){const t=k/8,u=1-t;arc.push([u*u*p[0]+2*u*t*b[0]+t*t*q[0],u*u*p[1]+2*u*t*b[1]+t*t*q[1]]);}const candidate=[out.at(-1),...arc,c];if(candidate.slice(1).every((p,j)=>allowed(candidate[j],p)))out.push(...arc);else out.push(b);}
+ out.push(points.at(-1));return out;
+}
+export function makeRoadConstraint(roads,clearance=0){
+ const cell=250,bins=new Map(),edgeBins=new Map(),edges=[],cache=new Map();
+ const add=(map,key,value)=>{if(!map.has(key))map.set(key,[]);map.get(key).push(value);};
+ for(const f of roads)for(const rings of f.polygons){const b=[Infinity,Infinity,-Infinity,-Infinity],rows=new Map();for(const ring of rings)for(let i=0;i<ring.length;i++){const p=ring[i];b[0]=Math.min(b[0],p[0]);b[1]=Math.min(b[1],p[1]);b[2]=Math.max(b[2],p[0]);b[3]=Math.max(b[3],p[1]);if(!i)continue;const a=ring[i-1],e={a,b:p,x0:Math.min(a[0],p[0]),z0:Math.min(a[1],p[1]),x1:Math.max(a[0],p[0]),z1:Math.max(a[1],p[1])},id=edges.length;edges.push(e);for(let z=Math.floor(e.z0/cell);z<=Math.floor(e.z1/cell);z++){add(rows,z,e);for(let x=Math.floor(e.x0/cell);x<=Math.floor(e.x1/cell);x++)add(edgeBins,x+','+z,id);}}const feature={b,rows};for(let x=Math.floor(b[0]/cell);x<=Math.floor(b[2]/cell);x++)for(let z=Math.floor(b[1]/cell);z<=Math.floor(b[3]/cell);z++)add(bins,x+','+z,feature);}
+ function inside(p){const key=p[0]+','+p[1];if(cache.has(key))return cache.get(key);let answer=false;for(const f of bins.get(Math.floor(p[0]/cell)+','+Math.floor(p[1]/cell))||[]){const b=f.b;if(p[0]<b[0]-.001||p[0]>b[2]+.001||p[1]<b[1]-.001||p[1]>b[3]+.001)continue;let hit=false,boundary=false;for(const e of f.rows.get(Math.floor(p[1]/cell))||[]){if(e.x1<p[0]-.001)continue;const a=e.a,c=e.b,dx=c[0]-a[0],dz=c[1]-a[1],len=dx*dx+dz*dz,t=len?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/len)):0;if(Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz)<.001){boundary=true;break;}if((a[1]>p[1])!==(c[1]>p[1])&&p[0]<dx*(p[1]-a[1])/dz+a[0])hit=!hit;}if(hit||boundary){answer=true;break;}}if(cache.size>20000)cache.clear();cache.set(key,answer);return answer;}
+ function segmentInside(a,b){if(!inside(a)||!inside(b))return false;const dx=b[0]-a[0],dz=b[1]-a[1];for(const t of [.25,.5,.75])if(!inside([a[0]+dx*t,a[1]+dz*t]))return false;const xmin=Math.min(a[0],b[0]),xmax=Math.max(a[0],b[0]),zmin=Math.min(a[1],b[1]),zmax=Math.max(a[1],b[1]),found=new Set(),cuts=[0,1];for(let x=Math.floor(xmin/cell);x<=Math.floor(xmax/cell);x++)for(let z=Math.floor(zmin/cell);z<=Math.floor(zmax/cell);z++)for(const id of edgeBins.get(x+','+z)||[])found.add(id);for(const id of found){const e=edges[id];if(e.x1<xmin||e.x0>xmax||e.z1<zmin||e.z0>zmax)continue;const c=e.a,d=e.b,ex=d[0]-c[0],ez=d[1]-c[1],det=dx*ez-dz*ex;if(Math.abs(det)<1e-10)continue;const cx=c[0]-a[0],cz=c[1]-a[1],t=(cx*ez-cz*ex)/det,u=(cx*dz-cz*dx)/det;if(t>0&&t<1&&u>=0&&u<=1)cuts.push(t);}cuts.sort((a,b)=>a-b);for(let i=1;i<cuts.length;i++){if(cuts[i]-cuts[i-1]<1e-9)continue;const t=(cuts[i]+cuts[i-1])/2;if(!inside([a[0]+dx*t,a[1]+dz*t]))return false;}return true;}
+ if(!clearance)return segmentInside;
+ return(a,b)=>{if(!segmentInside(a,b))return false;const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);if(length<.001)return true;const x=-dz/length*clearance,z=dx/length*clearance;return segmentInside([a[0]+x,a[1]+z],[b[0]+x,b[1]+z])&&segmentInside([a[0]-x,a[1]-z],[b[0]-x,b[1]-z]);};
 }
 function geographicMetres(a,b){const lat=(16.511-(a[1]+b[1])*.5/110540)*Math.PI/180,s=Math.sin(lat),e2=.00669437999014,w=Math.sqrt(1-e2*s*s),n=6378137/w,m=6378137*(1-e2)/(w*w*w),dx=(b[0]-a[0])/(111320*Math.cos(16.511*Math.PI/180))*Math.PI/180*n*Math.cos(lat),dy=(b[1]-a[1])/110540*Math.PI/180*m;return Math.hypot(dx,dy);}

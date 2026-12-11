@@ -1,6 +1,6 @@
 import {installAddressMap} from './address-map.js?v=e93f73a592';
 import * as T from 'three';
-import {makeRouter,toWorld,makeJourney,distance,roadDirections} from './route-core.js?v=22b486eaaa';
+import {makeRouter,toWorld,makeJourney,distance,roadDirections} from './route-core.js?v=ce81ad13c5';
 
 export function installNavigation({scene,camera,controls,city,groups,showPanel,prepare,loadJSON,loadGzip,mapData,carriageways=null}){
  const $=s=>document.querySelector(s),root=new T.Group();root.name='Plot lookup and GIS road navigation';scene.add(root);

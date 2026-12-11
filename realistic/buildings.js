@@ -12,15 +12,18 @@ export function buildCompletedCity(scene,city,sites,m,additions=[],{mobile=false
   const cylinder=(x,y,z,r,h,material=m.ivory,rt=r,n=32,open=false)=>{const g=new T.CylinderGeometry(rt,r,h,n,1,open);g.translate(x,y+h/2,z);add(g,material)};
   const beam=(a,b,r=.2,material=m.ivory)=>{const v=new T.Vector3(...b).sub(new T.Vector3(...a));const g=new T.CylinderGeometry(r,r,v.length(),6);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize()));g.translate(...a.map((v,i)=>(v+b[i])/2));add(g,material)};
   const ring=(r1,r2,y,material=m.stone,n=128)=>{const g=new T.RingGeometry(r1,r2,n);g.rotateX(-PI/2);g.translate(0,y,0);add(g,material)};
-  const collider=(x,z,w,d)=>colliders.push({x:group.position.x+x,z:group.position.z+z,w,d,base:group.position.y});
+  const collider=(x,z,w,d)=>colliders.push({x:group.position.x+x,z:group.position.z+z,w,d,base:group.position.y,site:site.id});
   const floor=(x,z,w,d,y=0)=>grounds.push({x:group.position.x+x,z:group.position.z+z,w,d,y:group.position.y+y,site:site.id});
   const finish=()=>{for(const[material,gs]of bins){const merged=mergeGeometries(gs);const mesh=new T.Mesh(merged,material);mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);gs.forEach(g=>g.dispose())}return group};
-  return{group,add,box,cylinder,beam,ring,collider,floor,finish};
+  return{site,group,add,box,cylinder,beam,ring,collider,floor,finish};
  }
  function register(site,group,extra={}){models.push({site,group,entrance:[group.position.x,group.position.z-125],height:40,design:defaultStyle,...extra});}
  function platform(b,w,d,garden=false){b.box(0,-.35,0,w,.45,d,garden?m.grass:m.stone);b.floor(0,0,w,d,.1);if(garden){b.box(0,.1,0,5,.08,d*.94,m.stone);b.box(0,.1,0,w*.94,.08,5,m.stone);}}
  function tower(b,x,z,w,d,h,diagrid=false){
-  const floors=Math.round(h/4.3);b.box(x,0,z,w+14,.45,d+18,m.stone);
+  const fit=b.site.roadClearance?.find(f=>Math.abs(f.from[0]-x)<.01&&Math.abs(f.from[1]-z)<.01);
+  if(fit){[x,z]=fit.to;w=fit.width;d=fit.depth;}
+  const compact=b.site.id.startsWith('financial-');
+  const floors=Math.round(h/4.3);b.box(x,0,z,w+(compact?2:14),.45,d+(compact?2:18),m.stone);
   const shape=new T.Shape(),r=2,xx=-w/2,zz=-d/2;shape.moveTo(xx+r,zz);shape.lineTo(xx+w-r,zz);shape.quadraticCurveTo(xx+w,zz,xx+w,zz+r);shape.lineTo(xx+w,zz+d-r);shape.quadraticCurveTo(xx+w,zz+d,xx+w-r,zz+d);shape.lineTo(xx+r,zz+d);shape.quadraticCurveTo(xx,zz+d,xx,zz+d-r);shape.lineTo(xx,zz+r);shape.quadraticCurveTo(xx,zz,xx+r,zz);const core=new T.ExtrudeGeometry(shape,{depth:h-2,bevelEnabled:false,curveSegments:5});core.rotateX(-PI/2);core.translate(x,2,z);b.add(core,m.glass);
   for(let y=2;y<h;y+=4.3){b.box(x,y,z,w+.45,.22,d+.45,m.ivory)}
   for(const s of[-1,1]){
@@ -30,9 +33,9 @@ export function buildCompletedCity(scene,city,sites,m,additions=[],{mobile=false
   }
   b.box(x,h,z,w+1.4,1.4,d+1.4,m.ivory);b.box(x,h+1.4,z,w*.52,5,d*.5,m.dark);
   for(let i=-1;i<=1;i++){b.box(x+i*4,h+1.5,z+d*.34,3,1.8,3,m.silver);b.cylinder(x+i*4,h+3.3,z+d*.34,1.1,.12,m.dark,1.1,16)}
-  for(const side of[-1,1]){b.box(x+side*(w/2-3),.45,z-d/2-5,4,.55,5,m.concrete);b.box(x+side*(w/2-3),1,z-d/2-5,3.5,.15,4.5,m.wood);}
-  b.box(x,4.4,z-d/2-4,Math.min(w*.65,24),.28,9,m.silver);for(const side of[-1,1]){b.box(x+side*7,.45,z-d/2-6,.16,3.9,.16,m.bronze);b.box(x+side*1.65,.5,z-d/2-.35,2.9,3.5,.12,m.glass);b.box(x+side*.25,1.2,z-d/2-.55,.045,1.1,.05,m.silver)}
-  b.collider(x,z,w,d);buildingCount++;
+  for(const side of[-1,1]){b.box(x+side*(w/2-3),.45,z-d/2-(compact?1.2:5),4,.55,compact?1.4:5,m.concrete);b.box(x+side*(w/2-3),1,z-d/2-(compact?1.2:5),3.5,.15,compact?1.25:4.5,m.wood);}
+  b.box(x,4.4,z-d/2-(compact?.8:4),Math.min(w*.65,24),.28,compact?2.4:9,m.silver);for(const side of[-1,1]){b.box(x+side*7,.45,z-d/2-(compact?1.6:6),.16,3.9,.16,m.bronze);b.box(x+side*1.65,.5,z-d/2-.35,2.9,3.5,.12,m.glass);b.box(x+side*.25,1.2,z-d/2-.55,.045,1.1,.05,m.silver)}
+  b.collider(x,z,w,d);buildingCount++;return{x,z,w,d};
  }
  function chamber(b,x,z,r,rows,material){
   b.cylinder(x,.4,z,r,.3,m.wood,r,64);b.cylinder(x,.5,z,r,8.5,m.wood,r,64,true);
@@ -183,7 +186,7 @@ export function buildCompletedCity(scene,city,sites,m,additions=[],{mobile=false
    for(let i=0;i<3;i++)for(let j=0;j<3;j++){const xx=(i-1)*110,zz=(j-1)*110;tower(b,xx,zz,68,40,24,false);}
   }else if(site.modelKind==='residential-campus'){apartment(b,-24,0,32,26,42);apartment(b,24,0,32,26,42);}
   else if(site.id==='central-offices-c8-c9'){tower(b,0,-51,Math.min(78,w*.62),53,60,false);tower(b,0,51,Math.min(78,w*.62),53,47,false);}
-  else{const h=site.id==='rbi-office'?25:18;tower(b,0,0,Math.min(60,w*.6),Math.min(46,d*.55),h,false);const ww=Math.min(60,w*.6);for(let k=-ww/2;k<=ww/2;k+=4.5)b.box(k,0,-Math.min(46,d*.55)/2-3,.35,5,.35,m.ivory);}
+  else{const h=site.id==='rbi-office'?25:18,fit=tower(b,0,0,Math.min(60,w*.6),Math.min(46,d*.55),h,false);for(let k=-fit.w/2;k<=fit.w/2;k+=4.5)b.box(fit.x+k,0,fit.z-fit.d/2-3,.35,5,.35,m.ivory);}
   b.finish();register(site,b.group,{height:site.id==='central-offices-c8-c9'?60:site.id==='central-residential-gpra'?55:site.id==='governor-complex'?10:30,entrance:[x,Math.max(z-d*.45,z-120)],radius:Math.min(250,Math.max(w,d)*.6),design:site.scope+' '+site.designCertainty,unlocated});
  }
  // Suppress only the mapped buildings physically replaced by the finished models.

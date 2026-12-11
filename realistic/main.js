@@ -1,6 +1,6 @@
-import {buildRoadDetails} from './road-details.js?v=9820ec7805';
+import {buildRoadDetails} from './road-details.js?v=05b1e99e38';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
-import {installNavigation} from './navigation.js?v=26b85181d9';
+import {installNavigation} from './navigation.js?v=75b4d067d0';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
 import {buildThemeVenues} from './theme-venues.js?v=1ff8b26baa';
 import {installJoyride} from './joyride.js?v=ae0f29a6f0';
@@ -30,7 +30,7 @@ import {chunkTerrain} from '../terrain-chunks.js';
 
 import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=f1df62dc04';
 
-import {buildCompletedCity} from './buildings.js?v=337cc9fbeb';
+import {buildCompletedCity} from './buildings.js?v=888cd374c4';
 
 import {buildLandscape} from './landscape.js?v=ebabca76d4';
 
@@ -47,7 +47,7 @@ import {buildPlannedUrban} from './urban.js?v=951adb7339';
 const profile=getRenderProfile({userAgent:navigator.userAgent,mobileHint:navigator.userAgentData?.mobile||false,viewportWidth:innerWidth,viewportHeight:innerHeight,touchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia('(pointer: coarse)').matches,deviceMemory:navigator.deviceMemory,forceMobile:new URLSearchParams(location.search).get('quality')==='mobile'});
 const PI=Math.PI,$=s=>document.querySelector(s),message=$('#load-message');
 
-const DATA_VERSIONS={"./data/road-details.json.gz":"eed3005904","./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"ca5a6e1776","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"0b5e63f193","./data/catalog.json":"c895ff4724","./data/completed-projects.json":"4bc198cafd","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"7080e4772c","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
+const DATA_VERSIONS={"./data/road-details.json.gz":"d0763e2a26","./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"fabcb13f66","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"b71ebb7be5","./data/catalog.json":"c895ff4724","./data/completed-projects.json":"294c61fef6","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"83bd7db8ca","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
 const dataUrl=url=>url+(url.includes('?')?'&':'?')+'v='+(DATA_VERSIONS[url]||'1');
 const startupAt=performance.now();
 const yieldStartup=()=>new Promise(resolve=>setTimeout(resolve,0));
