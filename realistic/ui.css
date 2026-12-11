@@ -123,3 +123,5 @@ body.immersive .panel:not([hidden]){display:block}
 @media(max-width:360px){.bottom button{font-size:12px;padding:6px 4px}.bottom #home{margin-left:0}#address-explorer h2{font-size:20px}}
 @media(max-width:599px) and (max-height:500px){#address-explorer,#feedback,.address-2d #address-explorer{inset:auto 8px 8px;width:auto;max-height:calc(100dvh - 84px)}}
 @media(min-width:600px) and (max-width:1100px) and (max-height:500px){#address-explorer,#feedback,.address-2d #address-explorer{inset:70px 8px 64px auto;width:min(370px,55vw);max-height:none}}
+
+.feedback-honey{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;pointer-events:none}
