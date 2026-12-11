@@ -15,7 +15,8 @@ export function projectLine(point,line){
  let travelled=0;for(let i=1;i<line.length;i++){const a=line[i-1],b=line[i],length=lengths[i-1],t=length?Math.max(0,Math.min(1,((point[0]-a[0])*(b[0]-a[0])+(point[1]-a[1])*(b[1]-a[1]))/(length*length))):0,p=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],d=distance(point,p);if(!best||d<best.distance)best={point:p,distance:d,segment:i,t,fraction:total?(travelled+length*t)/total:0};travelled+=length;}
  return best;
 }
-export function makeRouter(data){
+export function makeRouter(data,{roads=null}={}){
+ const roadConstraint=roads?makeRoadConstraint(roads):null;
  const {nodes,edges,components}=data,adj=nodes.map(()=>[]),grid=new Map(),cell=250;
  edges.forEach((e,index)=>{const[a,b,w,line]=e;adj[a].push({to:b,w,index,reverse:false});adj[b].push({to:a,w,index,reverse:true});const xs=line.map(p=>p[0]),zs=line.map(p=>p[1]);for(let x=Math.floor(Math.min(...xs)/cell);x<=Math.floor(Math.max(...xs)/cell);x++)for(let z=Math.floor(Math.min(...zs)/cell);z<=Math.floor(Math.max(...zs)/cell);z++){const key=x+','+z;if(!grid.has(key))grid.set(key,[]);grid.get(key).push(index);}});
  function snaps(endpoint){
@@ -39,8 +40,10 @@ export function makeRouter(data){
   push([0,sv]);while(heap.length){const[cost,node]=pop();if(cost!==costs[node])continue;if(node===ev)break;for(const edge of [...(adj[node]||[]),...(extra.get(node)||[])]){const next=cost+edge.w;if(next<costs[edge.to]){costs[edge.to]=next;prev.set(edge.to,{from:node,edge});push([next,edge.to]);}}}
   if(!Number.isFinite(costs[ev]))throw Error('A connected road route could not be found.');
   const segments=[],edgeIds=[];let at=ev;while(at!==sv){const record=prev.get(at),edge=record.edge;let line=edge.line;if(!line){line=edges[edge.index][3];if(edge.reverse)line=[...line].reverse();edgeIds.push(edge.index);}segments.push(line);at=record.from;}
-  const points=[];for(const line of segments.reverse())for(const p of line)if(!points.length||distance(points.at(-1),p)>.01)points.push(p);
-  return {points,distanceM:costs[ev],startAccess:s.access,endAccess:e.access,startRoad:s.point,endRoad:e.point,startAnchor:s.anchor,endAnchor:e.anchor,edgeIds,startName:start.name,endName:end.name,resolutionM:data.resolutionM};
+  let points=[];for(const line of segments.reverse())for(const p of line)if(!points.length||distance(points.at(-1),p)>.01)points.push(p);
+  if(roadConstraint)points=normaliseRoadLine(points,roadConstraint,6);
+  const routeDistance=roadConstraint?points.slice(1).reduce((sum,p,i)=>sum+geographicMetres(points[i],p),0):costs[ev];
+  return {points,distanceM:routeDistance,startAccess:s.access,endAccess:e.access,startRoad:s.point,endRoad:e.point,startAnchor:s.anchor,endAnchor:e.anchor,edgeIds,startName:start.name,endName:end.name,resolutionM:data.resolutionM};
  }
  return{route,snaps,data};
 }
@@ -48,3 +51,19 @@ export function makeJourney(points){
  const cumulative=[0];for(let i=1;i<points.length;i++)cumulative.push(cumulative.at(-1)+distance(points[i-1],points[i]));const total=cumulative.at(-1);
  return{total,sample(metres){const m=Math.max(0,Math.min(total,metres));let lo=1,hi=cumulative.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(cumulative[mid]<m)lo=mid+1;else hi=mid;}const i=lo,a=points[i-1]||points[0],b=points[i]||a,l=cumulative[i]-cumulative[i-1],t=l?(m-cumulative[i-1])/l:0;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];}};
 }
+
+// Simplification may remove raster noise only when the full chord stays in GIS roads.
+export function normaliseRoadLine(points,allowed,tolerance=6){
+ if(points.length<3)return points;const keep=new Set([0,points.length-1]),stack=[[0,points.length-1]];
+ while(stack.length){const [a,b]=stack.pop();if(b-a<2)continue;const p=points[a],q=points[b],dx=q[0]-p[0],dz=q[1]-p[1],len=dx*dx+dz*dz;let far=-1,index=a+1;
+  for(let i=a+1;i<b;i++){const t=len?Math.max(0,Math.min(1,((points[i][0]-p[0])*dx+(points[i][1]-p[1])*dz)/len)):0,d=Math.hypot(points[i][0]-p[0]-t*dx,points[i][1]-p[1]-t*dz);if(d>far){far=d;index=i;}}
+  if(far<=tolerance&&allowed(p,q))continue;if(far<.01)index=(a+b)>>1;keep.add(index);stack.push([a,index],[index,b]);
+ }return [...keep].sort((a,b)=>a-b).map(i=>points[i]);
+}
+export function makeRoadConstraint(roads){
+ const bins=new Map(),cell=500,features=[];
+ for(const f of roads)for(const rings of f.polygons){const coords=rings.flat(),b=[Infinity,Infinity,-Infinity,-Infinity];for(const p of coords){b[0]=Math.min(b[0],p[0]);b[1]=Math.min(b[1],p[1]);b[2]=Math.max(b[2],p[0]);b[3]=Math.max(b[3],p[1]);}const feature={rings,b};features.push(feature);for(let x=Math.floor(b[0]/cell);x<=Math.floor(b[2]/cell);x++)for(let z=Math.floor(b[1]/cell);z<=Math.floor(b[3]/cell);z++){const key=x+','+z;if(!bins.has(key))bins.set(key,[]);bins.get(key).push(feature);}}
+ function inside(p,list){for(const {rings,b}of list){if(p[0]<b[0]-.001||p[0]>b[2]+.001||p[1]<b[1]-.001||p[1]>b[3]+.001)continue;let hit=false;for(const ring of rings)for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],c=ring[j],dx=c[0]-a[0],dz=c[1]-a[1],len=dx*dx+dz*dz,t=len?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/len)):0;if(Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz)<.001)return true;if((a[1]>p[1])!==(c[1]>p[1])&&p[0]<(c[0]-a[0])*(p[1]-a[1])/(c[1]-a[1])+a[0])hit=!hit;}if(hit)return true;}return false;}
+ return(a,b)=>{const xmin=Math.min(a[0],b[0]),xmax=Math.max(a[0],b[0]),zmin=Math.min(a[1],b[1]),zmax=Math.max(a[1],b[1]),found=new Set();for(let x=Math.floor(xmin/cell);x<=Math.floor(xmax/cell);x++)for(let z=Math.floor(zmin/cell);z<=Math.floor(zmax/cell);z++)for(const f of bins.get(x+','+z)||[])if(f.b[2]>=xmin&&f.b[0]<=xmax&&f.b[3]>=zmin&&f.b[1]<=zmax)found.add(f);const list=[...found];if(!inside(a,list)||!inside(b,list))return false;const dx=b[0]-a[0],dz=b[1]-a[1],cuts=[0,1];for(const f of list)for(const ring of f.rings)for(let i=1;i<ring.length;i++){const c=ring[i-1],d=ring[i],ex=d[0]-c[0],ez=d[1]-c[1],det=dx*ez-dz*ex;if(Math.abs(det)<1e-10)continue;const cx=c[0]-a[0],cz=c[1]-a[1],t=(cx*ez-cz*ex)/det,u=(cx*dz-cz*dx)/det;if(t>0&&t<1&&u>=0&&u<=1)cuts.push(t);}cuts.sort((a,b)=>a-b);for(let i=1;i<cuts.length;i++){if(cuts[i]-cuts[i-1]<1e-9)continue;const t=(cuts[i]+cuts[i-1])/2;if(!inside([a[0]+dx*t,a[1]+dz*t],list))return false;}return true;};
+}
+function geographicMetres(a,b){const lat=(16.511-(a[1]+b[1])*.5/110540)*Math.PI/180,s=Math.sin(lat),e2=.00669437999014,w=Math.sqrt(1-e2*s*s),n=6378137/w,m=6378137*(1-e2)/(w*w*w),dx=(b[0]-a[0])/(111320*Math.cos(16.511*Math.PI/180))*Math.PI/180*n*Math.cos(lat),dy=(b[1]-a[1])/110540*Math.PI/180*m;return Math.hypot(dx,dy);}

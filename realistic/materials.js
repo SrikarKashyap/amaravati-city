@@ -4,7 +4,7 @@ import {HDRLoader} from 'three/addons/HDRLoader.js';
 export async function createMaterials(renderer,scene,{mobile=false}={}){
  const loader=new T.TextureLoader(),max=Math.min(mobile?2:8,renderer.capabilities.getMaxAnisotropy()),assetRoot=mobile?'./realistic-assets/mobile/':'./realistic-assets/';
  const tex=async(name,color=false)=>{const t=await loader.loadAsync(assetRoot+name+'.webp'+(name.startsWith('asphalt-')?'?v=photo-roads-1':''));if(color)t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=max;return t};
- const leafTask=tex('leaf-single',true),roadTask=Promise.all(['road-atlas.png?v=citywide2','regional-road-atlas.png?v=citywide2','road-marking-field.png?v=permanent1'].map(n=>loader.loadAsync(assetRoot+n))),envTask=mobile?null:new HDRLoader().loadAsync('./realistic-assets/daylight-1k.hdr');
+ const leafTask=tex('leaf-single',true),roadTask=Promise.all(['road-atlas.png?v=citywide2','regional-road-atlas.png?v=citywide2'].map(n=>loader.loadAsync(assetRoot+n))),envTask=mobile?null:new HDRLoader().loadAsync('./realistic-assets/daylight-1k.hdr');
  const maps={};await Promise.all(['grass','concrete','paving','asphalt','bark'].map(async n=>{maps[n]=await Promise.all(mobile&&n!=='asphalt'?[tex(n+'-color',true)]:[tex(n+'-color',true),tex(n+'-normal')])}));
  const pbr=(name,color,repeat=1)=>{const map=maps[name][0].clone(),normalMap=maps[name][1]?.clone()||null;map.repeat.setScalar(repeat);map.needsUpdate=true;if(normalMap){normalMap.repeat.setScalar(repeat);normalMap.needsUpdate=true;}return new T.MeshStandardMaterial({map,normalMap,normalScale:new T.Vector2(.4,.4),color,roughness:.88})};
  const m={
@@ -27,7 +27,7 @@ export async function createMaterials(renderer,scene,{mobile=false}={}){
  m.leaf=new T.MeshStandardMaterial({map:await leafTask,color:0xdbe8db,alphaTest:.42,side:T.DoubleSide,roughness:.8});m.leaf.map.wrapS=m.leaf.map.wrapT=T.ClampToEdgeWrapping;
  m.water.userData.time={value:0};m.water.onBeforeCompile=shader=>{shader.uniforms.uWaterTime=m.water.userData.time;shader.vertexShader='varying vec3 vWaterWorld;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWaterWorld=(modelMatrix*vec4(transformed,1.)).xyz;');shader.fragmentShader='varying vec3 vWaterWorld;\nuniform float uWaterTime;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(normal+vec3(sin(vWaterWorld.x*1.8+uWaterTime)*.035,cos(vWaterWorld.z*2.1+uWaterTime*.7)*.035,0.));');};m.water.customProgramCacheKey=()=> 'amaravati-lake-ripples-v1';
  let env;if(mobile){const sky=document.createElement('canvas');sky.width=64;sky.height=32;const c=sky.getContext('2d'),g=c.createLinearGradient(0,0,0,32);g.addColorStop(0,'#66879d');g.addColorStop(.5,'#bfc6bf');g.addColorStop(1,'#77846a');c.fillStyle=g;c.fillRect(0,0,64,32);env=new T.CanvasTexture(sky);env.colorSpace=T.SRGBColorSpace;env.mapping=T.EquirectangularReflectionMapping;m.silver.metalness=.08;m.glass.metalness=.05;m.water.metalness=0;}else{env=await envTask;env.mapping=T.EquirectangularReflectionMapping;const gen=new T.PMREMGenerator(renderer);scene.environment=gen.fromEquirectangular(env).texture;gen.dispose();}scene.background=env;scene.backgroundBlurriness=.03;scene.environmentIntensity=.65;
- const [roadAtlas,regionalAtlas,markingField]=await roadTask;m.roadAtlas=roadAtlas;m.regionalRoadAtlas=regionalAtlas;markingField.colorSpace=T.NoColorSpace;markingField.generateMipmaps=false;markingField.minFilter=markingField.magFilter=T.LinearFilter;markingField.wrapS=markingField.wrapT=T.ClampToEdgeWrapping;m.roadPaint={texture:{value:markingField},bounds:{value:new T.Vector4(-24000,-9000,23000,22000)},night:{value:0}};m.roadAtlas.userData.regional=m.regionalRoadAtlas;m.roadAtlas.userData.paint=m.roadPaint;m.roadAtlas.userData.asphaltColor=m.asphalt.map;m.roadAtlas.userData.asphaltSurface=m.asphalt.normalMap;m.roadAtlas.wrapS=m.roadAtlas.wrapT=m.regionalRoadAtlas.wrapS=m.regionalRoadAtlas.wrapT=T.ClampToEdgeWrapping;m.roadAtlas.anisotropy=m.regionalRoadAtlas.anisotropy=max;
+ const [roadAtlas,regionalAtlas]=await roadTask,markingField=new T.DataTexture(new Uint8Array([0,0,0,0]),1,1);markingField.needsUpdate=true;roadAtlas.userData.vectorRoads=true;m.roadAtlas=roadAtlas;m.regionalRoadAtlas=regionalAtlas;markingField.colorSpace=T.NoColorSpace;markingField.generateMipmaps=false;markingField.minFilter=markingField.magFilter=T.LinearFilter;markingField.wrapS=markingField.wrapT=T.ClampToEdgeWrapping;m.roadPaint={texture:{value:markingField},bounds:{value:new T.Vector4(-24000,-9000,23000,22000)},night:{value:0}};m.roadAtlas.userData.regional=m.regionalRoadAtlas;m.roadAtlas.userData.paint=m.roadPaint;m.roadAtlas.userData.asphaltColor=m.asphalt.map;m.roadAtlas.userData.asphaltSurface=m.asphalt.normalMap;m.roadAtlas.wrapS=m.roadAtlas.wrapT=m.regionalRoadAtlas.wrapS=m.regionalRoadAtlas.wrapT=T.ClampToEdgeWrapping;m.roadAtlas.anisotropy=m.regionalRoadAtlas.anisotropy=max;
  m.grass.userData.landscape=true;
  return m;
 }
@@ -83,7 +83,7 @@ float roadArrow(float lateral,float along){float shaft=roadStripe(lateral,.26)*r
  if(all(greaterThanEqual(regionalUV,vec2(0.)))&&all(lessThanEqual(regionalUV,vec2(1.))))roadClass=texture2D(uRegionalRoadAtlas,regionalUV).rgb;
  vec2 roadUV=(vRoadWorld-vec2(-15500.,-6000.))/vec2(5500.,8200.);
  if(all(greaterThanEqual(roadUV,vec2(0.)))&&all(lessThanEqual(roadUV,vec2(1.))))roadClass=texture2D(uRoadAtlas,roadUV).rgb;
- float roadAmount=smoothstep(.35,.65,roadClass.r);
+ float roadAmount=${atlas.userData.vectorRoads?'0.':'smoothstep(.35,.65,roadClass.r)'};
  vec2 paintUV=(vRoadWorld-uRoadPaintBounds.xy)/uRoadPaintBounds.zw;
  vec3 paintSample=vec3(0.);
  if(all(greaterThanEqual(paintUV,vec2(0.)))&&all(lessThanEqual(paintUV,vec2(1.)))){
@@ -110,5 +110,5 @@ float roadArrow(float lateral,float along){float shaft=roadStripe(lateral,.26)*r
  if(roadAmount>.005){vec3 roadBump=texture2D(uAsphaltSurface,asphaltUV).rgb*2.-1.;vec3 roadN=normalize(mat3(viewMatrix)*vec3(roadBump.x*.18,1.,-roadBump.y*.18));normal=normalize(mix(normal,roadN,roadAmount*.7));}
  `);
  };
- material.customProgramCacheKey=()=>key+'-permanent-road-field-v4-'+legacyOverlay;return material;
+ material.customProgramCacheKey=()=>key+'-vector-road-surfaces-v5-'+legacyOverlay;return material;
 }

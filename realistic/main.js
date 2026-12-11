@@ -1,6 +1,6 @@
-import {buildRoadDetails} from './road-details.js?v=365e9e7f2c';
+import {buildRoadDetails} from './road-details.js?v=a89fde738f';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
-import {installNavigation} from './navigation.js?v=48b08a6e4a';
+import {installNavigation} from './navigation.js?v=b880dc0fd2';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
 import {buildThemeVenues} from './theme-venues.js?v=1ff8b26baa';
 import {installJoyride} from './joyride.js?v=ae0f29a6f0';
@@ -28,7 +28,7 @@ import {createRoadMaterials} from '../road-materials.js';
 
 import {chunkTerrain} from '../terrain-chunks.js';
 
-import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=601cf71335';
+import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=f1df62dc04';
 
 import {buildCompletedCity} from './buildings.js?v=337cc9fbeb';
 
@@ -42,12 +42,12 @@ import {installBotanical} from './botanical.js?v=f8eff2bb27';
 
 import {buildAtmosphere} from './atmosphere.js?v=52eaf64900';
 
-import {buildPlannedUrban} from './urban.js?v=e431f7fb5a';
+import {buildPlannedUrban} from './urban.js?v=951adb7339';
 
 const profile=getRenderProfile({userAgent:navigator.userAgent,mobileHint:navigator.userAgentData?.mobile||false,viewportWidth:innerWidth,viewportHeight:innerHeight,touchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia('(pointer: coarse)').matches,deviceMemory:navigator.deviceMemory,forceMobile:new URLSearchParams(location.search).get('quality')==='mobile'});
 const PI=Math.PI,$=s=>document.querySelector(s),message=$('#load-message');
 
-const DATA_VERSIONS={"./data/road-details.json.gz":"27c80bad8f","./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"144773e00e","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"0b5e63f193","./data/catalog.json":"c895ff4724","./data/completed-projects.json":"4bc198cafd","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"7080e4772c","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
+const DATA_VERSIONS={"./data/road-details.json.gz":"8531d1112e","./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"144773e00e","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"0b5e63f193","./data/catalog.json":"c895ff4724","./data/completed-projects.json":"4bc198cafd","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"7080e4772c","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
 const dataUrl=url=>url+(url.includes('?')?'&':'?')+'v='+(DATA_VERSIONS[url]||'1');
 const startupAt=performance.now();
 const yieldStartup=()=>new Promise(resolve=>setTimeout(resolve,0));
@@ -71,7 +71,7 @@ async function main(){
 
  const skyLight=new T.HemisphereLight(0xdceaff,0x6b7955,1.4);scene.add(skyLight);const sun=new T.DirectionalLight(0xffead0,3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-240,right:240,top:240,bottom:-240,near:1,far:1500});sun.shadow.bias=-.00008;sun.shadow.normalBias=.15;scene.add(sun,sun.target);
 
- const basic=c=>new T.MeshStandardMaterial({color:c,roughness:.85});const materials=[...Array.from({length:8},()=>basic(0xd5d5c6)),m.concrete,m.asphalt,terrainMaterial(m.grass,4),terrainMaterial(m.stone,8),m.water];const roads=createRoadMaterials();for(let i=13;i<32;i++)materials[i]=roads[i-13]||materials[11];const context=contextMaterials();for(let i=0;i<context.length;i++)materials[32+i]=context[i];for(const i of[42,43,44])materials[i]=terrainMaterial(m.grass,i===42?6:10);materials[9]=terrainMaterial(m.asphalt,5);materials[12]=m.water;materials[32]=m.water;
+ const basic=c=>new T.MeshStandardMaterial({color:c,roughness:.85});const materials=[...Array.from({length:8},()=>basic(0xd5d5c6)),m.concrete,m.asphalt,terrainMaterial(m.grass,4),terrainMaterial(m.stone,8),m.water];const roads=createRoadMaterials();for(let i=13;i<32;i++)materials[i]=roads[i-13]||materials[11];const context=contextMaterials();for(let i=0;i<context.length;i++)materials[32+i]=context[i];for(const i of[42,43,44])materials[i]=terrainMaterial(m.grass,i===42?6:10);materials[9]=terrainMaterial(m.grass,6);materials[12]=m.water;materials[32]=m.water;
 
  const assembly=data.sites.find(s=>s.id==='agc-e-01b');
 
