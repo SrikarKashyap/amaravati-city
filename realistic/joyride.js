@@ -22,13 +22,15 @@ export function installJoyride({showPanel,details,assemblyModel,setMode,masterpl
   [()=>touchLayout()?'#walk-controls':'#world','Walk through the city','Use the movement buttons on a phone, or WASD and arrow keys on a keyboard. Drag the view to look around.',()=>{showPanel();setMode('walk');}],
   ['[data-mode="fly"]','Take to the sky','Fly lets you move freely above the streets and buildings.',()=>{placement.cancel();reset();setMode('fly');}],
   [()=>touchLayout()?'#altitude-controls':'#world','Rise, lower and move','Use Rise and Lower on a phone, or Q and E on a keyboard. WASD moves you forward and sideways; Shift boosts speed.',()=>setMode('fly')],
-  ['#open-navigation','Address explorer','Find a plot code, inspect its GIS boundaries in 2D or 3D, and pick another plot or point for road distance and directions. Fly the route or follow it by car.',reset],
+  ['#open-navigation','Directions','Road routes between plots and places, with Fly and Drive journeys.',reset],
+  ['#open-address-explorer','Address Explorer','Find a plot, building or area in 3D or 2D.',reset],
+  ['#open-feedback','Feedback','Report a map issue or suggest a change.',reset],
   ['#home','Return to the capital’s heart','Overview brings you back to the government core at any time.',reset],
   ['#open-settings','Make the city your own','Settings brings the lighting, graphics and scene controls together.',reset],
   ['#time','Change the light','Move the time slider to see the city from morning through sunset and evening.',settings],
   ['#quality','Choose your graphics','Battery saver keeps the view lighter. Balanced and High detail offer more detail on capable devices.',settings],
   ['#environment','Control the scene','Switch moving traffic, pedestrians, vegetation and building labels on or off.',settings],
-  ['#maker-credit','More places to explore','Created by Srikar Kashyap. Visit the personal website, Isometric India or Isometric Hyderabad from these links.',reset],
+  ['#maker-credit','More places to explore','Created by Srikar Kashyap. Isometric Amaravati opens the regional map.',reset],
   ['#start-tour','You’re ready to explore','Choose a district, pick a destination, or land somewhere new. You can restart this tour whenever you like.',reset]
  ];
  let index=0,active=false,welcomeOpen=false,snapshot=null,returnFocus=null,target=null;

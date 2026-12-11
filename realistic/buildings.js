@@ -3,18 +3,18 @@ import {mergeGeometries} from 'three/addons/BufferGeometryUtils.js';
 const PI=Math.PI;
 export function buildCompletedCity(scene,city,sites,m,additions=[],{mobile=false}={}){
  const root=new T.Group();root.name='Completed Amaravati architecture';scene.add(root);
- const models=[],colliders=[],grounds=[],publicSpaces=[],canopy=[],interiors=[];let buildingCount=0;
+ const models=[],colliders=[],grounds=[],publicSpaces=[],canopy=[],interiors=[],groundMaterials=new Map();let buildingCount=0;
  const defaultStyle='Interpretive geometry; final elevations not verified';
  function batch(name,site,x,z){
   const group=new T.Group();group.name=name;group.position.set(x,city.ground(x,z)||0,z);root.add(group);const bins=new Map();
   const add=(g,material)=>{g=g.index?g.toNonIndexed():g;const p=g.getAttribute('position'),n=g.getAttribute('normal'),uv=[],sx=material===m.glass?12:3,sy=material===m.glass?17.2:3;for(let i=0;i<p.count;i++){const nx=Math.abs(n.getX(i)),ny=Math.abs(n.getY(i)),nz=Math.abs(n.getZ(i));if(ny>nx&&ny>nz)uv.push(p.getX(i)/sx,p.getZ(i)/sy);else if(nx>nz)uv.push(p.getZ(i)/sx,p.getY(i)/sy);else uv.push(p.getX(i)/sx,p.getY(i)/sy);}g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));if(!bins.has(material))bins.set(material,[]);bins.get(material).push(g);return g};
-  const box=(x,y,z,w,h,d,material=m.concrete)=>{const g=new T.BoxGeometry(w,h,d);g.translate(x,y+h/2,z);add(g,material)};
+  const box=(x,y,z,w,h,d,material=m.concrete)=>{if(y+h<=.6&&y<=.2&&(material===m.grass||material===m.stone)){if(!groundMaterials.has(material)){const ground=material.clone();ground.polygonOffset=true;ground.polygonOffsetFactor=ground.polygonOffsetUnits=material===m.grass?-1:-2;ground.userData.cityGroundSurface=true;groundMaterials.set(material,ground);}material=groundMaterials.get(material);}const g=new T.BoxGeometry(w,h,d);g.translate(x,y+h/2,z);add(g,material)};
   const cylinder=(x,y,z,r,h,material=m.ivory,rt=r,n=32,open=false)=>{const g=new T.CylinderGeometry(rt,r,h,n,1,open);g.translate(x,y+h/2,z);add(g,material)};
   const beam=(a,b,r=.2,material=m.ivory)=>{const v=new T.Vector3(...b).sub(new T.Vector3(...a));const g=new T.CylinderGeometry(r,r,v.length(),6);g.applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),v.clone().normalize()));g.translate(...a.map((v,i)=>(v+b[i])/2));add(g,material)};
   const ring=(r1,r2,y,material=m.stone,n=128)=>{const g=new T.RingGeometry(r1,r2,n);g.rotateX(-PI/2);g.translate(0,y,0);add(g,material)};
   const collider=(x,z,w,d)=>colliders.push({x:group.position.x+x,z:group.position.z+z,w,d,base:group.position.y,site:site.id});
   const floor=(x,z,w,d,y=0)=>grounds.push({x:group.position.x+x,z:group.position.z+z,w,d,y:group.position.y+y,site:site.id});
-  const finish=()=>{for(const[material,gs]of bins){const merged=mergeGeometries(gs);const mesh=new T.Mesh(merged,material);mesh.castShadow=mesh.receiveShadow=true;group.add(mesh);gs.forEach(g=>g.dispose())}return group};
+  const finish=()=>{for(const[material,gs]of bins){const merged=mergeGeometries(gs);const mesh=new T.Mesh(merged,material);mesh.castShadow=!material.userData.cityGroundSurface;mesh.receiveShadow=true;group.add(mesh);gs.forEach(g=>g.dispose())}return group};
   return{site,group,add,box,cylinder,beam,ring,collider,floor,finish};
  }
  function register(site,group,extra={}){models.push({site,group,entrance:[group.position.x,group.position.z-125],height:40,design:defaultStyle,...extra});}

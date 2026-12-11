@@ -95,7 +95,7 @@ float roadArrow(float lateral,float along){float shaft=roadStripe(lateral,.26)*r
   }
  }
  vec2 asphaltUV=vRoadWorld/3.;
- diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.19,.22,.15),roadClass.g);
+ ${atlas.userData.vectorRoads?'diffuseColor.rgb*=1.-roadClass.g*.04;':'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.19,.22,.15),roadClass.g);'}
  if(roadAmount>.005){
   vec3 aggregate=texture2D(uAsphaltColor,asphaltUV).rgb;
   vec3 broadAggregate=texture2D(uAsphaltColor,vRoadWorld/17.+vec2(.37,.19)).rgb;
@@ -110,5 +110,5 @@ float roadArrow(float lateral,float along){float shaft=roadStripe(lateral,.26)*r
  if(roadAmount>.005){vec3 roadBump=texture2D(uAsphaltSurface,asphaltUV).rgb*2.-1.;vec3 roadN=normalize(mat3(viewMatrix)*vec3(roadBump.x*.18,1.,-roadBump.y*.18));normal=normalize(mix(normal,roadN,roadAmount*.7));}
  `);
  };
- material.customProgramCacheKey=()=>key+'-vector-road-surfaces-v5-'+legacyOverlay;return material;
+ material.customProgramCacheKey=()=>key+'-vector-road-surfaces-v6-'+legacyOverlay;return material;
 }

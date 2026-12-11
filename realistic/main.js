@@ -1,13 +1,14 @@
-import {buildRoadDetails} from './road-details.js?v=05b1e99e38';
+import {installFeedback} from './feedback.js?v=cab8e83ae6';
+import {buildRoadDetails} from './road-details.js?v=aa610324dc';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
-import {installNavigation} from './navigation.js?v=e2d9ec2449';
+import {installNavigation} from './navigation.js?v=dbf294c5b1';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
 import {buildThemeVenues} from './theme-venues.js?v=1ff8b26baa';
-import {installJoyride} from './joyride.js?v=98d4666868';
+import {installJoyride} from './joyride.js?v=a767dfd2f9';
 import {getRenderProfile} from './profile.js?v=4b98dece23';
-import {unpackTerrain} from './packed-terrain.js?v=a8c2c0664e';
+import {unpackTerrain} from './packed-terrain.js?v=2825cf706a';
 import {installWalkPlacement} from './walk-placement.js?v=932849b0a1';
-import {installCityGuide} from './city-guide.js?v=d445f84f81';
+import {installCityGuide} from './city-guide.js?v=7d00ad4343';
 import {installPhoneCanopies} from './phone-canopies.js?v=9b0b73d5f5';
 import {installMobileTrees} from './mobile-trees.js?v=f53a11c405';
 import {placeType,placeDescription,statusLabel} from '../place-copy.js?v=9a0db0902c';
@@ -28,9 +29,9 @@ import {createRoadMaterials} from '../road-materials.js';
 
 import {chunkTerrain} from '../terrain-chunks.js';
 
-import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=f1df62dc04';
+import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=5828974540';
 
-import {buildCompletedCity} from './buildings.js?v=888cd374c4';
+import {buildCompletedCity} from './buildings.js?v=7ea3f71f32';
 
 import {buildLandscape} from './landscape.js?v=ebabca76d4';
 
@@ -42,12 +43,12 @@ import {installBotanical} from './botanical.js?v=f8eff2bb27';
 
 import {buildAtmosphere} from './atmosphere.js?v=52eaf64900';
 
-import {buildPlannedUrban} from './urban.js?v=951adb7339';
+import {buildPlannedUrban} from './urban.js?v=b6dd8574f5';
 
 const profile=getRenderProfile({userAgent:navigator.userAgent,mobileHint:navigator.userAgentData?.mobile||false,viewportWidth:innerWidth,viewportHeight:innerHeight,touchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia('(pointer: coarse)').matches,deviceMemory:navigator.deviceMemory,forceMobile:new URLSearchParams(location.search).get('quality')==='mobile'});
 const PI=Math.PI,$=s=>document.querySelector(s),message=$('#load-message');
 
-const DATA_VERSIONS={"./data/road-details.json.gz":"d0763e2a26","./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"fabcb13f66","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"b71ebb7be5","./data/catalog.json":"c895ff4724","./data/completed-projects.json":"294c61fef6","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"83bd7db8ca","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
+const DATA_VERSIONS={"./data/address-places.json":"d16748de35","./data/road-details.json.gz":"d0763e2a26","./data/park-amenities.json":"b8cb3ae704","./data/navigation-graph.json.gz":"fabcb13f66","./data/plots/manifest.json":"af10101840","./data/natural-water.json.gz":"66c34bffd4","./data/theme-venues.json":"14c297bdb1","./data/scene-layout.json.gz":"647f4000a6","./data/catalog.json":"c895ff4724","./data/completed-projects.json":"294c61fef6","./data/city-manifest.json":"039e8fc2ca","./data/city-metadata.json.gz":"83bd7db8ca","./data/planned-urban.json.gz":"5ff55e9197","./data/overview-mobile.bin.gz":"9c204ce623","./data/overview-fast.bin.gz":"f7a0011b88"};
 const dataUrl=url=>url+(url.includes('?')?'&':'?')+'v='+(DATA_VERSIONS[url]||'1');
 const startupAt=performance.now();
 const yieldStartup=()=>new Promise(resolve=>setTimeout(resolve,0));
@@ -77,7 +78,7 @@ async function main(){
 
  for(let i=0;i<materials.length;i++)materials[i]=withRoadAtlas(withLakeMask(materials[i],assembly.world[0],assembly.world[1]),m.roadAtlas,i>=13&&i<32);
 
- const terrain=unpackTerrain(terrainBytes,materials)||(()=>{const headerLength=new DataView(terrainBytes.buffer,terrainBytes.byteOffset).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(terrainBytes.subarray(4,4+headerLength))),floats=new Float32Array(terrainBytes.buffer,terrainBytes.byteOffset+4+headerLength),buffer=new T.InterleavedBuffer(floats,6),groundGeo=new T.BufferGeometry();groundGeo.setAttribute('position',new T.InterleavedBufferAttribute(buffer,3,0));groundGeo.setAttribute('normal',new T.InterleavedBufferAttribute(buffer,3,3));for(const[idx,start,count]of head.groups)groundGeo.addGroup(start,count,idx);groundGeo.computeBoundingSphere();return chunkTerrain(groundGeo,materials);})();terrain.traverse(o=>{if(o.isMesh)o.receiveShadow=true});scene.add(terrain);await yieldStartup();
+ const terrain=unpackTerrain(terrainBytes,materials,{omitMaterials:[9,...Array.from({length:19},(_,i)=>13+i),42,43,44]})||(()=>{const headerLength=new DataView(terrainBytes.buffer,terrainBytes.byteOffset).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(terrainBytes.subarray(4,4+headerLength))),floats=new Float32Array(terrainBytes.buffer,terrainBytes.byteOffset+4+headerLength),buffer=new T.InterleavedBuffer(floats,6),groundGeo=new T.BufferGeometry();groundGeo.setAttribute('position',new T.InterleavedBufferAttribute(buffer,3,0));groundGeo.setAttribute('normal',new T.InterleavedBufferAttribute(buffer,3,3));for(const[idx,start,count]of head.groups)groundGeo.addGroup(start,count,idx);groundGeo.computeBoundingSphere();return chunkTerrain(groundGeo,materials);})();terrain.traverse(o=>{if(o.isMesh)o.receiveShadow=true});scene.add(terrain);await yieldStartup();
 
  const city=new CityStream(scene,materials,manifest);for(const[key,value]of Object.entries(meta.tiles))city.loaded.set(key,{meta:value,lod:'high',style:'variants',collisions:[],group:new T.Group(),pilot:{count:value.boxes.length}});city.update=(x,z)=>{city.focus=[x,z]};
 
@@ -104,8 +105,8 @@ async function main(){
  let selected=architecture.models.find(r=>r.canopy),mode='orbit',quality=profile.mobile?'low':'balanced',time=0,day=14,drag=null,yaw=0,pitch=0,last=performance.now(),lastStats=0,frameCount=0,cutaway=false,gallery=false,trafficEnabled=true,treesEnabled=true,labelsEnabled=true,tween=null,dirtyShadows=true;
 
  const keys=new Set(),sunFocus=new T.Vector3(Infinity,0,Infinity);
- const panelIds=['projects','building-info','environment','city-guide','navigation'];
- function showPanel(id=null){$('#open-navigation').setAttribute('aria-expanded',String(id==='navigation'));if(id)placement?.cancel();keys.clear();drag=null;document.exitPointerLock?.();for(const name of panelIds)$('#'+name).hidden=name!==id;document.body.classList.toggle('panel-open',Boolean(id));$('#open-guide').setAttribute('aria-expanded',String(id==='city-guide'));$('#open-projects').setAttribute('aria-expanded',String(id==='projects'));$('#open-settings').setAttribute('aria-expanded',String(id==='environment'));if(!id&&/INPUT|SELECT/.test(document.activeElement?.tagName||''))document.activeElement.blur();}
+ const panelIds=['projects','building-info','environment','city-guide','navigation','address-explorer','feedback'];
+ function showPanel(id=null){$('#open-navigation').setAttribute('aria-expanded',String(id==='navigation'));$('#open-address-explorer').setAttribute('aria-expanded',String(id==='address-explorer'));$('#open-feedback').setAttribute('aria-expanded',String(id==='feedback'));if(id)placement?.cancel();keys.clear();drag=null;document.exitPointerLock?.();for(const name of panelIds)$('#'+name).hidden=name!==id;document.body.classList.toggle('panel-open',Boolean(id));$('#open-guide').setAttribute('aria-expanded',String(id==='city-guide'));$('#open-projects').setAttribute('aria-expanded',String(id==='projects'));$('#open-settings').setAttribute('aria-expanded',String(id==='environment'));if(!id&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))document.activeElement.blur();}
  function togglePanel(id){showPanel($('#'+id).hidden?id:null);}
 
 
@@ -127,7 +128,7 @@ async function main(){
 
  function focus(record,instant=false){if(cutaway&&!record.canopy){cutaway=false;architecture.setCutaway(false);$('#cutaway').setAttribute('aria-pressed','false');$('#cutaway').textContent='Reveal interior';}selected=record;setMode('orbit');showGallery(Boolean(record.unlocated));const p=record.group.position,h=Math.min(800,Math.max(80,record.height||30)),r=Math.max(record.radius||100,h*.9),destination=p.clone().add(new T.Vector3(r*1.5,h*.65+r*.55,-r*1.9)),target=p.clone().add(new T.Vector3(0,h*.36,0));if(instant){camera.position.copy(destination);controls.target.copy(target);controls.update()}else tween={at:performance.now(),from:camera.position.clone(),to:destination,fromTarget:controls.target.clone(),toTarget:target};
 
-  $('#arrival-name').textContent=record.site.name;$('#arrival-note').textContent='';$('#arrival .eyebrow').textContent=placeType(record.site).toUpperCase();
+
 
   const u=new URL(location.href);u.searchParams.set('site',record.site.id);u.searchParams.delete('view');u.searchParams.delete('district');history.replaceState(null,'',u);dirtyShadows=true;}
 
@@ -196,12 +197,13 @@ async function main(){
  if(query.get('view')==='masterplan'||(!query.has('mode')&&!query.has('site')&&!query.has('district')))masterplan();
  else if(query.get('mode')==='walk'||query.get('mode')==='fly')setMode(query.get('mode'));
 
- navigation=installNavigation({scene,camera,controls,city,groups,showPanel,prepare(){setMode('orbit');showGallery(false);},loadJSON:json,loadGzip:unzip,mapData:urbanData,carriageways:roadDefinitions.surfaces});$('#route-to-project').onclick=()=>navigation.openTo(selected);
+ navigation=installNavigation({scene,camera,controls,city,groups,showPanel,districts:data.districts,focusPlace:record=>focus(record,true),prepare(){setMode('orbit');showGallery(false);},loadJSON:json,loadGzip:unzip,mapData:urbanData,carriageways:roadDefinitions.surfaces});$('#route-to-project').onclick=()=>navigation.openTo(selected);
+ installFeedback({showPanel,getContext:()=>({url:location.href,view:[camera.position.x,camera.position.y,camera.position.z].map(n=>Math.round(n)),mobile:profile.mobile}),stop:()=>navigation.stop(false)});
  installCityGuide({initialDistrict:query.get('district'),themeVenues,details,data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
  const roadDetails=buildRoadDetails(scene,city,m,roadDefinitions,profile);
  let lastFrame=0,lastShadowAnimation=0,lastList=0;const lastGroundFocus=new T.Vector3();function frame(now){requestAnimationFrame(frame);if(profile.frameInterval&&now-lastFrame<profile.frameInterval)return;lastFrame=now;const frameStart=performance.now();let dt=Math.min((now-last)/1000,.04);last=now;if(document.hidden||navigation?.mapActive)return;time+=dt;
 
-  m.water.userData.time.value=time;lake.material.uniforms.rippleTime.value=time;lake.visible=!profile.mobile&&quality==='high'&&!gallery&&camera.position.distanceTo(assemblyModel.group.position)<2000;if(tween){const t=Math.min(1,(now-tween.at)/1100),f=t*t*(3-2*t);camera.position.lerpVectors(tween.from,tween.to,f);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,f);controls.update();if(t===1)tween=null;}else if(!navigation.active){if(mode==='orbit')controls.update();else updateWalking(dt);}navigation.update(dt);
+  m.water.userData.time.value=time;lake.material.uniforms.rippleTime.value=time;lake.visible=!profile.mobile&&quality==='high'&&!gallery&&camera.position.distanceTo(assemblyModel.group.position)<2000;if(tween){const t=Math.min(1,(now-tween.at)/1100),f=t*t*(3-2*t);camera.position.lerpVectors(tween.from,tween.to,f);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,f);controls.update();if(t===1)tween=null;}else if(!navigation.active){if(mode==='orbit')controls.update();else updateWalking(dt);}navigation.update(dt);const near=mode==='walk'?.15:mode==='orbit'&&!navigation.active?Math.max(2,Math.min(250,camera.position.distanceTo(controls.target)/80)):2;if(Math.abs(camera.near-near)>Math.max(.01,near*.02)){camera.near=near;camera.updateProjectionMatrix();}
 
   const focusPoint=viewBounds();roadDetails.root.visible=!gallery;roadDetails.update(camera,day,focusPoint);urban.update(camera);if(!gallery)existing.update({position:focusPoint},now);for(const r of architecture.models)if(!r.unlocated)r.group.visible=!gallery&&Math.hypot(camera.position.x-r.group.position.x,camera.position.z-r.group.position.z)<16000;
 
