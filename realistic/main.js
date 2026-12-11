@@ -1,4 +1,4 @@
-import {buildSkyLife} from './sky-life.js?v=7b79a9c6b7';
+import {buildSkyLife} from './sky-life.js?v=9d6c42d9a3';
 import {installMobilePanels} from './mobile-panels.js?v=a7804c73d7';
 import {unpackArchitecture} from './architecture-cache.js?v=d8e673660f';
 import {installFeedback} from './feedback.js?v=8fbead1c5d';
