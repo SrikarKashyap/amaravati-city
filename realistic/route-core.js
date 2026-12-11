@@ -81,3 +81,10 @@ export function makeRoadConstraint(roads,clearance=0){
  return(a,b)=>{if(!segmentInside(a,b))return false;const dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);if(length<.001)return true;const x=-dz/length*clearance,z=dx/length*clearance;return segmentInside([a[0]+x,a[1]+z],[b[0]+x,b[1]+z])&&segmentInside([a[0]-x,a[1]-z],[b[0]-x,b[1]-z]);};
 }
 function geographicMetres(a,b){const lat=(16.511-(a[1]+b[1])*.5/110540)*Math.PI/180,s=Math.sin(lat),e2=.00669437999014,w=Math.sqrt(1-e2*s*s),n=6378137/w,m=6378137*(1-e2)/(w*w*w),dx=(b[0]-a[0])/(111320*Math.cos(16.511*Math.PI/180))*Math.PI/180*n*Math.cos(lat),dy=(b[1]-a[1])/110540*Math.PI/180*m;return Math.hypot(dx,dy);}
+
+// Fit the projected route extents, rather than dividing its longest span by phone width.
+export function fitRouteOverview(points,aspect,fov=56){
+ const xs=points.map(p=>p[0]),zs=points.map(p=>p[1]),x=(Math.min(...xs)+Math.max(...xs))/2,z=(Math.min(...zs)+Math.max(...zs))/2,n=Math.hypot(.12,.75,.55),d=[.12/n,.75/n,.55/n],h=Math.hypot(d[0],d[2]),right=[d[2]/h,0,-d[0]/h],up=[-d[1]*d[0]/h,h,-d[1]*d[2]/h],tan=Math.tan(fov*Math.PI/360);let distance=350,radius=0;
+ for(const p of points){const dx=p[0]-x,dz=p[1]-z,depth=dx*d[0]+dz*d[2],sx=dx*right[0]+dz*right[2],sy=dx*up[0]+dz*up[2];distance=Math.max(distance,depth+1.28*Math.max(Math.abs(sx)/(tan*aspect),Math.abs(sy)/tan));radius=Math.max(radius,Math.hypot(dx,dz));}
+ return{target:[x,z],position:[x+d[0]*distance,d[1]*distance,z+d[2]*distance],distance,far:Math.max(28000,distance+radius*2+1000)};
+}

@@ -1,6 +1,6 @@
 import {installAddressMap} from './address-map.js?v=e93f73a592';
 import * as T from 'three';
-import {makeRouter,toWorld,makeJourney,distance,roadDirections} from './route-core.js?v=ce81ad13c5';
+import {makeRouter,toWorld,makeJourney,distance,roadDirections,fitRouteOverview} from './route-core.js?v=1eb2738207';
 
 export function installNavigation({scene,camera,controls,city,groups,showPanel,prepare,loadJSON,loadGzip,mapData,carriageways=null}){
  const $=s=>document.querySelector(s),root=new T.Group();root.name='Plot lookup and GIS road navigation';scene.add(root);
@@ -84,7 +84,8 @@ export function installNavigation({scene,camera,controls,city,groups,showPanel,p
   for(const[p,color]of [[result.startRoad,0xf6c96b],[result.endRoad,0x9cdde0]]){const m=new T.Mesh(new T.CylinderGeometry(5,5,.6,24),new T.MeshBasicMaterial({color,depthTest:false,depthWrite:false}));m.position.set(p[0],(city.ground(...p)||0)+1.6,p[1]);m.renderOrder=102;m.userData.routeEndpoint=true;routeGroup.add(m);}
  }
  function routeStyle(car=false){if(routeGroup)for(const mesh of routeGroup.children)if(mesh.material?.uniforms?.width){mesh.material.depthTest=car;mesh.material.uniforms.width.value=car?(mesh.userData.routeWidth===12?5:3):mesh.userData.routeWidth;}}
- function overview(){routeStyle(false);if(!route)return;stop(false);prepare();const xs=route.points.map(p=>p[0]),zs=route.points.map(p=>p[1]),x=(Math.min(...xs)+Math.max(...xs))/2,z=(Math.min(...zs)+Math.max(...zs))/2,size=Math.max(350,Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs)),y=city.ground(x,z)||0;controls.target.set(x,y,z);const aspect=Math.min(1,camera.aspect),range=size/(aspect*.7);camera.position.set(x+range*.12,y+range*.75,z+range*.55);controls.update();}
+ function overview(){routeStyle(false);if(!route)return;stop(false);prepare();const view=fitRouteOverview(route.points,camera.aspect,camera.fov),[x,z]=view.target,y=city.ground(x,z)||0;controls.target.set(x,y,z);camera.position.set(view.position[0],view.position[1]+y,view.position[2]);controls.maxDistance=Math.max(14000,view.distance*1.2);camera.far=view.far;camera.updateProjectionMatrix();controls.update();}
+
  function start(kind){gis.show(false);if(!route||route.points.length<2)return;stop(false);prepare();showPanel();saved={position:camera.position.clone(),target:controls.target.clone()};journey=makeJourney(route.points);journeyMode=kind;routeStyle(kind==='car');travel=0;playing=true;controls.enabled=false;$('#journey-controls').hidden=false;$('#journey-type').textContent=kind==='car'?'Car follow':'Aerial journey';$('#journey-pause').textContent='Pause';$('#journey-progress').value=0;document.body.classList.add('route-journey');routeCar.visible=kind==='car';for(const o of routeGroup.children)if(o.userData.routeEndpoint)o.visible=kind!=='car';update(0,true);}
  function update(dt,instant=false){
   if(!journey)return false;if(playing)travel=Math.min(journey.total,travel+dt*(journeyMode==='car'?22:Math.max(65,journey.total/28))*Number($('#journey-speed').value));
