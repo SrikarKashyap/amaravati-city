@@ -1,4 +1,4 @@
-import {installFeedback} from './feedback.js?v=9c791d1cb1';
+import {installFeedback} from './feedback.js?v=94dcb09f4a';
 import {buildRoadDetails} from './road-details.js?v=aa610324dc';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
 import {installNavigation} from './navigation.js?v=dbf294c5b1';
@@ -201,7 +201,7 @@ async function main(){
  installFeedback({showPanel,getContext:()=>({url:location.href,view:[camera.position.x,camera.position.y,camera.position.z].map(n=>Math.round(n)),mobile:profile.mobile}),stop:()=>navigation.stop(false)});
  installCityGuide({initialDistrict:query.get('district'),themeVenues,details,data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
  const roadDetails=buildRoadDetails(scene,city,m,roadDefinitions,profile);
- let lastFrame=0,lastShadowAnimation=0,lastList=0;const lastGroundFocus=new T.Vector3();function frame(now){requestAnimationFrame(frame);if(profile.frameInterval&&now-lastFrame<profile.frameInterval)return;lastFrame=now;const frameStart=performance.now();let dt=Math.min((now-last)/1000,.04);last=now;if(document.hidden||navigation?.mapActive)return;time+=dt;
+ let lastFrame=0,lastShadowAnimation=0,lastList=0;const lastGroundFocus=new T.Vector3();function frame(now){requestAnimationFrame(frame);if(profile.frameInterval&&now-lastFrame<profile.frameInterval)return;lastFrame=now;const frameStart=performance.now();let dt=Math.min((now-last)/1000,.04);last=now;if(document.hidden||navigation?.mapActive||!$('#feedback').hidden)return;time+=dt;
 
   m.water.userData.time.value=time;lake.material.uniforms.rippleTime.value=time;lake.visible=!profile.mobile&&quality==='high'&&!gallery&&camera.position.distanceTo(assemblyModel.group.position)<2000;if(tween){const t=Math.min(1,(now-tween.at)/1100),f=t*t*(3-2*t);camera.position.lerpVectors(tween.from,tween.to,f);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,f);controls.update();if(t===1)tween=null;}else if(!navigation.active){if(mode==='orbit')controls.update();else updateWalking(dt);}navigation.update(dt);const near=mode==='walk'?.15:mode==='orbit'&&!navigation.active?Math.max(2,Math.min(250,camera.position.distanceTo(controls.target)/80)):2;if(Math.abs(camera.near-near)>Math.max(.01,near*.02)){camera.near=near;camera.updateProjectionMatrix();}
 
