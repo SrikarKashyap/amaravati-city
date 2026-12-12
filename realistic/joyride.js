@@ -10,6 +10,7 @@ export function installJoyride({showPanel,details,assemblyModel,setMode,masterpl
   ['#world','Welcome to Amaravati','Explore the capital from above, visit its buildings and walk through its streets.',reset],
   ['#open-guide','Nine cities, nine identities','Open City to discover sports venues, cultural spaces, health campuses and the other theme cities.',reset],
   ['.district-view','Explore a city district','Choose a district for an overview. Its venue buttons take you straight to stadiums, temples, campuses and public spaces.',()=>showPanel('city-guide')],
+  ['.transport-guide','Roads and transit','Explore road corridors, highlight reserved bus lanes and view the MRT masterplan.',()=>{showPanel('city-guide');const section=$('.transport-guide');if(section)section.open=true;}],
   ['.guide-documents','Planning and investment','Find the official city master plans, development presentation and university investment prospectus here.',()=>showPanel('city-guide')],
   ['#open-projects','Every destination in one place','Places lists the landmarks, campuses and district venues, grouped for easy browsing.',reset],
   ['#project-search','Find your next stop','Search by building, campus or venue name to narrow the list.',()=>showPanel('projects')],
@@ -30,7 +31,7 @@ export function installJoyride({showPanel,details,assemblyModel,setMode,masterpl
   ['#time','Change the light','Move the time slider to see the city from morning through sunset and evening.',settings],
   ['#quality','Choose your graphics','Battery saver keeps the view lighter. Balanced and High detail offer more detail on capable devices.',settings],
   ['#environment','Control the scene','Switch moving traffic, pedestrians, vegetation and building labels on or off.',settings],
-  ['#maker-credit','More places to explore','Created by Srikar Kashyap. Isometric Amaravati opens the regional map.',reset],
+  [()=>getComputedStyle($('.mobile-maker')).display!=='none'?'.mobile-maker':'#maker-credit','More places to explore','Created by Srikar Kashyap. Isometric Amaravati opens the regional map.',reset],
   ['#start-tour','You’re ready to explore','Choose a district, pick a destination, or land somewhere new. You can restart this tour whenever you like.',reset]
  ];
  let index=0,active=false,welcomeOpen=false,snapshot=null,returnFocus=null,target=null;

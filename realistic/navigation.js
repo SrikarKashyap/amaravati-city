@@ -2,7 +2,7 @@ import {installAddressMap} from './address-map.js?v=187c465740';
 import * as T from 'three';
 import {makeRouter,toWorld,makeJourney,distance,roadDirections,fitRouteOverview} from './route-core.js?v=1eb2738207';
 
-export function installNavigation({scene,camera,controls,city,groups,showPanel,prepare,loadJSON,loadGzip,mapData,carriageways=null,districts=[],focusPlace=null}){
+export function installNavigation({scene,camera,controls,city,groups,showPanel,prepare,loadJSON,loadGzip,mapData,carriageways=null,getTransport=null,districts=[],focusPlace=null}){
  const $=s=>document.querySelector(s),root=new T.Group();root.name='Plot lookup and GIS road navigation';scene.add(root);
  const eligible=groups.filter(r=>!r.unlocated&&r.site.kind!=='district-amenity'),searchable=[...groups.filter(r=>!r.unlocated),...districts.map(d=>({site:{id:d.id,name:d.name,world:[d.e,d.s],kind:'district'}}))],byName=new Map(searchable.map(r=>[r.site.name.toLowerCase(),r]));let areasPromise=null,explorerEndpoint=null,explorerToken=0,explorerTimer=null,exploring=false;
  for(const r of searchable){const option=document.createElement('option');option.value=r.site.name;$('#route-places').append(option);}
@@ -68,14 +68,14 @@ export function installNavigation({scene,camera,controls,city,groups,showPanel,p
   gis.set(lookups,route);
  }
 
- function directions(result){const list=$('#directions-list');list.replaceChildren();const names=['north','northeast','east','southeast','south','southwest','west','northwest'],add=text=>{const li=document.createElement('li');li.textContent=text;list.append(li);},guide=roadDirections(result.points);let previous=0;
+ function directions(result){const list=$('#directions-list');list.replaceChildren();const names=['north','northeast','east','southeast','south','southwest','west','northwest'],add=text=>{const li=document.createElement('li');li.textContent=text;list.append(li);},guide=roadDirections(result.roadCentrePoints||result.points);let previous=0;
   for(const step of guide.steps){const heading=names[Math.round(step.bearing/45)%8];if(step.kind==='head')add('Head '+heading+'.');else{add('After '+km(step.atM-previous)+', '+(step.kind==='uturn'?'turn around':step.kind==='right'?'turn right':'turn left')+' towards '+heading+'.');previous=step.atM;}}
   add('Continue '+km(guide.totalM-previous)+' to the destination.');$('#route-directions').hidden=false;
  }
 
  async function calculate(){
   if(!lookups.every(Boolean))return;clearRoute();const snapshot=[...lookups],ids=[...requestIds];$('#calculate-route').disabled=true;status('Routing…');
-  try{routerPromise??=Promise.all([loadGzip('./data/navigation-graph.json.gz'),typeof carriageways==='function'?carriageways():carriageways]).then(([data,surfaces])=>makeRouter(data,{roads:surfaces?surfaces.map(p=>({polygons:[p]})):mapData.roads})).catch(e=>{routerPromise=null;throw e;});const router=await routerPromise;if(ids.some((id,i)=>id!==requestIds[i]))return;route=router.route(...snapshot);if(route.distanceM<1)throw Error('These locations use the same road access. Choose another destination.');drawRoute(route);gis.set(lookups,route);directions(route);$('#road-distance').textContent=km(route.distanceM);$('#road-route-names').textContent=route.startName+' → '+route.endName;$('#road-access').textContent='Access: '+Math.round(route.startAccess)+' m at start · '+Math.round(route.endAccess)+' m at destination';$('#route-result').hidden=false;$('#calculate-route').hidden=true;status('');if(gis.active)gis.fit();else overview();$('#route-extra').scrollTop=0;}
+  try{routerPromise??=Promise.all([loadGzip('./data/navigation-graph.json.gz'),typeof carriageways==='function'?carriageways():carriageways]).then(([data,surfaces])=>makeRouter(data,{roads:surfaces?surfaces.map(p=>({polygons:[p]})):mapData.roads})).catch(e=>{routerPromise=null;throw e;});const router=await routerPromise;if(ids.some((id,i)=>id!==requestIds[i]))return;route=router.route(...snapshot);if(getTransport?.())route=getTransport().alignRoute(route,router.canDrive);if(route.distanceM<1)throw Error('These locations use the same road access. Choose another destination.');drawRoute(route);gis.set(lookups,route);directions(route);$('#road-distance').textContent=km(route.distanceM);$('#road-route-names').textContent=route.startName+' → '+route.endName;$('#road-access').textContent='Access: '+Math.round(route.startAccess)+' m at start · '+Math.round(route.endAccess)+' m at destination';$('#route-result').hidden=false;$('#calculate-route').hidden=true;status('');if(gis.active)gis.fit();else overview();$('#route-extra').scrollTop=0;}
   catch(error){status(error.message||'The road route could not load. Try again.',true);}
   finally{$('#calculate-route').disabled=!lookups.every(Boolean);}
  }

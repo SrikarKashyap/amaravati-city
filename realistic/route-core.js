@@ -48,7 +48,7 @@ export function makeRouter(data,{roads=null}={}){
   const routeDistance=roadConstraint?points.slice(1).reduce((sum,p,i)=>sum+geographicMetres(points[i],p),0):costs[ev];
   return {points,distanceM:routeDistance,startAccess:s.access,endAccess:e.access,startRoad:s.point,endRoad:e.point,startAnchor:s.anchor,endAnchor:e.anchor,edgeIds,startName:start.name,endName:end.name,resolutionM:data.resolutionM};
  }
- return{route,snaps,data};
+ return{route,snaps,data,canDrive:roadConstraint};
 }
 export function makeJourney(points){
  const cumulative=[0];for(let i=1;i<points.length;i++)cumulative.push(cumulative.at(-1)+distance(points[i-1],points[i]));const total=cumulative.at(-1);
