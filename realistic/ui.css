@@ -162,3 +162,5 @@ button.map-pin{pointer-events:auto;cursor:pointer;min-height:30px;padding:6px 9p
 @media(max-width:760px){button.map-pin{min-height:36px}}
 
 .model-library-link{display:inline-block;font-size:12px;margin-top:5px;color:#d9e5b7}.model-library-link:hover{text-decoration:underline;text-underline-offset:3px}
+
+.presentation-views{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 15px}.presentation-views button{padding:10px 8px;min-height:42px;font-size:13px;text-align:left}.presentation-views button:first-child{grid-column:1/-1;background:#dce7b5;color:#183339}.presentation-views button:focus-visible{outline:2px solid #dce7b5;outline-offset:2px}

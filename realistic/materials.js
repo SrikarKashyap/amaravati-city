@@ -15,7 +15,7 @@ export async function createMaterials(renderer,scene,{mobile=false}={}){
   wood:new T.MeshStandardMaterial({color:0x654a34,roughness:.64}),seat:new T.MeshStandardMaterial({color:0x3e6457,roughness:.85}),burgundy:new T.MeshStandardMaterial({color:0x673b36,roughness:.85}),
   white:new T.MeshStandardMaterial({color:0xf0eee2,roughness:.7}),paint:new T.MeshStandardMaterial({color:0xe6e1c8,roughness:.9}),
   lamp:new T.MeshStandardMaterial({color:0xf6ddab,emissive:0xf7c975,emissiveIntensity:1.5}),
-  water:new T.MeshPhysicalMaterial({color:0x426c72,metalness:.18,roughness:.13,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.4}),
+  water:new T.MeshPhysicalMaterial({color:0x356366,metalness:.18,roughness:.13,clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.4}),
  };
  const facade=document.createElement('canvas');facade.width=facade.height=512;const fc=facade.getContext('2d');
  for(let row=0;row<4;row++)for(let col=0;col<4;col++){const x=col*128,y=row*128,k=(row*7+col*13)%11;const g=fc.createLinearGradient(x,y,x+128,y+128);g.addColorStop(0,k%3===0?'#bdc5c1':'#9cacae');g.addColorStop(1,k%3===0?'#929d99':'#6e868c');fc.fillStyle=g;fc.fillRect(x,y,128,128);fc.fillStyle='#35484b';fc.fillRect(x,y+104,128,24);fc.fillStyle='#ffffff12';fc.fillRect(x+7,y+8,114,3);if(k%3===0){fc.fillStyle='#c4b99d55';fc.fillRect(x+10,y+33,107,65);fc.fillStyle='#43515466';fc.fillRect(x+20,y+71,43,19);fc.fillRect(x+70,y+65,26,25);}if(k%4===0){fc.fillStyle='#b2b6ac66';for(let j=18;j<100;j+=6)fc.fillRect(x+6,y+j,116,2);}fc.strokeStyle='#263a3c';fc.lineWidth=2;fc.strokeRect(x,y,128,128);}
@@ -23,12 +23,12 @@ export async function createMaterials(renderer,scene,{mobile=false}={}){
  m.silver.color.set(0xdadfdc);m.silver.roughness=.43;m.silver.metalness=.38;
  // Broad limestone/concrete slabs on civic walks, rather than a stretched brown cobble image.
  m.stone.map=maps.concrete[0];m.stone.normalMap=maps.concrete[1];m.stone.color.set(0xe0e2dc);m.stone.roughness=.76;m.stone.normalScale.set(.12,.12);
- m.stone.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.52),.68);\nvec2 slabP=vMapUv*vec2(5.,3.333);vec2 slabF=fract(slabP);float seam=max(smoothstep(.975,.995,slabF.x),smoothstep(.975,.995,slabF.y));float slabTone=fract(sin(dot(floor(slabP),vec2(12.9898,78.233)))*43758.5453);diffuseColor.rgb*=mix(.94+slabTone*.09,.48,seam);');};m.stone.customProgramCacheKey=()=> 'civic-stone-slabs-v2';
+ m.stone.onBeforeCompile=shader=>{shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=mix(diffuseColor.rgb,vec3(.52),.38);\nvec2 slabP=vMapUv*vec2(5.,3.333);vec2 slabF=fract(slabP);float seam=max(smoothstep(.975,.995,slabF.x),smoothstep(.975,.995,slabF.y));float slabTone=fract(sin(dot(floor(slabP),vec2(12.9898,78.233)))*43758.5453);diffuseColor.rgb*=mix(.94+slabTone*.09,.48,seam);');};m.stone.customProgramCacheKey=()=> 'civic-stone-slabs-v3';
  m.leaf=new T.MeshStandardMaterial({map:await leafTask,color:0xdbe8db,alphaTest:.42,side:T.DoubleSide,roughness:.8});m.leaf.map.wrapS=m.leaf.map.wrapT=T.ClampToEdgeWrapping;
  m.water.userData.time={value:0};m.water.onBeforeCompile=shader=>{shader.uniforms.uWaterTime=m.water.userData.time;shader.vertexShader='varying vec3 vWaterWorld;\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWaterWorld=(modelMatrix*vec4(transformed,1.)).xyz;');shader.fragmentShader='varying vec3 vWaterWorld;\nuniform float uWaterTime;\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(normal+vec3(sin(vWaterWorld.x*1.8+uWaterTime)*.035,cos(vWaterWorld.z*2.1+uWaterTime*.7)*.035,0.));');};m.water.customProgramCacheKey=()=> 'amaravati-lake-ripples-v1';
  let env;if(mobile){const sky=document.createElement('canvas');sky.width=64;sky.height=32;const c=sky.getContext('2d'),g=c.createLinearGradient(0,0,0,32);g.addColorStop(0,'#66879d');g.addColorStop(.5,'#bfc6bf');g.addColorStop(1,'#77846a');c.fillStyle=g;c.fillRect(0,0,64,32);env=new T.CanvasTexture(sky);env.colorSpace=T.SRGBColorSpace;env.mapping=T.EquirectangularReflectionMapping;m.silver.metalness=.28;m.glass.metalness=.2;m.water.metalness=.08;const gen=new T.PMREMGenerator(renderer),reflection=gen.fromEquirectangular(env).texture;for(const material of[m.silver,m.glass,m.water]){material.envMap=reflection;material.envMapIntensity=.7;}gen.dispose();}else{env=await envTask;env.mapping=T.EquirectangularReflectionMapping;const gen=new T.PMREMGenerator(renderer);scene.environment=gen.fromEquirectangular(env).texture;gen.dispose();}scene.background=env;scene.backgroundBlurriness=.03;scene.environmentIntensity=.65;
  const [roadAtlas,regionalAtlas]=await roadTask,markingField=new T.DataTexture(new Uint8Array([0,0,0,0]),1,1);markingField.needsUpdate=true;roadAtlas.userData.vectorRoads=true;m.roadAtlas=roadAtlas;m.regionalRoadAtlas=regionalAtlas;markingField.colorSpace=T.NoColorSpace;markingField.generateMipmaps=false;markingField.minFilter=markingField.magFilter=T.LinearFilter;markingField.wrapS=markingField.wrapT=T.ClampToEdgeWrapping;m.roadPaint={texture:{value:markingField},bounds:{value:new T.Vector4(-24000,-9000,23000,22000)},night:{value:0}};m.roadAtlas.userData.regional=m.regionalRoadAtlas;m.roadAtlas.userData.paint=m.roadPaint;m.roadAtlas.userData.asphaltColor=m.asphalt.map;m.roadAtlas.userData.asphaltSurface=m.asphalt.normalMap;m.roadAtlas.wrapS=m.roadAtlas.wrapT=m.regionalRoadAtlas.wrapS=m.regionalRoadAtlas.wrapT=T.ClampToEdgeWrapping;m.roadAtlas.anisotropy=m.regionalRoadAtlas.anisotropy=max;
- m.grass.userData.landscape=true;
+ m.grass.userData.landscape=true;m.grass.normalScale.set(.25,.25);
  return m;
 }
 
@@ -49,11 +49,11 @@ float landNoise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mi
  vec2 landP=vTerrainWorld.xz;
  float broad=landNoise(landP/240.)*.6+landNoise(landP/730.)*.4;
  float fine=landNoise(landP/22.);
- vec3 meadow=mix(vec3(.055,.115,.075),vec3(.20,.29,.15),smoothstep(.12,.86,broad));
- meadow*=.86+.24*fine;
- diffuseColor.rgb=mix(diffuseColor.rgb,meadow,.80);
+ vec3 meadow=mix(vec3(.095,.16,.075),vec3(.19,.255,.13),smoothstep(.12,.86,broad));
+ meadow*=.94+.12*fine;
+ diffuseColor.rgb=mix(diffuseColor.rgb,meadow,.38);
  `);};}
- m.customProgramCacheKey=()=>`world-pbr-${metres}-land-${!!source.userData.landscape}`;return m;
+ m.customProgramCacheKey=()=>`world-pbr-v2-${metres}-land-${!!source.userData.landscape}`;return m;
 }
 
 // Material.clone does not copy shader callbacks. Retain the surface shader when composing masks.

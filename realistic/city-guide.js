@@ -1,5 +1,6 @@
-export function installCityGuide({initialDistrict,themeVenues,details,data,groups,camera,controls,city,showPanel,focus,setMode,districtViews={}}){
+export function installCityGuide({initialDistrict,themeVenues,details,data,groups,camera,controls,city,showPanel,focus,setMode,districtViews={},presentationViews=[],onView=()=>{}}){
  const $=s=>document.querySelector(s),content=$('#guide-content'),districtButtons=new Map();
+ const views=document.createElement('section');views.className='presentation-views';views.setAttribute('aria-label','Featured views');for(const view of presentationViews){const button=document.createElement('button');button.textContent=view.name;button.onclick=()=>onView(view);views.append(button);}content.append(views);
  const themes={
   'government-city':['Government City','Public administration','Assembly, Secretariat and state administration.'],
   'justice-city':['Justice City','Law & public institutions','Courts, legal education and support services.'],

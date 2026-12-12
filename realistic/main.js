@@ -11,8 +11,9 @@ import {installJoyride} from './joyride.js?v=a767dfd2f9';
 import {getRenderProfile,renderPixelRatio} from './profile.js?v=e1536e9f2a';
 import {unpackTerrain} from './packed-terrain.js?v=2825cf706a';
 import {installWalkPlacement} from './walk-placement.js?v=932849b0a1';
-import {installCityGuide} from './city-guide.js?v=2bd17d12c1';
-import {installPhoneCanopies,preparePhoneCanopies} from './phone-canopies.js?v=c58ef47a16';
+import {presentationViews} from './presentation-views.js';
+import {installCityGuide} from './city-guide.js?v=ea8b6949f4';
+import {installPhoneCanopies,preparePhoneCanopies} from './phone-canopies.js?v=696a67fc1b';
 import {installMobileTrees} from './mobile-trees.js?v=f53a11c405';
 import {placeType,placeDescription,statusLabel} from '../place-copy.js?v=a5f05cd821';
 
@@ -32,21 +33,22 @@ import {createRoadMaterials} from '../road-materials.js';
 
 import {chunkTerrain} from '../terrain-chunks.js';
 
-import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=7435b284a2';
+import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=5861ad5639';
 
 import {buildCompletedCity,applyArchitectureMaterial} from './buildings.js?v=e366f3a38b';
 
 import {buildLandscape} from './landscape.js?v=ebabca76d4';
 
-import {buildStreetLife} from './street-life.js?v=02e4a2f261';
+import {buildStreetLife} from './street-life.js?v=39d84c29b4';
 
 import {buildStreetscape} from './streetscape.js?v=ba88420032';
 
-import {installBotanical} from './botanical.js?v=f8eff2bb27';
+import {upgradeNearbySurfaces} from './surface-detail.js';
+import {installBotanical} from './botanical.js?v=4ba032bf9e';
 
-import {buildAtmosphere} from './atmosphere.js?v=52eaf64900';
+import {buildAtmosphere} from './atmosphere.js?v=1b9248a7a5';
 
-import {buildPlannedUrban,unpackUrbanWater} from './urban.js?v=5ea3ba0491';
+import {buildPlannedUrban,unpackUrbanWater} from './urban.js?v=2fa3c8e24d';
 
 const profile=getRenderProfile({userAgent:navigator.userAgent,mobileHint:navigator.userAgentData?.mobile||false,viewportWidth:innerWidth,viewportHeight:innerHeight,touchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia('(pointer: coarse)').matches,deviceMemory:navigator.deviceMemory,forceMobile:new URLSearchParams(location.search).get('quality')==='mobile'});
 const PI=Math.PI,$=s=>document.querySelector(s),message=$('#load-message');
@@ -103,8 +105,8 @@ async function main(){
 
  const existing=await setupCityBuildings(city,scene,profile);phase('existing-building-assets');message.textContent='Loading…';
 
- const landscape=buildLandscape(scene,city,architecture,m,urban,{impostors:true,preparedPoints:[...urbanData.layout.trees,...architecture.models.flatMap(r=>r.projectTrees||[])]});phase('landscape');const street=buildStreetLife(scene,city,architecture,m,urbanData,profile);phase('street-life');let streetscape={root:new T.Group(),surface:()=>null,update:()=>{}};const buildSecondaryScenery=()=>{streetscape=buildStreetscape(scene,city,architecture,m,street.roads.filter(r=>!r.regional));streetscape.root.visible=!gallery;skyLife=buildSkyLife(scene,city,urban,architecture,data,profile);skyLife.applyCloudShade(terrain);skyLife.applyCloudShade(roadDetails.root);for(const o of urban.root.children)if(!o.isInstancedMesh)skyLife.applyCloudShade(o);skyLife.setEnabled(skyEnabled&&!gallery);skyLife.update(0,camera,day);canvas.dataset.skyReadyMs=String(Math.round(performance.now()));dirtyShadows=true;canvas.dataset.secondarySceneryMs=String(Math.round(performance.now()));};phase('streetscape');assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Loading…';let botanical=profile.mobile?await installPhoneCanopies(landscape,{assets:phoneCanopyTask}):await installMobileTrees(landscape,{mobile:false}),botanicalRequested=false;phase('tree-assets-and-batches');
- function ensureBotanical(){if(profile.mobile||botanicalRequested)return;botanicalRequested=true;installBotanical(landscape,m,botanical).then(detail=>{botanical=detail;dirtyShadows=true;}).catch(error=>console.warn('Detailed trees unavailable',error));}
+ const landscape=buildLandscape(scene,city,architecture,m,urban,{impostors:true,preparedPoints:[...urbanData.layout.trees,...architecture.models.flatMap(r=>r.projectTrees||[])]});phase('landscape');const street=buildStreetLife(scene,city,architecture,m,urbanData,profile);phase('street-life');let streetscape={root:new T.Group(),surface:()=>null,update:()=>{}};const buildSecondaryScenery=()=>{streetscape=buildStreetscape(scene,city,architecture,m,street.roads.filter(r=>!r.regional));streetscape.root.visible=!gallery;skyLife=buildSkyLife(scene,city,urban,architecture,data,profile);skyLife.applyCloudShade(terrain);skyLife.applyCloudShade(roadDetails.root);for(const o of urban.root.children)if(!o.isInstancedMesh)skyLife.applyCloudShade(o);skyLife.setEnabled(skyEnabled&&!gallery);skyLife.update(0,camera,day);canvas.dataset.skyReadyMs=String(Math.round(performance.now()));dirtyShadows=true;canvas.dataset.secondarySceneryMs=String(Math.round(performance.now()));};phase('streetscape');assemblyModel.entrance=[assembly.world[0],assembly.world[1]-310];message.textContent='Loading…';let botanical=profile.mobile?await installPhoneCanopies(landscape,{assets:phoneCanopyTask}):await installMobileTrees(landscape,{mobile:false}),botanicalRequested=false,surfaceDetailRequested=false;phase('tree-assets-and-batches');
+ function ensureBotanical(){if(!surfaceDetailRequested&&quality!=='low'){surfaceDetailRequested=true;upgradeNearbySurfaces(scene,m,{...profile,saveData:navigator.connection?.saveData}).then(result=>canvas.dataset.detailSurfaces=String(result.upgraded)).catch(()=>{});}if(profile.constrained||botanicalRequested)return;botanicalRequested=true;installBotanical(landscape,m,botanical,profile).then(detail=>{botanical=detail;dirtyShadows=true;}).catch(error=>console.warn('Detailed trees unavailable',error));}
 
  const activeModels=architecture.models.filter(r=>!r.unlocated),groups=[...architecture.models];
 
@@ -170,7 +172,7 @@ async function main(){
 
  $('#sky-toggle').onchange=e=>{skyEnabled=e.target.checked;skyLife?.setEnabled(skyEnabled&&!gallery);};$('#traffic-toggle').onchange=e=>{trafficEnabled=e.target.checked;street.setEnabled(trafficEnabled)};$('#vegetation-toggle').onchange=e=>{treesEnabled=e.target.checked;landscape.setVisible(treesEnabled&&!gallery)};$('#labels-toggle').onchange=e=>{labelsEnabled=e.target.checked;$('#labels').hidden=!labelsEnabled};
 
- function lighting(){const angle=(day-6)/14*PI,elevation=Math.max(.04,Math.sin(angle));sun.color.set(day>16.8?0xffc388:day<8?0xffd3aa:0xfff4e7);sun.intensity=Math.max(.07,elevation*3.5);skyLight.color.set(!profile.mobile&&day>16.8?0xffe2bc:0xdceaff);skyLight.intensity=(profile.mobile?.38:.26)+elevation*1.15;scene.environmentIntensity=.1+elevation*.72;scene.backgroundIntensity=day>18?Math.max(.025,(20-day)/2):.8;renderer.toneMappingExposure=day>19?1.3:1.05;scene.fog.color.set(day>19?0x263b51:day>16.8?0xc8bfa3:0xbccbd3);m.lamp.emissiveIntensity=day>18?5:1;$('#time-value').value=String(Math.floor(day)).padStart(2,'0')+':'+String(Math.round(day%1*60)).padStart(2,'0');dirtyShadows=true;}
+ function lighting(){const angle=(day-6)/14*PI,elevation=Math.max(.04,Math.sin(angle));sun.color.set(day>16.8?0xffc388:day<8?0xffd3aa:0xfff4e7);sun.intensity=Math.max(.07,elevation*3.5);skyLight.color.set(!profile.mobile&&day>16.8?0xffe2bc:0xdceaff);skyLight.intensity=(profile.mobile?.35:.25)+elevation*.88;scene.environmentIntensity=.16+elevation*.68;scene.backgroundIntensity=day>18?Math.max(.025,(20-day)/2):.8;renderer.toneMappingExposure=day>19?1.3:1.05;scene.fog.color.set(day>19?0x263b51:day>16.8?0xc8bfa3:0xbccbd3);m.lamp.emissiveIntensity=day>18?5:1;$('#time-value').value=String(Math.floor(day)).padStart(2,'0')+':'+String(Math.round(day%1*60)).padStart(2,'0');dirtyShadows=true;}
 
  $('#light-preset').onchange=e=>{day=Number(e.target.value);$('#time').value=day;lighting();};$('#time').value=day;$('#time').oninput=e=>{day=Number(e.target.value);lighting()};lighting();
 
@@ -211,7 +213,7 @@ async function main(){
 
  navigation=installNavigation({scene,camera,controls,city,groups,showPanel,districts:data.districts,focusPlace:record=>focus(record,true),prepare(){setMode('orbit');showGallery(false);},loadJSON:json,loadGzip:unzip,mapData:urbanData,carriageways:()=>unzip('./data/road-details.json.gz').then(data=>data.surfaces)});$('#route-to-project').onclick=()=>navigation.openTo(selected);
  installFeedback({showPanel,getContext:()=>({url:location.href,view:[camera.position.x,camera.position.y,camera.position.z].map(n=>Math.round(n)),mobile:profile.mobile}),stop:()=>navigation.stop(false)});
- cityGuide=installCityGuide({districtViews:urbanData.layout.districtViews,initialDistrict:query.get('district'),themeVenues,details,data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
+ cityGuide=installCityGuide({presentationViews,onView(view){showPanel();if(view.overview){masterplan();return}if(view.district){cityGuide.openDistrict(view.district);return}const record=architecture.models.find(r=>r.site.id===view.site);if(!record)return;focus(record);if(view.walk){setMode('walk');return}const p=record.group.position;tween={at:performance.now(),from:camera.position.clone(),to:p.clone().add(new T.Vector3(...view.offset)),fromTarget:controls.target.clone(),toTarget:p.clone().add(new T.Vector3(...view.target))};},districtViews:urbanData.layout.districtViews,initialDistrict:query.get('district'),themeVenues,details,data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
  mobilePanels=installMobilePanels(panelIds);phase('controls-and-ui');const roadDetails=buildRoadDetails(scene,city,m,roadDefinitions,{...profile,preparedGeometry:await unpackRoadGeometry(roadGeometryBytes)});phase('road-geometry');
  const initialFocus=viewBounds();urban.update(camera);existing.update({position:initialFocus},performance.now());roadDetails.update(camera,day,initialFocus);landscape.update(camera,time,false,quality);botanical.update(camera,time,quality);street.update(time,camera);atmosphere.update(camera,day);skyLife?.update(0,camera,day);
  for(const record of architecture.models)if(!record.unlocated)record.group.visible=!gallery&&Math.hypot(camera.position.x-record.group.position.x,camera.position.z-record.group.position.z)<16000;

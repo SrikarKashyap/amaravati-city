@@ -1,0 +1,72 @@
+[
+  {
+    "file": "grass_ground-color.webp",
+    "source": "https://polyhaven.com/a/grass_ground",
+    "license": "CC0-1.0",
+    "resolution": [
+      2048,
+      2048
+    ],
+    "bytes": 1038060
+  },
+  {
+    "file": "grass_ground-color-mobile.webp",
+    "source": "https://polyhaven.com/a/grass_ground",
+    "license": "CC0-1.0",
+    "resolution": [
+      1024,
+      1024
+    ],
+    "bytes": 184200
+  },
+  {
+    "file": "asphalt_02-color.webp",
+    "source": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0-1.0",
+    "resolution": [
+      2048,
+      2048
+    ],
+    "bytes": 1607946
+  },
+  {
+    "file": "asphalt_02-normal.webp",
+    "source": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0-1.0",
+    "resolution": [
+      2048,
+      2048
+    ],
+    "bytes": 1494700
+  },
+  {
+    "file": "concrete_floor_02-color.webp",
+    "source": "https://polyhaven.com/a/concrete_floor_02",
+    "license": "CC0-1.0",
+    "resolution": [
+      2048,
+      2048
+    ],
+    "bytes": 1646206
+  },
+  {
+    "file": "concrete_floor_02-color-mobile.webp",
+    "source": "https://polyhaven.com/a/concrete_floor_02",
+    "license": "CC0-1.0",
+    "resolution": [
+      1024,
+      1024
+    ],
+    "bytes": 367292
+  },
+  {
+    "file": "concrete_floor_02-normal.webp",
+    "source": "https://polyhaven.com/a/concrete_floor_02",
+    "license": "CC0-1.0",
+    "resolution": [
+      2048,
+      2048
+    ],
+    "bytes": 856826
+  }
+]
