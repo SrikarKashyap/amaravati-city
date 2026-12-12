@@ -164,9 +164,3 @@ button.map-pin{pointer-events:auto;cursor:pointer;min-height:30px;padding:6px 9p
 .model-library-link{display:inline-block;font-size:12px;margin-top:5px;color:#d9e5b7}.model-library-link:hover{text-decoration:underline;text-underline-offset:3px}
 
 .presentation-views{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0 0 15px}.presentation-views button{padding:10px 8px;min-height:42px;font-size:13px;text-align:left}.presentation-views button:first-child{grid-column:1/-1;background:#dce7b5;color:#183339}.presentation-views button:focus-visible{outline:2px solid #dce7b5;outline-offset:2px}
-
-.local-ground-options{margin-top:18px;border-top:1px solid #ffffff20;padding-top:12px}.local-ground-options h3{font-size:14px;font-weight:500;margin:0 0 9px}.ground-option-buttons{display:grid;grid-template-columns:1fr 1fr;gap:6px}.ground-option-buttons button,.ground-baseline{font-size:12px;min-height:42px;padding:8px}.local-ground-options p{font-size:12px;line-height:1.5;color:#b8c9c0;margin:9px 0}.ground-baseline{width:100%}
-
-.ground-option-buttons button{display:flex;flex-direction:column;gap:7px;text-align:left}.ground-option-buttons img{width:100%;height:64px;object-fit:cover;border-radius:4px}.ground-option-buttons span{line-height:1.35}
-
-.lighting-status{font-size:12px;line-height:1.45;color:#b8c9c0;margin:5px 0 12px}.lighting-status:empty{display:none}
