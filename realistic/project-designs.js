@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {buildDhyanaBuddha} from './dhyana-buddha.js';
 
 const palettes=new WeakMap();
 function palette(m){
@@ -62,6 +63,7 @@ export function buildProjectDesign(source,site,m,{mobile=false}={}){
  }
  function slopedRoof(x,z,w,d,low,high){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([x-w/2,high,z-d/2,x+w/2,low,z-d/2,x+w/2,low,z+d/2,x-w/2,high,z+d/2],3));g.setIndex([0,2,1,0,3,2]);g.computeVertexNormals();b.add(g,p.roof);}
 
+ if(kind==='dhyana-buddha'){const result=buildDhyanaBuddha({...b,group:source.group},m,{mobile}),entry=point(0,-38);return {...result,entrance:[source.group.position.x+entry[0],source.group.position.z+entry[1]],radius:68};}
  if(kind==='central-offices-reference'){
   // PIB, 10 June 2026: connected parking podium, G+13 and G+10 office blocks.
   const podium=13;for(const z of[-50,50])block(0,z,108,72,3,p.copper,{floorHeight:4.3,fins:true});

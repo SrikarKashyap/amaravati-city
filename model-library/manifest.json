@@ -795,6 +795,46 @@
       ]
     },
     {
+      "id": "dhyana-buddha",
+      "name": "Dhyana Buddha",
+      "category": "Heritage",
+      "thumbnail": "./model-library/thumbnails/dhyana-buddha.jpg?v=a649e1cfe8",
+      "model": "./model-library/models/dhyana-buddha.bin.gz?v=56450a6409",
+      "city": "./?site=dhyana-buddha&view=city",
+      "references": [
+        {
+          "image": "./model-library/references/dhyana-buddha.webp",
+          "source": "https://photodharma.net/India/Amaravati-Dhyana-Buddha/",
+          "credit": "Anandajoti Bhikkhu / Photo Dharma, CC BY-SA 3.0",
+          "date": "Photographic reference",
+          "label": "Design reference",
+          "originalImage": "https://photodharma.net/India/Amaravati-Dhyana-Buddha/images/001-Dhyana-Buddha-from-Courtyard-Original.jpg"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.incredibleindia.gov.in/en/andhra-pradesh/guntur/amaravati-buddhist-site",
+          "label": "incredibleindia.gov.in"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdacommuni/Media/2024/Draft%20UDAG_Notified%20.pdf#page=82",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Dhyana_Buddha_statue",
+          "label": "en.wikipedia.org"
+        },
+        {
+          "url": "https://photodharma.net/India/Amaravati-Dhyana-Buddha/",
+          "label": "photodharma.net"
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/335955383",
+          "label": "openstreetmap.org"
+        }
+      ]
+    },
+    {
       "id": "agc-d-05c",
       "name": "AIS Housing — D-05C",
       "category": "Homes",

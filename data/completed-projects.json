@@ -7477,6 +7477,89 @@
       ],
       "designCertainty": "Existing campus geometry retained; no invented facility building.",
       "auditId": "srm-quantum"
+    },
+    {
+      "id": "dhyana-buddha",
+      "name": "Dhyana Buddha",
+      "status": "operational",
+      "kind": "documented-project",
+      "modelKind": "dhyana-buddha",
+      "projectFamily": "Heritage",
+      "category": "Heritage",
+      "description": "The 38-metre meditating Buddha above the Amaravathi museum, beside the Krishna River.",
+      "coordinates": [
+        80.3531,
+        16.5789
+      ],
+      "coordinateOrder": "longitude,latitude",
+      "world": [
+        -27098.6812321085,
+        -7505.666000000179
+      ],
+      "bounds": [
+        -27147.83027782515,
+        -7561.9861300001485,
+        -27056.56567632126,
+        -7454.806546000012
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -27146.965766923055,
+              -7454.806546000012
+            ],
+            [
+              -27056.56567632126,
+              -7456.298836000172
+            ],
+            [
+              -27058.764308985137,
+              -7561.9861300001485
+            ],
+            [
+              -27147.83027782515,
+              -7558.658876000145
+            ],
+            [
+              -27146.965766923055,
+              -7454.806546000012
+            ]
+          ]
+        ]
+      ],
+      "modelLayout": {
+        "width": 120,
+        "depth": 140
+      },
+      "scope": "Existing Dhyana Buddha statue and museum, completed in 2015.",
+      "designCertainty": "Locally modelled from front, face and side photographs; sculpture and museum details interpreted.",
+      "locationCertainty": "published-landmark-coordinate",
+      "locationNote": "Published landmark coordinate within mapped Buddha Park, OSM way 335955383; statue faces east as seen in geotagged photographs.",
+      "heightMetres": 38,
+      "sources": [
+        "https://www.incredibleindia.gov.in/en/andhra-pradesh/guntur/amaravati-buddhist-site",
+        "https://crda.ap.gov.in/apcrdacommuni/Media/2024/Draft%20UDAG_Notified%20.pdf#page=82",
+        "https://en.wikipedia.org/wiki/Dhyana_Buddha_statue",
+        "https://photodharma.net/India/Amaravati-Dhyana-Buddha/",
+        "https://www.openstreetmap.org/way/335955383"
+      ],
+      "reference": {
+        "imageUrl": "https://photodharma.net/India/Amaravati-Dhyana-Buddha/images/001-Dhyana-Buddha-from-Courtyard-Original.jpg",
+        "sourceUrl": "https://photodharma.net/India/Amaravati-Dhyana-Buddha/",
+        "credit": "Anandajoti Bhikkhu / Photo Dharma, CC BY-SA 3.0",
+        "sourceDate": "Photographic reference"
+      },
+      "groundElevation": 2.379,
+      "modelFit": {
+        "width": 120,
+        "depth": 140,
+        "angle": 1.5707963267948966,
+        "offset": [
+          0,
+          0
+        ]
+      }
     }
   ],
   "inventoryCoverage": [

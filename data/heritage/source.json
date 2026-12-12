@@ -1,0 +1,17 @@
+{
+  "source": "https://tiles.isometricindia.com/amaravati-vijayawada-guntur/20261122-162016/3d/bundles/",
+  "license": "Map assets use the same OpenStreetMap / Overture / Copernicus provenance as the city viewer.",
+  "tiles": [
+    "-38_-12",
+    "-38_-11",
+    "-38_-10",
+    "-37_-12",
+    "-37_-11",
+    "-37_-10",
+    "-36_-12",
+    "-36_-11",
+    "-36_-10"
+  ],
+  "preparation": "Original surrounding map tiles; prior building geometry within mapped Buddha Park removed to avoid overlap with the monument. Park boundary: https://www.openstreetmap.org/way/335955383",
+  "loading": "Only requested near the heritage landmark."
+}
