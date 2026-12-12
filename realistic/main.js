@@ -12,8 +12,8 @@ import {getRenderProfile,renderPixelRatio} from './profile.js?v=e1536e9f2a';
 import {unpackTerrain} from './packed-terrain.js?v=2825cf706a';
 import {installWalkPlacement} from './walk-placement.js?v=932849b0a1';
 import {presentationViews} from './presentation-views.js';
-import {installCityGuide} from './city-guide.js?v=ea8b6949f4';
-import {installPhoneCanopies,preparePhoneCanopies} from './phone-canopies.js?v=696a67fc1b';
+import {installCityGuide} from './city-guide.js?v=3e1b302dd7';
+import {installPhoneCanopies,preparePhoneCanopies} from './phone-canopies.js?v=366270969a';
 import {installMobileTrees} from './mobile-trees.js?v=f53a11c405';
 import {placeType,placeDescription,statusLabel} from '../place-copy.js?v=a5f05cd821';
 
@@ -21,7 +21,6 @@ import * as T from 'three';
 
 import {OrbitControls} from 'three/addons/OrbitControls.js';
 
-import {Reflector} from 'three/addons/Reflector.js';
 
 import {CityStream} from '../stream.js';
 
@@ -33,22 +32,22 @@ import {createRoadMaterials} from '../road-materials.js';
 
 import {chunkTerrain} from '../terrain-chunks.js';
 
-import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=5861ad5639';
+import {createMaterials,terrainMaterial,withLakeMask,withRoadAtlas} from './materials.js?v=9033d8433c';
 
 import {buildCompletedCity,applyArchitectureMaterial} from './buildings.js?v=e366f3a38b';
 
 import {buildLandscape} from './landscape.js?v=ebabca76d4';
 
-import {buildStreetLife} from './street-life.js?v=39d84c29b4';
+import {buildStreetLife} from './street-life.js?v=929214619e';
 
 import {buildStreetscape} from './streetscape.js?v=ba88420032';
 
 import {upgradeNearbySurfaces} from './surface-detail.js';
-import {installBotanical} from './botanical.js?v=4ba032bf9e';
+import {installBotanical} from './botanical.js?v=150c21d418';
 
-import {buildAtmosphere} from './atmosphere.js?v=1b9248a7a5';
+import {buildAtmosphere} from './atmosphere.js?v=9b54c1eb5c';
 
-import {buildPlannedUrban,unpackUrbanWater} from './urban.js?v=2fa3c8e24d';
+import {buildPlannedUrban,unpackUrbanWater} from './urban.js?v=f267b45840';
 
 const profile=getRenderProfile({userAgent:navigator.userAgent,mobileHint:navigator.userAgentData?.mobile||false,viewportWidth:innerWidth,viewportHeight:innerHeight,touchPoints:navigator.maxTouchPoints,coarsePointer:matchMedia('(pointer: coarse)').matches,deviceMemory:navigator.deviceMemory,forceMobile:new URLSearchParams(location.search).get('quality')==='mobile'});
 const PI=Math.PI,$=s=>document.querySelector(s),message=$('#load-message');
@@ -98,9 +97,9 @@ async function main(){
  phase('metadata-index');const architecture=buildCompletedCity(scene,city,data.sites,m,extra.additionalProjects,{...profile,preparedArchitecture:await unpackArchitecture(architectureBytes,m,applyArchitectureMaterial)});phase('architecture');await yieldStartup();
 
  const themeVenues=buildThemeVenues(scene,city,architecture,m,urbanData,themeDefinitions,{...profile,preparedThemes:architecture.preparedThemes});
- const assemblyModel=architecture.models.find(r=>r.canopy),lake=new Reflector(new T.CircleGeometry(180,128),{color:0x658584,textureWidth:profile.mobile?64:1024,textureHeight:profile.mobile?64:1024,clipBias:.003});lake.name='High-detail planar lake reflection';lake.rotation.x=-PI/2;lake.position.set(assembly.world[0],assemblyModel.group.position.y-.12,assembly.world[1]);lake.visible=false;lake.material.uniforms.rippleTime={value:0};lake.material.fragmentShader='uniform float rippleTime;\n'+lake.material.fragmentShader.replace('texture2DProj( tDiffuse, vUv )','texture2DProj( tDiffuse, vUv + vec4(sin(vUv.y*80.+rippleTime)*.0007*vUv.w,cos(vUv.x*75.+rippleTime*.7)*.0007*vUv.w,0.,0.) )');scene.add(lake);
 
  phase('thematic-models');buildParkAmenities(city,architecture,m,urbanData,parkDefinitions);phase('park-amenities');
+ const assemblyModel=architecture.models.find(r=>r.canopy);
  const urban=buildPlannedUrban(scene,city,architecture,m,urbanData,{...profile,preparedWater:urbanWaterBytes?await unpackUrbanWater(urbanWaterBytes):null});phase('urban-districts');await yieldStartup();
 
  const existing=await setupCityBuildings(city,scene,profile);phase('existing-building-assets');message.textContent='Loading…';
@@ -224,7 +223,7 @@ async function main(){
 
   const orbitActive=landingOrbit&&!landingOrbitStopped;canvas.dataset.landingOrbit=orbitActive?'active':landingOrbit?'stopped':'off';
   if(orbitActive&&canvas.dataset.cityVisibleMs&&mode==='orbit'&&!tween&&!navigation.active&&!document.body.classList.contains('tour-running')){orbitOffset.copy(camera.position).sub(controls.target).applyAxisAngle(orbitUp,-dt*.012);camera.position.copy(controls.target).add(orbitOffset);}
-  m.water.userData.time.value=time;lake.material.uniforms.rippleTime.value=time;lake.visible=!profile.mobile&&quality==='high'&&!gallery&&camera.position.distanceTo(assemblyModel.group.position)<2000;if(tween){const t=Math.min(1,(now-tween.at)/1100),f=t*t*(3-2*t);camera.position.lerpVectors(tween.from,tween.to,f);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,f);controls.update();if(t===1)tween=null;}else if(!navigation.active){if(mode==='orbit')controls.update();else updateWalking(dt);}navigation.update(dt);const near=mode==='walk'?.15:mode==='orbit'&&!navigation.active?Math.max(2,Math.min(250,camera.position.distanceTo(controls.target)/80)):2;if(Math.abs(camera.near-near)>Math.max(.01,near*.02)){camera.near=near;camera.updateProjectionMatrix();}
+  m.water.userData.time.value=time;if(tween){const t=Math.min(1,(now-tween.at)/1100),f=t*t*(3-2*t);camera.position.lerpVectors(tween.from,tween.to,f);controls.target.lerpVectors(tween.fromTarget,tween.toTarget,f);controls.update();if(t===1)tween=null;}else if(!navigation.active){if(mode==='orbit')controls.update();else updateWalking(dt);}navigation.update(dt);const near=mode==='walk'?.15:mode==='orbit'&&!navigation.active?Math.max(2,Math.min(250,camera.position.distanceTo(controls.target)/80)):2;if(Math.abs(camera.near-near)>Math.max(.01,near*.02)){camera.near=near;camera.updateProjectionMatrix();}
 
   const focusPoint=viewBounds();if(profile.mobile){const fine=camera.position.distanceTo(assemblyModel.group.position)<350;assemblyModel.ribGroup.visible=fine;assemblyModel.roof.material.userData.ribPattern.value=fine?0:1;}roadDetails.root.visible=!gallery;roadDetails.update(camera,day,focusPoint);urban.update(camera);if(!gallery)existing.update({position:focusPoint},now);for(const r of architecture.models)if(!r.unlocated)r.group.visible=!gallery&&Math.hypot(camera.position.x-r.group.position.x,camera.position.z-r.group.position.z)<16000;
 
