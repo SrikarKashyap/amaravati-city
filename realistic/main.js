@@ -141,7 +141,7 @@ async function main(){
 
 
 
-  const u=new URL(location.href);u.searchParams.set('site',record.site.id);u.searchParams.delete('view');u.searchParams.delete('district');history.replaceState(null,'',u);dirtyShadows=true;}
+  const u=new URL(location.href);u.searchParams.set('site',record.site.id);if(record.unlocated)u.searchParams.set('view','model');else u.searchParams.delete('view');u.searchParams.delete('district');history.replaceState(null,'',u);dirtyShadows=true;}
 
  function details(record){$('#route-to-project').hidden=Boolean(record.unlocated||record.site.kind==='district-amenity');selected=record;updateProjectNavigation(record);showPanel('building-info');$('#info-name').textContent=record.site.name;$('#info-summary').textContent=placeDescription(record.site);$('#info-summary').hidden=!$('#info-summary').textContent;$('#info-kind').textContent=placeType(record.site).toUpperCase();$('#info-facts').replaceChildren();const documentUrl=record.site.id==='happynest'?'https://www.happynest.live/assets/img/broucher/HAPPYNEST-BROCHURE.pdf':/^agc-[dgh]-/.test(record.site.id)?'https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32':null;if(documentUrl){const a=document.createElement('a');a.href=documentUrl;a.target='_blank';a.rel='noopener';a.textContent=record.site.id==='happynest'?'HappyNest brochure':'Housing designs · APCRDA';$('#info-facts').append(a);}$('#cutaway').hidden=!record.canopy;$('#walk-here').hidden=Boolean(record.unlocated);focus(record);}
 
@@ -204,9 +204,9 @@ async function main(){
  const placement=installWalkPlacement({T,scene,camera,canvas,city,controls,ground,blocked:(x,z)=>blocked(x,z)||urban.waterAt(x,z)||naturalWater(x,z),onPrepare(){showPanel();if(mode!=='orbit')setMode('orbit');},onLand(x,z){showGallery(false);setMode('walk',[x,z]);}});
  function naturalWater(x,z){const tile=city.loaded.get(city.key(x,z))?.meta;if(!tile)return true;const ix=Math.floor((x-tile.x)/city.manifest.step),iz=Math.floor((z-tile.z)/city.manifest.step);return naturalWaterAt(x,z)||tile.cover?.[iz]?.[ix]===12;}
  const landingQuery=new URLSearchParams(location.search),landingOrbit=!landingQuery.has('mode')&&!landingQuery.has('district')&&(landingQuery.get('view')==='masterplan'||!landingQuery.has('site')),orbitOffset=new T.Vector3(),orbitUp=new T.Vector3(0,1,0);
- const query=new URLSearchParams(location.search),initial=groups.find(r=>r.site.id===query.get('site'))||selected;focus(initial,true);$('#projects').hidden=true;
+ const query=new URLSearchParams(location.search),requested=groups.find(r=>r.site.id===query.get('site'))||selected,cityFallback=requested.unlocated&&query.get('view')!=='model',initial=cityFallback?assemblyModel:requested;focus(initial,true);$('#projects').hidden=true;
 
- if(query.get('view')==='masterplan'||(!query.has('mode')&&!query.has('site')&&!query.has('district')))masterplan();
+ if(cityFallback||query.get('view')==='masterplan'||(!query.has('mode')&&!query.has('site')&&!query.has('district')))masterplan();
  else if(query.get('mode')==='walk'||query.get('mode')==='fly')setMode(query.get('mode'));
 
  navigation=installNavigation({scene,camera,controls,city,groups,showPanel,districts:data.districts,focusPlace:record=>focus(record,true),prepare(){setMode('orbit');showGallery(false);},loadJSON:json,loadGzip:unzip,mapData:urbanData,carriageways:()=>unzip('./data/road-details.json.gz').then(data=>data.surfaces)});$('#route-to-project').onclick=()=>navigation.openTo(selected);

@@ -6,7 +6,7 @@
       "category": "Legislature",
       "thumbnail": "./model-library/thumbnails/agc-e-01b.jpg?v=6db0f5025d",
       "model": "./model-library/models/agc-e-01b.bin.gz?v=32436c422c",
-      "city": "./?site=agc-e-01b",
+      "city": "./?site=agc-e-01b&view=city",
       "references": [
         {
           "image": "./design-images/assembly-published-design.jpg",
@@ -33,7 +33,7 @@
       "category": "Government & civic",
       "thumbnail": "./model-library/thumbnails/agc-e-11.jpg?v=b08fa4b531",
       "model": "./model-library/models/agc-e-11.bin.gz?v=27be0cfc26",
-      "city": "./?site=agc-e-11",
+      "city": "./?site=agc-e-11&view=city",
       "references": [
         {
           "image": "./design-images/secretariat-published-design.jpg",
@@ -60,7 +60,7 @@
       "category": "Government & civic",
       "thumbnail": "./model-library/thumbnails/agc-e-12.jpg?v=5e04904ae1",
       "model": "./model-library/models/agc-e-12.bin.gz?v=153815fe14",
-      "city": "./?site=agc-e-12",
+      "city": "./?site=agc-e-12&view=city",
       "references": [
         {
           "image": "./design-images/secretariat-published-design.jpg",
@@ -87,7 +87,7 @@
       "category": "Justice",
       "thumbnail": "./model-library/thumbnails/agc-f-01.jpg?v=09488e70b7",
       "model": "./model-library/models/agc-f-01.bin.gz?v=c4e8c9fbcc",
-      "city": "./?site=agc-f-01",
+      "city": "./?site=agc-f-01&view=city",
       "references": [
         {
           "image": "./design-images/high-court-published-design.jpg",
@@ -114,7 +114,7 @@
       "category": "Technology",
       "thumbnail": "./model-library/thumbnails/quantum-centre.jpg?v=8b78ade864",
       "model": "./model-library/models/quantum-centre.bin.gz?v=e034ae3ddf",
-      "city": "./?site=quantum-centre",
+      "city": "./?site=quantum-centre&view=city",
       "references": [
         {
           "image": "./model-library/references/quantum-centre.webp",
@@ -149,7 +149,7 @@
       "category": "Government & civic",
       "thumbnail": "./model-library/thumbnails/central-offices-c8-c9.jpg?v=22473df4c8",
       "model": "./model-library/models/central-offices-c8-c9.bin.gz?v=bc665bdfde",
-      "city": "./?site=central-offices-c8-c9",
+      "city": "./?site=central-offices-c8-c9&view=city",
       "references": [
         {
           "image": "./model-library/references/central-offices-c8-c9.webp",
@@ -177,7 +177,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/central-residential-gpra.jpg?v=23a95320b9",
       "model": "./model-library/models/central-residential-gpra.bin.gz?v=d08e23e9c7",
-      "city": "./?site=central-residential-gpra",
+      "city": "./?site=central-residential-gpra&view=city",
       "references": [
         {
           "image": "./model-library/references/central-residential-gpra.webp",
@@ -201,7 +201,7 @@
       "category": "Culture",
       "thumbnail": "./model-library/thumbnails/ttd-venkatapalem.jpg?v=78d69c15b7",
       "model": "./model-library/models/ttd-venkatapalem.bin.gz?v=d085dc2a62",
-      "city": "./?site=ttd-venkatapalem",
+      "city": "./?site=ttd-venkatapalem&view=city",
       "references": [],
       "sources": [
         {
@@ -220,7 +220,7 @@
       "category": "Culture",
       "thumbnail": "./model-library/thumbnails/apiic-convention.jpg?v=82d81a1368",
       "model": "./model-library/models/apiic-convention.bin.gz?v=f78e8c33cb",
-      "city": "./?site=apiic-convention",
+      "city": null,
       "references": [
         {
           "image": "./model-library/references/apiic-convention.png",
@@ -243,7 +243,7 @@
       "category": "Culture",
       "thumbnail": "./model-library/thumbnails/sanghamam.jpg?v=924a755b88",
       "model": "./model-library/models/sanghamam.bin.gz?v=92db5c5a9c",
-      "city": "./?site=sanghamam",
+      "city": null,
       "references": [],
       "sources": [
         {
@@ -262,7 +262,7 @@
       "category": "Education",
       "thumbnail": "./model-library/thumbnails/aditya-biser.jpg?v=bf6568e3db",
       "model": "./model-library/models/aditya-biser.bin.gz?v=57fc462caa",
-      "city": "./?site=aditya-biser",
+      "city": "./?site=aditya-biser&view=city",
       "references": [],
       "sources": [
         {
@@ -281,7 +281,7 @@
       "category": "Education",
       "thumbnail": "./model-library/thumbnails/basilwoods.jpg?v=4cdf16526b",
       "model": "./model-library/models/basilwoods.bin.gz?v=c79b6ee98f",
-      "city": "./?site=basilwoods",
+      "city": "./?site=basilwoods&view=city",
       "references": [],
       "sources": [
         {
@@ -296,7 +296,7 @@
       "category": "Education",
       "thumbnail": "./model-library/thumbnails/bedford.jpg?v=1e814631dd",
       "model": "./model-library/models/bedford.bin.gz?v=1c5c2c58ad",
-      "city": "./?site=bedford",
+      "city": null,
       "references": [],
       "sources": [
         {
@@ -315,7 +315,7 @@
       "category": "Education",
       "thumbnail": "./model-library/thumbnails/bits-amaravati.jpg?v=a078ff4611",
       "model": "./model-library/models/bits-amaravati.bin.gz?v=1c24198b72",
-      "city": "./?site=bits-amaravati",
+      "city": "./?site=bits-amaravati&view=city",
       "references": [],
       "sources": [
         {
@@ -330,7 +330,7 @@
       "category": "Education",
       "thumbnail": "./model-library/thumbnails/nielit.jpg?v=f3350955f3",
       "model": "./model-library/models/nielit.bin.gz?v=7ee29fbed7",
-      "city": "./?site=nielit",
+      "city": null,
       "references": [],
       "sources": [
         {
@@ -345,7 +345,7 @@
       "category": "Education",
       "thumbnail": "./model-library/thumbnails/xlri.jpg?v=32aad0b137",
       "model": "./model-library/models/xlri.bin.gz?v=f489df31b7",
-      "city": "./?site=xlri",
+      "city": "./?site=xlri&view=city",
       "references": [],
       "sources": [
         {
@@ -360,7 +360,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-ap-grameena.jpg?v=ef9e7767a9",
       "model": "./model-library/models/financial-ap-grameena.bin.gz?v=73746924f4",
-      "city": "./?site=financial-ap-grameena",
+      "city": "./?site=financial-ap-grameena&view=city",
       "references": [],
       "sources": [
         {
@@ -383,7 +383,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-apcob.jpg?v=324736282a",
       "model": "./model-library/models/financial-apcob.bin.gz?v=14538f461d",
-      "city": "./?site=financial-apcob",
+      "city": "./?site=financial-apcob&view=city",
       "references": [],
       "sources": [
         {
@@ -406,7 +406,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-bank-of-baroda.jpg?v=2e8d8f1f28",
       "model": "./model-library/models/financial-bank-of-baroda.bin.gz?v=d3d556682f",
-      "city": "./?site=financial-bank-of-baroda",
+      "city": "./?site=financial-bank-of-baroda&view=city",
       "references": [],
       "sources": [
         {
@@ -429,7 +429,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-bank-of-india.jpg?v=2dedaedfc0",
       "model": "./model-library/models/financial-bank-of-india.bin.gz?v=102d15ec2c",
-      "city": "./?site=financial-bank-of-india",
+      "city": "./?site=financial-bank-of-india&view=city",
       "references": [],
       "sources": [
         {
@@ -452,7 +452,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-canara.jpg?v=2d2c2f7849",
       "model": "./model-library/models/financial-canara.bin.gz?v=b7b5099a1a",
-      "city": "./?site=financial-canara",
+      "city": "./?site=financial-canara&view=city",
       "references": [],
       "sources": [
         {
@@ -475,7 +475,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-central-bank.jpg?v=06e5f4250b",
       "model": "./model-library/models/financial-central-bank.bin.gz?v=0ecdc1f9ab",
-      "city": "./?site=financial-central-bank",
+      "city": "./?site=financial-central-bank&view=city",
       "references": [],
       "sources": [
         {
@@ -498,7 +498,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-idbi.jpg?v=ba4015ae38",
       "model": "./model-library/models/financial-idbi.bin.gz?v=8054883770",
-      "city": "./?site=financial-idbi",
+      "city": "./?site=financial-idbi&view=city",
       "references": [],
       "sources": [
         {
@@ -521,7 +521,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-indian-bank.jpg?v=e3a987c78e",
       "model": "./model-library/models/financial-indian-bank.bin.gz?v=32e3a6b006",
-      "city": "./?site=financial-indian-bank",
+      "city": null,
       "references": [],
       "sources": [
         {
@@ -544,7 +544,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-iob.jpg?v=d7050f2b63",
       "model": "./model-library/models/financial-iob.bin.gz?v=c0c482282f",
-      "city": "./?site=financial-iob",
+      "city": "./?site=financial-iob&view=city",
       "references": [],
       "sources": [
         {
@@ -567,7 +567,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/kvb.jpg?v=a01ad32f9b",
       "model": "./model-library/models/kvb.bin.gz?v=5ca711d44f",
-      "city": "./?site=kvb",
+      "city": null,
       "references": [],
       "sources": [
         {
@@ -586,7 +586,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-lic.jpg?v=d8b8af15c1",
       "model": "./model-library/models/financial-lic.bin.gz?v=e2806bca00",
-      "city": "./?site=financial-lic",
+      "city": "./?site=financial-lic&view=city",
       "references": [],
       "sources": [
         {
@@ -609,7 +609,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-nabard.jpg?v=955f018d0c",
       "model": "./model-library/models/financial-nabard.bin.gz?v=a3d7d3a259",
-      "city": "./?site=financial-nabard",
+      "city": "./?site=financial-nabard&view=city",
       "references": [],
       "sources": [
         {
@@ -632,7 +632,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-new-india-assurance.jpg?v=959ff1cb46",
       "model": "./model-library/models/financial-new-india-assurance.bin.gz?v=f4963dbabd",
-      "city": "./?site=financial-new-india-assurance",
+      "city": "./?site=financial-new-india-assurance&view=city",
       "references": [],
       "sources": [
         {
@@ -655,7 +655,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-pnb.jpg?v=ac8cd2d037",
       "model": "./model-library/models/financial-pnb.bin.gz?v=6ab876f8c7",
-      "city": "./?site=financial-pnb",
+      "city": "./?site=financial-pnb&view=city",
       "references": [],
       "sources": [
         {
@@ -682,7 +682,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/rbi-office.jpg?v=06aab0c9ce",
       "model": "./model-library/models/rbi-office.bin.gz?v=3ceeabd7d5",
-      "city": "./?site=rbi-office",
+      "city": "./?site=rbi-office&view=city",
       "references": [],
       "sources": [
         {
@@ -701,7 +701,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-sbi.jpg?v=78ead94f41",
       "model": "./model-library/models/financial-sbi.bin.gz?v=9b2fe26fd6",
-      "city": "./?site=financial-sbi",
+      "city": "./?site=financial-sbi&view=city",
       "references": [],
       "sources": [
         {
@@ -724,7 +724,7 @@
       "category": "Finance",
       "thumbnail": "./model-library/thumbnails/financial-union-bank.jpg?v=a4818e65bc",
       "model": "./model-library/models/financial-union-bank.bin.gz?v=31a214654a",
-      "city": "./?site=financial-union-bank",
+      "city": "./?site=financial-union-bank&view=city",
       "references": [],
       "sources": [
         {
@@ -747,7 +747,7 @@
       "category": "Health",
       "thumbnail": "./model-library/thumbnails/basavatarakam.jpg?v=7ff415a979",
       "model": "./model-library/models/basavatarakam.bin.gz?v=eb995cb3de",
-      "city": "./?site=basavatarakam",
+      "city": "./?site=basavatarakam&view=city",
       "references": [],
       "sources": [
         {
@@ -766,7 +766,7 @@
       "category": "Health",
       "thumbnail": "./model-library/thumbnails/kims.jpg?v=a6700b2fbd",
       "model": "./model-library/models/kims.bin.gz?v=f3ae11d405",
-      "city": "./?site=kims",
+      "city": "./?site=kims&view=city",
       "references": [],
       "sources": [
         {
@@ -781,7 +781,7 @@
       "category": "Health",
       "thumbnail": "./model-library/thumbnails/lvpei.jpg?v=3354c1070e",
       "model": "./model-library/models/lvpei.bin.gz?v=057334034b",
-      "city": "./?site=lvpei",
+      "city": "./?site=lvpei&view=city",
       "references": [],
       "sources": [
         {
@@ -800,7 +800,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-d-05c.jpg?v=0953b0a423",
       "model": "./model-library/models/agc-d-05c.bin.gz?v=027db3e87a",
-      "city": "./?site=agc-d-05c",
+      "city": "./?site=agc-d-05c&view=city",
       "references": [],
       "sources": [
         {
@@ -819,7 +819,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-h-17a.jpg?v=fe61e23e88",
       "model": "./model-library/models/agc-h-17a.bin.gz?v=e9dff5c699",
-      "city": "./?site=agc-h-17a",
+      "city": "./?site=agc-h-17a&view=city",
       "references": [],
       "sources": [
         {
@@ -838,7 +838,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-h-22c.jpg?v=42eb16184c",
       "model": "./model-library/models/agc-h-22c.bin.gz?v=3a74ee0724",
-      "city": "./?site=agc-h-22c",
+      "city": "./?site=agc-h-22c&view=city",
       "references": [],
       "sources": [
         {
@@ -857,7 +857,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/governor-complex.jpg?v=e9395ae918",
       "model": "./model-library/models/governor-complex.bin.gz?v=e2e50b6eca",
-      "city": "./?site=governor-complex",
+      "city": "./?site=governor-complex&view=city",
       "references": [],
       "sources": [
         {
@@ -876,7 +876,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-h-03b.jpg?v=948ab1696e",
       "model": "./model-library/models/agc-h-03b.bin.gz?v=9fef3f8d42",
-      "city": "./?site=agc-h-03b",
+      "city": "./?site=agc-h-03b&view=city",
       "references": [],
       "sources": [
         {
@@ -895,7 +895,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/happynest.jpg?v=0bd45e40bc",
       "model": "./model-library/models/happynest.bin.gz?v=9a0742030d",
-      "city": "./?site=happynest",
+      "city": "./?site=happynest&view=city",
       "references": [],
       "sources": [
         {
@@ -914,7 +914,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-f-11.jpg?v=1c9aaa79cd",
       "model": "./model-library/models/agc-f-11.bin.gz?v=c242143011",
-      "city": "./?site=agc-f-11",
+      "city": "./?site=agc-f-11&view=city",
       "references": [],
       "sources": [
         {
@@ -933,7 +933,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-d-11b.jpg?v=3e996ccd68",
       "model": "./model-library/models/agc-d-11b.bin.gz?v=fee5bc0548",
-      "city": "./?site=agc-d-11b",
+      "city": "./?site=agc-d-11b&view=city",
       "references": [],
       "sources": [
         {
@@ -952,7 +952,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-d-16b.jpg?v=097d0d4b8e",
       "model": "./model-library/models/agc-d-16b.bin.gz?v=5545437aa8",
-      "city": "./?site=agc-d-16b",
+      "city": "./?site=agc-d-16b&view=city",
       "references": [],
       "sources": [
         {
@@ -971,7 +971,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-g-04a.jpg?v=14a355cc20",
       "model": "./model-library/models/agc-g-04a.bin.gz?v=74b359c522",
-      "city": "./?site=agc-g-04a",
+      "city": "./?site=agc-g-04a&view=city",
       "references": [],
       "sources": [
         {
@@ -990,7 +990,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-g-05c.jpg?v=5077d3c7e4",
       "model": "./model-library/models/agc-g-05c.bin.gz?v=2a4d0ba5d6",
-      "city": "./?site=agc-g-05c",
+      "city": "./?site=agc-g-05c&view=city",
       "references": [],
       "sources": [
         {
@@ -1009,7 +1009,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-g-07a.jpg?v=3b8d76087f",
       "model": "./model-library/models/agc-g-07a.bin.gz?v=9443c8b9a9",
-      "city": "./?site=agc-g-07a",
+      "city": "./?site=agc-g-07a&view=city",
       "references": [],
       "sources": [
         {
@@ -1028,7 +1028,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-g-08a.jpg?v=8e392dc108",
       "model": "./model-library/models/agc-g-08a.bin.gz?v=825862f354",
-      "city": "./?site=agc-g-08a",
+      "city": "./?site=agc-g-08a&view=city",
       "references": [],
       "sources": [
         {
@@ -1047,7 +1047,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-g-09c.jpg?v=be5f9489b5",
       "model": "./model-library/models/agc-g-09c.bin.gz?v=1b8803ff2e",
-      "city": "./?site=agc-g-09c",
+      "city": "./?site=agc-g-09c&view=city",
       "references": [],
       "sources": [
         {
@@ -1066,7 +1066,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-g-10b.jpg?v=5b09fe318a",
       "model": "./model-library/models/agc-g-10b.bin.gz?v=591c492242",
-      "city": "./?site=agc-g-10b",
+      "city": "./?site=agc-g-10b&view=city",
       "references": [],
       "sources": [
         {
@@ -1085,7 +1085,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/agc-d-08.jpg?v=dc05b180bf",
       "model": "./model-library/models/agc-d-08.bin.gz?v=87dfb40648",
-      "city": "./?site=agc-d-08",
+      "city": "./?site=agc-d-08&view=city",
       "references": [],
       "sources": [
         {
@@ -1104,7 +1104,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/rbi-residential.jpg?v=e04cb4a884",
       "model": "./model-library/models/rbi-residential.bin.gz?v=5d96aa6762",
-      "city": "./?site=rbi-residential",
+      "city": null,
       "references": [],
       "sources": [
         {
@@ -1123,7 +1123,7 @@
       "category": "Homes",
       "thumbnail": "./model-library/thumbnails/sbi-housing.jpg?v=9fbe8df824",
       "model": "./model-library/models/sbi-housing.bin.gz?v=258e8a2de0",
-      "city": "./?site=sbi-housing",
+      "city": null,
       "references": [],
       "sources": [
         {
@@ -1138,7 +1138,7 @@
       "category": "Hospitality",
       "thumbnail": "./model-library/thumbnails/courtyard.jpg?v=a38c358ae2",
       "model": "./model-library/models/courtyard.bin.gz?v=11900cd7e0",
-      "city": "./?site=courtyard",
+      "city": null,
       "references": [],
       "sources": [
         {
@@ -1153,7 +1153,7 @@
       "category": "Hospitality",
       "thumbnail": "./model-library/thumbnails/crowne-plaza.jpg?v=5c457a8f03",
       "model": "./model-library/models/crowne-plaza.bin.gz?v=a7b4fba81f",
-      "city": "./?site=crowne-plaza",
+      "city": "./?site=crowne-plaza&view=city",
       "references": [],
       "sources": [
         {
@@ -1168,7 +1168,7 @@
       "category": "Hospitality",
       "thumbnail": "./model-library/thumbnails/doubletree.jpg?v=74b9c21b87",
       "model": "./model-library/models/doubletree.bin.gz?v=053300c75b",
-      "city": "./?site=doubletree",
+      "city": "./?site=doubletree&view=city",
       "references": [
         {
           "image": "./model-library/references/doubletree.webp",
@@ -1200,7 +1200,7 @@
       "category": "Infrastructure",
       "thumbnail": "./model-library/thumbnails/rail-conventional.jpg?v=a932ee2c68",
       "model": "./model-library/models/rail-conventional.bin.gz?v=f746957a88",
-      "city": "./?site=rail-conventional",
+      "city": null,
       "references": [],
       "sources": [
         {
@@ -1215,7 +1215,7 @@
       "category": "Infrastructure",
       "thumbnail": "./model-library/thumbnails/energy.jpg?v=b282519cac",
       "model": "./model-library/models/energy.bin.gz?v=7717f6fc70",
-      "city": "./?site=energy",
+      "city": null,
       "references": [],
       "sources": [
         {
@@ -1234,7 +1234,7 @@
       "category": "Infrastructure",
       "thumbnail": "./model-library/thumbnails/transport.jpg?v=e427d6166f",
       "model": "./model-library/models/transport.bin.gz?v=54866b22b9",
-      "city": "./?site=transport",
+      "city": null,
       "references": [],
       "sources": [
         {
@@ -1253,7 +1253,7 @@
       "category": "Technology",
       "thumbnail": "./model-library/thumbnails/quantum-t1.jpg?v=494ac33751",
       "model": "./model-library/models/quantum-t1.bin.gz?v=41d044c830",
-      "city": "./?site=quantum-t1",
+      "city": "./?site=quantum-t1&view=city",
       "references": [],
       "sources": [
         {
@@ -1272,7 +1272,7 @@
       "category": "Technology",
       "thumbnail": "./model-library/thumbnails/quantum-t2.jpg?v=bf7d6675a1",
       "model": "./model-library/models/quantum-t2.bin.gz?v=4e3c8e0ab1",
-      "city": "./?site=quantum-t2",
+      "city": "./?site=quantum-t2&view=city",
       "references": [],
       "sources": [
         {
