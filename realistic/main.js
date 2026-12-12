@@ -11,7 +11,7 @@ import {installJoyride} from './joyride.js?v=a767dfd2f9';
 import {getRenderProfile,renderPixelRatio} from './profile.js?v=e1536e9f2a';
 import {unpackTerrain} from './packed-terrain.js?v=2825cf706a';
 import {installWalkPlacement} from './walk-placement.js?v=932849b0a1';
-import {installCityGuide} from './city-guide.js?v=51946395df';
+import {installCityGuide} from './city-guide.js?v=d51c74b10e';
 import {installPhoneCanopies,preparePhoneCanopies} from './phone-canopies.js?v=c58ef47a16';
 import {installMobileTrees} from './mobile-trees.js?v=f53a11c405';
 import {placeType,placeDescription,statusLabel} from '../place-copy.js?v=9a0db0902c';
@@ -112,7 +112,7 @@ async function main(){
 
  for(const site of data.sites.filter(s=>s.status==='operational'))groups.push({site,group:{position:new T.Vector3(site.world[0],city.ground(...site.world)||0,site.world[1])},height:35,radius:180,entrance:[site.world[0],site.bounds[1]-10],design:'Existing campus buildings from the recorded regional map; individual facades generalized.',existing:true});
 
- let navigation=null,mobilePanels=null,skyLife=null;
+ let navigation=null,mobilePanels=null,skyLife=null,cityGuide=null;
  let selected=architecture.models.find(r=>r.canopy),mode='orbit',quality='balanced',time=0,day=14,drag=null,yaw=0,pitch=0,last=performance.now(),lastStats=0,frameCount=0,cutaway=false,gallery=false,trafficEnabled=true,treesEnabled=true,labelsEnabled=true,skyEnabled=true,tween=null,dirtyShadows=true;
 
  const keys=new Set(),sunFocus=new T.Vector3(Infinity,0,Infinity);
@@ -174,9 +174,9 @@ async function main(){
 
  $('#light-preset').onchange=e=>{day=Number(e.target.value);$('#time').value=day;lighting();};$('#time').value=day;$('#time').oninput=e=>{day=Number(e.target.value);lighting()};lighting();
 
- const pinRecords=[];for(const r of activeModels){const el=document.createElement('div');el.className='map-pin';el.textContent=r.site.name;$('#labels').append(el);pinRecords.push({r,el})}
+ const pinRecords=[];for(const r of activeModels){const el=document.createElement('button');el.type='button';el.className='map-pin';el.textContent=r.site.name;el.title=r.site.name;el.dataset.site=r.site.id;el.onclick=()=>details(r);$('#labels').append(el);pinRecords.push({r,el})}
 
- for(const d of data.districts){const el=document.createElement('div');el.className='map-pin district-pin';el.textContent=d.name;el.style.borderColor=d.color;$('#labels').append(el);pinRecords.push({r:{site:{name:d.name},group:{position:new T.Vector3(d.e,city.ground(d.e,d.s)||0,d.s)},height:0,district:true},el});}
+ for(const d of data.districts){const el=document.createElement('button');el.type='button';el.className='map-pin district-pin';el.textContent=d.name;el.title=d.name;el.dataset.district=d.id;el.onclick=()=>cityGuide?.openDistrict(d.id);el.style.borderColor=d.color;$('#labels').append(el);pinRecords.push({r:{site:{name:d.name},group:{position:new T.Vector3(d.e,city.ground(d.e,d.s)||0,d.s)},height:0,district:true},el});}
  const v=new T.Vector3();function labels(){const occupied=[];for(const{r,el}of [...pinRecords].sort((a,b)=>Number(b.r===selected)-Number(a.r===selected)||camera.position.distanceTo(a.r.group.position)-camera.position.distanceTo(b.r.group.position))){el.hidden=true;if(!labelsEnabled||mode!=='orbit'||gallery||(profile.mobile&&occupied.length>=3))continue;const p=r.group.position,dist=camera.position.distanceTo(p);if(r.district&&(camera.position.y-p.y<350||dist<800))continue;if(dist>(r.district?14000:5000)||dist<90)continue;v.copy(p).add(new T.Vector3(0,r.height+8,0)).project(camera);const x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight,w=Math.min(210,r.site.name.length*6+18);if(v.z>1||v.z<0||x<w/2||x>innerWidth-w/2||y<100||y>innerHeight-150||occupied.some(q=>Math.abs(x-q.x)<(w+q.w)/2+8&&Math.abs(y-q.y)<30))continue;occupied.push({x,y,w});el.hidden=false;el.style.left=x+'px';el.style.top=y+'px';el.style.opacity=dist>3000?.6:1;}}
 
  const canvas=renderer.domElement;let lastPointer=[0,0];canvas.addEventListener('pointerdown',e=>{navigation?.stop(false);if(document.body.classList.contains('panel-open'))showPanel();if(mode==='orbit'||placement.active)return;drag=[e.clientX,e.clientY];lastPointer=drag;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(mode==='orbit'||placement.active)return;if(document.pointerLockElement===canvas){yaw-=e.movementX*.002;pitch=T.MathUtils.clamp(pitch-e.movementY*.002,-1.4,1.4)}else if(drag){yaw-=(e.clientX-drag[0])*.004;pitch=T.MathUtils.clamp(pitch-(e.clientY-drag[1])*.004,-1.4,1.4);drag=[e.clientX,e.clientY]}});canvas.addEventListener('pointerup',e=>{if(!placement.active&&mode!=='orbit'&&Math.hypot(e.clientX-lastPointer[0],e.clientY-lastPointer[1])<3&&e.pointerType==='mouse'&&!profile.mobile)canvas.requestPointerLock?.();drag=null});canvas.addEventListener('pointercancel',()=>drag=null);
@@ -211,7 +211,7 @@ async function main(){
 
  navigation=installNavigation({scene,camera,controls,city,groups,showPanel,districts:data.districts,focusPlace:record=>focus(record,true),prepare(){setMode('orbit');showGallery(false);},loadJSON:json,loadGzip:unzip,mapData:urbanData,carriageways:()=>unzip('./data/road-details.json.gz').then(data=>data.surfaces)});$('#route-to-project').onclick=()=>navigation.openTo(selected);
  installFeedback({showPanel,getContext:()=>({url:location.href,view:[camera.position.x,camera.position.y,camera.position.z].map(n=>Math.round(n)),mobile:profile.mobile}),stop:()=>navigation.stop(false)});
- installCityGuide({districtViews:urbanData.layout.districtViews,initialDistrict:query.get('district'),themeVenues,details,data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
+ cityGuide=installCityGuide({districtViews:urbanData.layout.districtViews,initialDistrict:query.get('district'),themeVenues,details,data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
  mobilePanels=installMobilePanels(panelIds);phase('controls-and-ui');const roadDetails=buildRoadDetails(scene,city,m,roadDefinitions,{...profile,preparedGeometry:await unpackRoadGeometry(roadGeometryBytes)});phase('road-geometry');
  const initialFocus=viewBounds();urban.update(camera);existing.update({position:initialFocus},performance.now());roadDetails.update(camera,day,initialFocus);landscape.update(camera,time,false,quality);botanical.update(camera,time,quality);street.update(time,camera);atmosphere.update(camera,day);skyLife?.update(0,camera,day);
  for(const record of architecture.models)if(!record.unlocated)record.group.visible=!gallery&&Math.hypot(camera.position.x-record.group.position.x,camera.position.z-record.group.position.z)<16000;

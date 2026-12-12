@@ -1,5 +1,5 @@
 export function installCityGuide({initialDistrict,themeVenues,details,data,groups,camera,controls,city,showPanel,focus,setMode,districtViews={}}){
- const $=s=>document.querySelector(s),content=$('#guide-content');
+ const $=s=>document.querySelector(s),content=$('#guide-content'),districtButtons=new Map();
  const themes={
   'government-city':['Government City','Public administration','Assembly, Secretariat and state administration.'],
   'justice-city':['Justice City','Law & public institutions','Courts, legal education and support services.'],
@@ -17,6 +17,7 @@ export function installCityGuide({initialDistrict,themeVenues,details,data,group
   const card=document.createElement('article');card.className='district-card';card.style.setProperty('--district-color',d.color);
   const button=document.createElement('button');button.className='district-view';const title=document.createElement('strong'),type=document.createElement('small');title.textContent=info[0];type.textContent=info[1];button.append(title);
   button.onclick=()=>{showPanel();setMode('orbit');const venues=themeVenues.byDistrict(d.id),view=districtViews[d.id],cx=view?.x??(venues.length?venues.reduce((n,r)=>n+r.group.position.x,0)/venues.length:d.e),cz=view?.z??(venues.length?venues.reduce((n,r)=>n+r.group.position.z,0)/venues.length:d.s),extent=venues.length?Math.max(...venues.map(r=>Math.hypot(r.group.position.x-cx,r.group.position.z-cz)+(r.radius||100))):1200,range=view?.range||Math.max(1000,extent*1.65),y=city.ground(cx,cz)||0;camera.position.set(cx+range*(view?.offsetX??.85),y+range*(view?.elevation??.85),cz+range*(view?.offsetZ??1));controls.target.set(cx,y,cz);controls.update();const u=new URL(location.href);u.searchParams.set('district',d.id);u.searchParams.delete('site');u.searchParams.delete('view');history.replaceState(null,'',u);};
+  districtButtons.set(d.id,button);
   const p=document.createElement('p');p.textContent=info[2];card.append(button,p);
   const destinations=document.createElement('div');destinations.className='guide-destinations';const nearby=[...themeVenues.byDistrict(d.id),...(d.id==='knowledge-city'?groups.filter(r=>/vit-|srm-|amrita|nid-ap|bits|quantum/.test(r.site.id)):[])];for(const r of nearby){const b=document.createElement('button');b.textContent=r.site.name;b.onclick=()=>details(r);destinations.append(b);}card.append(destinations);
   content.append(card);
@@ -28,5 +29,7 @@ export function installCityGuide({initialDistrict,themeVenues,details,data,group
   link('City master plans · APCRDA','https://crda.ap.gov.in/APCRDAV2/Views/AmaravatiMasterPlans.aspx'));
  content.append(documents);
  $('#open-guide').onclick=()=>{showPanel($('#city-guide').hidden?'city-guide':null);$('#open-guide').setAttribute('aria-expanded',String(!$('#city-guide').hidden));};$('#close-guide').onclick=()=>showPanel();
+ const openDistrict=id=>districtButtons.get(id)?.click();
  const initial=initialDistrict;if(initial){const index=data.districts.findIndex(d=>d.id===initial);if(index>=0)content.querySelectorAll('.district-view')[index]?.click();}
+ return {openDistrict};
 }
