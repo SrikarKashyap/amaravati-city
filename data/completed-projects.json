@@ -1,11 +1,11 @@
 {
-  "checkedDate": "2026-12-01",
+  "checkedDate": "2026-12-12",
   "additionalProjects": [
     {
       "id": "central-offices-c8-c9",
       "name": "Central Government General Pool Office Accommodation",
       "status": "approved-preconstruction",
-      "modelKind": "office-campus",
+      "modelKind": "central-offices-reference",
       "coordinates": [
         80.48561741185634,
         16.552747214542784
@@ -13,10 +13,11 @@
       "coordinateOrder": "longitude,latitude",
       "locationNote": "Rayapudi CPWD parcels end8/9, each2.764862ac, combined5.529724ac precisely matches PIB5.53ac C8/C9 programme. Strong official parcel-programme association; completed footprints not surveyed.",
       "scope": "Two blocks on C-9 and C-8; G+13 and G+10, including services and three parking levels. Approved June 10 2026; June release states pre-bid/tender preparation.",
-      "designCertainty": "Building/programme confirmed; facade not verified",
+      "designCertainty": "Official PIB facade render; internal arrangements and dimensions interpreted.",
       "sources": [
         "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271054&lang=1&reg=3",
-        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "https://static.pib.gov.in/WriteReadData/userfiles/image/CentralGovernmentGeneralPoolOfficePic1C4JQ.jpg"
       ],
       "blocks": [
         {
@@ -180,13 +181,25 @@
         -12901.302131556688,
         -4530.94559480664
       ],
-      "modelStatus": "Completed design study; unpublished elevations interpreted"
+      "modelStatus": "Completed design study; unpublished elevations interpreted",
+      "modelLayout": {
+        "width": 120,
+        "depth": 200
+      },
+      "modelFit": {
+        "width": 122.51160920507391,
+        "depth": 174.20172105991787,
+        "offset": [
+          -13.425745401646054,
+          -8.309359777210375
+        ]
+      }
     },
     {
       "id": "central-residential-gpra",
       "name": "Central Government GPRA campus",
       "status": "approved-preconstruction",
-      "modelKind": "residential-campus",
+      "modelKind": "gpra-reference",
       "coordinates": [
         80.4985555420454,
         16.483729219198636
@@ -194,7 +207,7 @@
       "coordinateOrder": "longitude,latitude",
       "locationNote": "Current GIS CPWD Inavolu17.000854ac parcel matches PIB17acre GPRA programme; completed11tower placements inside parcel schematic.",
       "scope": "11 towers, 1504 residences, basement parking, community amenities; official approval June 10 2026. No certified tower heights in release.",
-      "designCertainty": "Building/programme confirmed; facade not verified",
+      "designCertainty": "Official PIB programme and facade reference; individual tower layout and heights interpreted.",
       "sources": [
         "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271055&lang=1&reg=48",
         "https://gis.apcrda.org/server/rest/services/Development/LandAllocation/MapServer/0",
@@ -431,7 +444,21 @@
         -11429.282182114699,
         3231.5603842421806
       ],
-      "modelStatus": "Completed design study; unpublished elevations interpreted"
+      "modelStatus": "Completed design study; unpublished elevations interpreted",
+      "modelLayout": {
+        "width": 220,
+        "depth": 330
+      },
+      "modelFit": {
+        "width": 217.76528858730907,
+        "depth": 217.76528858730907,
+        "angle": -0.00248,
+        "offset": [
+          27.396750849306045,
+          88.86208425737777
+        ],
+        "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
+      }
     },
     {
       "id": "rbi-office",
@@ -941,7 +968,7 @@
       "id": "bits-amaravati",
       "name": "BITS Pilani Amaravati AI+ campus",
       "status": "land-agreement",
-      "modelKind": "education-campus",
+      "modelKind": "university-bits",
       "coordinates": [
         80.54545786629885,
         16.52471889254093
@@ -2040,7 +2067,21 @@
           "width": 68,
           "depth": 40
         }
-      ]
+      ],
+      "modelLayout": {
+        "width": 340,
+        "depth": 380
+      },
+      "modelFit": {
+        "width": 286.4663493372919,
+        "depth": 400.21034098592247,
+        "angle": -0.69635,
+        "offset": [
+          72.09416385542772,
+          178.23734069109878
+        ],
+        "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
+      }
     },
     {
       "id": "financial-ap-grameena",
@@ -5004,6 +5045,2438 @@
           "depth": 24.6884
         }
       ]
+    },
+    {
+      "id": "sanghamam",
+      "name": "Amaravati Sanghamam",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "sanghamam-campus",
+      "projectFamily": "Culture",
+      "category": "Culture",
+      "district": "media-city",
+      "description": "A cultural campus bringing the State Library, archives, auditorium, governance institute and public plaza together.",
+      "coordinates": null,
+      "world": null,
+      "bounds": null,
+      "polygons": [],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "APCRDA records a 7 December LOA to KPC. Sakhamuru site opposite NID; library, archives, auditorium, GIGG facilities, amphitheatre and plaza. Estimated project cost Rs597.75 crore.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://in.linkedin.com/company/amaravatithepeoplescapital",
+        "https://app.atlenza.com/tender/construction-of-amaravati-sanghamam-ap-state-public-library-auditorium-35b86593dbfd4e55ac909f79abec662a"
+      ],
+      "sourceDate": "2026-12-07",
+      "modelLayout": {
+        "width": 300,
+        "depth": 320
+      },
+      "auditId": "sanghamam"
+    },
+    {
+      "id": "lvpei",
+      "name": "LVPEI — Sudha & Venkat Jasti Campus",
+      "status": "construction",
+      "kind": "documented-project",
+      "modelKind": "hospital-eye",
+      "projectFamily": "Health",
+      "category": "Health",
+      "district": "health-city",
+      "description": "Eye care, research and training around shaded courtyards at Abbarajupalem.",
+      "coordinates": [
+        80.46571576449684,
+        16.543501070386263
+      ],
+      "world": [
+        -15079.229858301107,
+        -3592.6683204976407
+      ],
+      "bounds": [
+        -15198.729670118808,
+        -3708.0111093186983,
+        -14977.853983363624,
+        -3460.2700724856863
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -14978.040700557009,
+              -3531.0250731278065
+            ],
+            [
+              -14978.510410895382,
+              -3708.0111093186983
+            ],
+            [
+              -15165.596138639914,
+              -3707.514782135968
+            ],
+            [
+              -15198.729670118808,
+              -3674.2388024536604
+            ],
+            [
+              -15198.346646939448,
+              -3530.4406170312186
+            ],
+            [
+              -15121.327027141344,
+              -3530.645201302281
+            ],
+            [
+              -15121.139839996555,
+              -3460.2700724856863
+            ],
+            [
+              -14977.853983363624,
+              -3460.6499288774353
+            ],
+            [
+              -14978.040700557009,
+              -3531.0250731278065
+            ]
+          ]
+        ]
+      ],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "Institute confirms 23 September groundbreaking at Abbarajupalem. The phased programme targets 800000sqft over ten years; initial services targeted September2027.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://www.lvpei.org/news/cm-chandrababu-naidu-breaks-ground-lvpei-amravati-campus/",
+        "https://www.lvpei.org/wp-content/uploads/2026/09/A-Vision-of-LVPEI-in-Amaravati-.pdf"
+      ],
+      "sourceDate": "2026-09-23",
+      "modelLayout": {
+        "width": 220,
+        "depth": 230
+      },
+      "auditId": "lvpei",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.46666385222593,
+                16.542943414810274,
+                0,
+                null
+              ],
+              [
+                80.46665945129388,
+                16.544544518810554,
+                0,
+                null
+              ],
+              [
+                80.46490655911926,
+                16.54454002878719,
+                0,
+                null
+              ],
+              [
+                80.46459611583346,
+                16.544238997670107,
+                0,
+                null
+              ],
+              [
+                80.46459970455368,
+                16.542938127528778,
+                0,
+                null
+              ],
+              [
+                80.46532133677258,
+                16.542939978300183,
+                0,
+                null
+              ],
+              [
+                80.46532309061497,
+                16.542303329767375,
+                0,
+                null
+              ],
+              [
+                80.46666560166514,
+                16.542306766137845,
+                0,
+                null
+              ],
+              [
+                80.46666385222593,
+                16.542943414810274,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "village": "Abbarajupalem",
+      "locationCertainty": "verified-project-parcel",
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          112789
+        ],
+        "plotCodes": [
+          "5-317-3143-0-A028"
+        ],
+        "checkedDate": "2026-12-12",
+        "meaning": "Project parcel; individual building placement interpreted"
+      },
+      "modelFit": {
+        "width": 173.1363111099601,
+        "depth": 144.80491474651205,
+        "angle": -0.00265,
+        "offset": [
+          -9.184563020255155,
+          -21.0403804060129
+        ],
+        "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
+      }
+    },
+    {
+      "id": "basavatarakam",
+      "name": "Basavatarakam Cancer Hospital",
+      "status": "construction",
+      "kind": "documented-project",
+      "modelKind": "hospital-cancer",
+      "projectFamily": "Health",
+      "category": "Health",
+      "district": "health-city",
+      "description": "A cancer-care campus with clinical departments, research spaces and landscaped patient gardens.",
+      "coordinates": [
+        80.45150078050256,
+        16.50558692928459
+      ],
+      "world": [
+        -16596.391417892046,
+        598.3608368815067
+      ],
+      "bounds": [
+        -16790.226992410833,
+        487.6189619213376,
+        -16403.15037638394,
+        708.7505818838864
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -16772.671382770834,
+              708.7042360555353
+            ],
+            [
+              -16513.399989089296,
+              707.9991051602918
+            ],
+            [
+              -16431.753664253603,
+              707.7777006831661
+            ],
+            [
+              -16403.15037638394,
+              707.7002088901635
+            ],
+            [
+              -16403.747494467312,
+              487.6189619213376
+            ],
+            [
+              -16513.998235302046,
+              487.9178962465258
+            ],
+            [
+              -16773.272281975565,
+              488.6231169196176
+            ],
+            [
+              -16790.226992410833,
+              505.6564316224533
+            ],
+            [
+              -16789.672316035176,
+              708.7505818838864
+            ],
+            [
+              -16772.671382770834,
+              708.7042360555353
+            ]
+          ]
+        ]
+      ],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "Hospital confirms construction launch on 1 May2026. Reporting describes a 21acre site and 500bed first phase, later expanding to1000beds.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://www.linkedin.com/posts/basavatarakam-indo-american-cancer-hospital_nbtrmcf-amaravati-cancercare-activity-7455970340830175232-v8MB",
+        "https://www.deccanchronicle.com/southern-states/andhra-pradesh/construction-begins-for-new-campus-of-basavatarakam-cancer-hospital-in-amaravati-1954031"
+      ],
+      "sourceDate": "2026-05-01",
+      "modelLayout": {
+        "width": 260,
+        "depth": 240
+      },
+      "auditId": "basavatarakam",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.44984913248695,
+                16.504588707833765,
+                0,
+                null
+              ],
+              [
+                80.45227836534488,
+                16.504595086799707,
+                0,
+                null
+              ],
+              [
+                80.45304334728988,
+                16.50459708973509,
+                0,
+                null
+              ],
+              [
+                80.45331134464104,
+                16.504597790764517,
+                0,
+                null
+              ],
+              [
+                80.45330574996726,
+                16.506588755546215,
+                0,
+                null
+              ],
+              [
+                80.45227276010114,
+                16.50658605123714,
+                0,
+                null
+              ],
+              [
+                80.4498435023861,
+                16.506579671459022,
+                0,
+                null
+              ],
+              [
+                80.44968464591103,
+                16.506425579594513,
+                0,
+                null
+              ],
+              [
+                80.44968984292895,
+                16.504588288566275,
+                0,
+                null
+              ],
+              [
+                80.44984913248695,
+                16.504588707833765,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "village": "Ananthavaram,Thulluru",
+      "locationCertainty": "verified-project-parcel",
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          112813
+        ],
+        "plotCodes": [
+          "13-535-2969-0-A040"
+        ],
+        "checkedDate": "2026-12-12",
+        "meaning": "Project parcel; individual building placement interpreted"
+      },
+      "modelFit": {
+        "width": 331.1382093510905,
+        "depth": 203.7773596006711,
+        "angle": -0.00272,
+        "offset": [
+          -0.3196224314524443,
+          -0.17608171657900584
+        ],
+        "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
+      }
+    },
+    {
+      "id": "kims",
+      "name": "KIMS Amaravati Hospital",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "hospital-general",
+      "projectFamily": "Health",
+      "category": "Health",
+      "district": "health-city",
+      "description": "A 500-bed multispeciality hospital planned at Nidamarru.",
+      "coordinates": [
+        80.5050542466386,
+        16.434765421301265
+      ],
+      "world": [
+        -10880.643849184793,
+        8426.970329358215
+      ],
+      "bounds": [
+        -10972.890971872406,
+        8404.819666482981,
+        -10788.396922777918,
+        8449.121051266879
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -10788.396922777918,
+              8448.670607052743
+            ],
+            [
+              -10788.503959753176,
+              8404.819666482981
+            ],
+            [
+              -10799.909615541823,
+              8404.847484753709
+            ],
+            [
+              -10818.289026166543,
+              8404.892324594952
+            ],
+            [
+              -10972.890971872406,
+              8405.27012192293
+            ],
+            [
+              -10972.783660642172,
+              8449.121051266879
+            ],
+            [
+              -10788.396922777918,
+              8448.670607052743
+            ]
+          ]
+        ]
+      ],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "NSE disclosure dated 8 May confirms a 60year lease of two acres from APCRDA for a 500bed hospital.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://nsearchives.nseindia.com/corporate/KIMS_08052026193914_Disclosure_to_SE_Amravati_Land.pdf"
+      ],
+      "sourceDate": "2026-05-08",
+      "modelLayout": {
+        "width": 170,
+        "depth": 38
+      },
+      "auditId": "kims",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.50591855049213,
+                16.434569109760695,
+                0,
+                null
+              ],
+              [
+                80.5059175476135,
+                16.434965807250922,
+                0,
+                null
+              ],
+              [
+                80.50581068278197,
+                16.434965555592964,
+                0,
+                null
+              ],
+              [
+                80.50563847763598,
+                16.434965149949385,
+                0,
+                null
+              ],
+              [
+                80.504189940946,
+                16.434961732206233,
+                0,
+                null
+              ],
+              [
+                80.50419094639425,
+                16.43456503481756,
+                0,
+                null
+              ],
+              [
+                80.50591855049213,
+                16.434569109760695,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "village": "Nidamarru",
+      "locationCertainty": "verified-project-parcel",
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          145243
+        ],
+        "plotCodes": [
+          "26-790-4091-0-A118"
+        ],
+        "checkedDate": "2026-12-12",
+        "meaning": "Project parcel; individual building placement interpreted"
+      },
+      "modelFit": {
+        "width": 169.15335432747918,
+        "depth": 30.248599832678632,
+        "angle": -0.00244,
+        "offset": [
+          -8.25554998300504e-05,
+          1.3698949260287918e-05
+        ],
+        "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
+      }
+    },
+    {
+      "id": "crowne-plaza",
+      "name": "Crowne Plaza Amaravati",
+      "status": "construction",
+      "kind": "documented-project",
+      "modelKind": "hotel-crowne",
+      "projectFamily": "Hospitality",
+      "category": "Hospitality",
+      "district": "tourism-city",
+      "description": "A 200-room hotel at Sakhamuru with meeting spaces, dining and gardens.",
+      "coordinates": [
+        80.47671367062136,
+        16.496701456800174
+      ],
+      "world": [
+        -13905.426186424955,
+        1580.5609653086278
+      ],
+      "bounds": [
+        -13986.567465613583,
+        1530.0342644233294,
+        -13822.928738567365,
+        1630.3376075332326
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -13986.30773415832,
+              1630.3376075332326
+            ],
+            [
+              -13822.928738567365,
+              1629.91423088542
+            ],
+            [
+              -13823.148601864088,
+              1546.9708428365457
+            ],
+            [
+              -13840.186572821971,
+              1530.0342644233294
+            ],
+            [
+              -13986.567465613583,
+              1530.4136704763182
+            ],
+            [
+              -13986.30773415832,
+              1630.3376075332326
+            ]
+          ]
+        ]
+      ],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "APCRDA records construction commencement on 29 March2026 at Shakamuru: four acres and200rooms.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://crda.ap.gov.in/APCRDACOMMUNI/Media/Articlesdocs/CRDAMU1385.pdf"
+      ],
+      "sourceDate": "2026-03-29",
+      "modelLayout": {
+        "width": 130,
+        "depth": 140
+      },
+      "auditId": "crowne-plaza",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.47595585422455,
+                16.496251152455823,
+                0,
+                null
+              ],
+              [
+                80.47748662712915,
+                16.496254982532246,
+                0,
+                null
+              ],
+              [
+                80.47748456712887,
+                16.497005329809692,
+                0,
+                null
+              ],
+              [
+                80.4773249305477,
+                16.497158546549453,
+                0,
+                null
+              ],
+              [
+                80.47595342068117,
+                16.497155114252973,
+                0,
+                null
+              ],
+              [
+                80.47595585422455,
+                16.496251152455823,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "village": "Sakhamuru",
+      "locationCertainty": "verified-project-parcel",
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          112787
+        ],
+        "plotCodes": [
+          "15-582-1268-0-A032"
+        ],
+        "checkedDate": "2026-12-12",
+        "meaning": "Project parcel; individual building placement interpreted"
+      },
+      "modelFit": {
+        "width": 121.48891852828994,
+        "depth": 87.22281330236203,
+        "angle": -0.00259,
+        "offset": [
+          0.6779555776265624,
+          -0.39704304792485345
+        ],
+        "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
+      }
+    },
+    {
+      "id": "doubletree",
+      "name": "DoubleTree by Hilton Amaravati",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "hotel-doubletree",
+      "projectFamily": "Hospitality",
+      "category": "Hospitality",
+      "district": "tourism-city",
+      "description": "A hotel and convention destination with restaurants, guest terraces and retail.",
+      "coordinates": [
+        80.54518954504705,
+        16.519999331184145
+      ],
+      "world": [
+        -6597.013846323342,
+        -994.7860690956381
+      ],
+      "bounds": [
+        -6730.685001620846,
+        -1098.517437636768,
+        -6455.416877964609,
+        -891.0474761434712
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -6455.416877964609,
+              -978.2112841210163
+            ],
+            [
+              -6456.329767259442,
+              -978.6771810155053
+            ],
+            [
+              -6460.132722170993,
+              -980.6180695982764
+            ],
+            [
+              -6464.678746591718,
+              -982.9384009609273
+            ],
+            [
+              -6468.14175988458,
+              -984.7057831067845
+            ],
+            [
+              -6475.268550356676,
+              -988.3432168435347
+            ],
+            [
+              -6478.761504489467,
+              -990.1259183564729
+            ],
+            [
+              -6483.239844189982,
+              -992.4115240670303
+            ],
+            [
+              -6519.337950676276,
+              -1010.8352197267571
+            ],
+            [
+              -6522.603214650376,
+              -1012.5017139837929
+            ],
+            [
+              -6531.297270502221,
+              -1016.9389978682418
+            ],
+            [
+              -6534.111547224073,
+              -1018.3753790986804
+            ],
+            [
+              -6547.297478405782,
+              -1025.1051145417994
+            ],
+            [
+              -6691.139175159388,
+              -1098.517437636768
+            ],
+            [
+              -6693.831731593689,
+              -1097.6468009024147
+            ],
+            [
+              -6730.685001620846,
+              -1025.5673253633902
+            ],
+            [
+              -6723.2780892791725,
+              -1002.7119077828709
+            ],
+            [
+              -6592.855131060649,
+              -936.1483756747463
+            ],
+            [
+              -6575.688253508444,
+              -927.3868687785778
+            ],
+            [
+              -6530.970226789402,
+              -904.5639866789987
+            ],
+            [
+              -6520.767354779765,
+              -899.3566774711657
+            ],
+            [
+              -6518.238265559731,
+              -898.0658424275526
+            ],
+            [
+              -6513.270606073676,
+              -895.5305327856034
+            ],
+            [
+              -6508.130723744346,
+              -892.9072757683216
+            ],
+            [
+              -6504.486886972899,
+              -891.0474761434712
+            ],
+            [
+              -6455.416877964609,
+              -978.2112841210163
+            ]
+          ]
+        ]
+      ],
+      "locationNote": "Official MALAXMI project parcel; exact four-acre hotel portion within the larger parcel is not surveyed here.",
+      "scope": "Malaxmi lists four acres,225keys, an800person banquet venue and retail; March2026 foundation ceremony reported.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://malaxmiprojects.com/hospitality/",
+        "https://malaxmiprojects.com/wp-content/uploads/2019/06/hotel2.jpg",
+        "https://propnewstime.com/latestnewsstories/Mjc0NDg%3D/bhumi-pooja-marks-start-of-doubletree-by-hilton-hotel-and-convention-center-in-amaravati"
+      ],
+      "sourceDate": "2026-03",
+      "modelLayout": {
+        "width": 150,
+        "depth": 150
+      },
+      "auditId": "doubletree",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.5465162321267,
+                16.519849387408367,
+                0,
+                null
+              ],
+              [
+                80.5465076788473,
+                16.51985360214416,
+                0,
+                null
+              ],
+              [
+                80.54647204721476,
+                16.519871160390792,
+                0,
+                null
+              ],
+              [
+                80.54642945342245,
+                16.519892151266156,
+                0,
+                null
+              ],
+              [
+                80.54639700685918,
+                16.51990813988698,
+                0,
+                null
+              ],
+              [
+                80.54633023268352,
+                16.51994104592766,
+                0,
+                null
+              ],
+              [
+                80.54629750559076,
+                16.519957173135122,
+                0,
+                null
+              ],
+              [
+                80.5462555459677,
+                16.519977849864908,
+                0,
+                null
+              ],
+              [
+                80.54591732621603,
+                16.52014451980936,
+                0,
+                null
+              ],
+              [
+                80.54588673245702,
+                16.520159595747998,
+                0,
+                null
+              ],
+              [
+                80.54580527385164,
+                16.520199737632243,
+                0,
+                null
+              ],
+              [
+                80.54577890559949,
+                16.520212731853615,
+                0,
+                null
+              ],
+              [
+                80.54565536054952,
+                16.520273612398604,
+                0,
+                null
+              ],
+              [
+                80.54430764157777,
+                16.52093773690643,
+                0,
+                null
+              ],
+              [
+                80.54428241377894,
+                16.52092986069208,
+                0,
+                null
+              ],
+              [
+                80.54393711855296,
+                16.520277793788342,
+                0,
+                null
+              ],
+              [
+                80.54400651731918,
+                16.520071032275943,
+                0,
+                null
+              ],
+              [
+                80.54522850996185,
+                16.519468865348966,
+                0,
+                null
+              ],
+              [
+                80.54538935432815,
+                16.519389604385548,
+                0,
+                null
+              ],
+              [
+                80.54580833807451,
+                16.519183137205346,
+                0,
+                null
+              ],
+              [
+                80.54590393347198,
+                16.51913602928778,
+                0,
+                null
+              ],
+              [
+                80.54592762967134,
+                16.51912435174984,
+                0,
+                null
+              ],
+              [
+                80.54597417395638,
+                16.51910141607369,
+                0,
+                null
+              ],
+              [
+                80.5460223318764,
+                16.519077684781692,
+                0,
+                null
+              ],
+              [
+                80.54605647265795,
+                16.519060860106237,
+                0,
+                null
+              ],
+              [
+                80.5465162321267,
+                16.519849387408367,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "village": "Mandadam",
+      "locationCertainty": "verified-project-parcel",
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          112765
+        ],
+        "plotCodes": [
+          "11-503-4409-0-A036"
+        ],
+        "checkedDate": "2026-12-12",
+        "meaning": "Project parcel; individual building placement interpreted"
+      },
+      "modelFit": {
+        "width": 218.1118301007229,
+        "depth": 87.24473204028915,
+        "angle": 0.47191,
+        "offset": [
+          0.009087999624171061,
+          0.4161025675464316
+        ],
+        "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
+      }
+    },
+    {
+      "id": "courtyard",
+      "name": "Courtyard by Marriott Amaravati",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "hotel-courtyard",
+      "projectFamily": "Hospitality",
+      "category": "Hospitality",
+      "district": "tourism-city",
+      "description": "Two ten-storey towers at Lingayapalem with hotel rooms, residences and convention facilities.",
+      "coordinates": null,
+      "world": null,
+      "bounds": null,
+      "polygons": [],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "Groundbreaking reported on 8 May2026 at Lingayapalem, opposite APCRDAHQ: two10floor towers,176rooms, luxury residences and banquet facilities.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2026/May/09/marriott-hotel-to-come-up-in-amaravati"
+      ],
+      "sourceDate": "2026-05-08",
+      "modelLayout": {
+        "width": 110,
+        "depth": 130
+      },
+      "auditId": "courtyard"
+    },
+    {
+      "id": "apiic-convention",
+      "name": "Amaravati Convention Centre — APIIC",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "convention-reference",
+      "projectFamily": "Culture",
+      "category": "Culture",
+      "district": "media-city",
+      "description": "An arched entrance and glazed wings frame a venue for conferences, exhibitions and cultural events.",
+      "coordinates": null,
+      "world": null,
+      "bounds": null,
+      "polygons": [],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "November APIIC report cites GO231 of3September2026: Rs50crore, aboutfive acres and1500–2000capacity.",
+      "designCertainty": "Official APIIC architectural concept; final construction design not established.",
+      "sources": [
+        "https://apiic.in/wp-content/uploads/2026/11/Land-Infrastructure-Investment-The-APIIC-Advantage.pdf#page=36"
+      ],
+      "sourceDate": "2026-11",
+      "modelLayout": {
+        "width": 160,
+        "depth": 170
+      },
+      "auditId": "apiic-convention"
+    },
+    {
+      "id": "bedford",
+      "name": "Bedford International School",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "school-bedford",
+      "projectFamily": "Education",
+      "category": "Education",
+      "district": "knowledge-city",
+      "description": "A school campus planned at Thulluru, arranged around learning courtyards and shared outdoor spaces.",
+      "coordinates": null,
+      "world": null,
+      "bounds": null,
+      "polygons": [],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "November groundbreaking reported. The10November gazette confirms eightacre educational rezoning for Hyderabad Educational Academy–Bedford at Thulluru.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://www.thehansindia.com/news/cities/amaravati/bedford-school-to-establish-campus-in-amaravati-1147099",
+        "https://egazette.servantsofknowledge.in/details/in.gazette.andhra_extraordinary.2026-11-10.1065/pdf/"
+      ],
+      "sourceDate": "2026-11-29",
+      "modelLayout": {
+        "width": 190,
+        "depth": 230
+      },
+      "auditId": "bedford"
+    },
+    {
+      "id": "basilwoods",
+      "name": "Basil Woods International School",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "school-basil",
+      "projectFamily": "Education",
+      "category": "Education",
+      "district": "knowledge-city",
+      "description": "Classrooms, activity spaces and a garden courtyard at the Inavolu–Mandadam campus.",
+      "coordinates": [
+        80.50776860688904,
+        16.482208635636844
+      ],
+      "world": [
+        -10590.940882754448,
+        3182.5974167022077
+      ],
+      "bounds": [
+        -10680.076334649859,
+        3137.692925463603,
+        -10498.18049756993,
+        3229.137202047558
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -10679.441908101873,
+              3229.1361966445957
+            ],
+            [
+              -10663.15227238942,
+              3229.0964589123255
+            ],
+            [
+              -10628.247622975878,
+              3229.0113522300617
+            ],
+            [
+              -10525.113380116785,
+              3228.760213941172
+            ],
+            [
+              -10522.166926060368,
+              3225.8014594949873
+            ],
+            [
+              -10504.912727032228,
+              3208.4752544624253
+            ],
+            [
+              -10498.18049756993,
+              3201.714940918288
+            ],
+            [
+              -10498.331257082704,
+              3139.799533340117
+            ],
+            [
+              -10498.336386623494,
+              3137.692925463603
+            ],
+            [
+              -10680.076334649859,
+              3138.135598662667
+            ],
+            [
+              -10680.071187336134,
+              3140.242205998802
+            ],
+            [
+              -10680.007686607156,
+              3166.230957988424
+            ],
+            [
+              -10679.993251838392,
+              3172.138691706533
+            ],
+            [
+              -10679.986062062879,
+              3175.081267112088
+            ],
+            [
+              -10679.980571104195,
+              3177.328568154263
+            ],
+            [
+              -10679.939437246661,
+              3194.163640980419
+            ],
+            [
+              -10679.934790617654,
+              3196.0654032778903
+            ],
+            [
+              -10679.924026872997,
+              3200.470772903487
+            ],
+            [
+              -10679.921354192466,
+              3201.564645960945
+            ],
+            [
+              -10679.903680408705,
+              3208.7981775938756
+            ],
+            [
+              -10679.890295849302,
+              3214.276236348342
+            ],
+            [
+              -10679.887253310326,
+              3215.5214949754773
+            ],
+            [
+              -10679.853986233336,
+              3229.137202047558
+            ],
+            [
+              -10679.441908101873,
+              3229.1361966445957
+            ]
+          ]
+        ]
+      ],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "Regional reporting describes a November foundation ceremony at Mandadam.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://www.andhrajyothy.com/2026/andhra-pradesh/two-international-schools-to-come-up-in-amaravati-with-rupees-350-crore-investment-1581056.html"
+      ],
+      "sourceDate": "2026-11-29",
+      "modelLayout": {
+        "width": 190,
+        "depth": 230
+      },
+      "auditId": "basilwoods",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.5069394001043,
+                16.481787622610415,
+                0,
+                null
+              ],
+              [
+                80.5070920251886,
+                16.48178798209777,
+                0,
+                null
+              ],
+              [
+                80.5074190628924,
+                16.481788752015287,
+                0,
+                null
+              ],
+              [
+                80.50838537501798,
+                16.481791023937568,
+                0,
+                null
+              ],
+              [
+                80.50841298170033,
+                16.48181779030672,
+                0,
+                null
+              ],
+              [
+                80.50857464422168,
+                16.481974531803306,
+                0,
+                null
+              ],
+              [
+                80.50863772157389,
+                16.482035688973056,
+                0,
+                null
+              ],
+              [
+                80.50863630903872,
+                16.4825958066461,
+                0,
+                null
+              ],
+              [
+                80.5086362609777,
+                16.482614864072158,
+                0,
+                null
+              ],
+              [
+                80.50693345587037,
+                16.482610859429503,
+                0,
+                null
+              ],
+              [
+                80.50693350409792,
+                16.482591802008333,
+                0,
+                null
+              ],
+              [
+                80.50693409906543,
+                16.48235669478932,
+                0,
+                null
+              ],
+              [
+                80.50693423431142,
+                16.48230325048212,
+                0,
+                null
+              ],
+              [
+                80.50693430167573,
+                16.48227663047664,
+                0,
+                null
+              ],
+              [
+                80.50693435312304,
+                16.48225630027,
+                0,
+                null
+              ],
+              [
+                80.50693473852506,
+                16.48210400180043,
+                0,
+                null
+              ],
+              [
+                80.50693478206146,
+                16.482086797509698,
+                0,
+                null
+              ],
+              [
+                80.50693488291193,
+                16.482046944337764,
+                0,
+                null
+              ],
+              [
+                80.50693490795351,
+                16.482037048616238,
+                0,
+                null
+              ],
+              [
+                80.50693507354731,
+                16.48197161047952,
+                0,
+                null
+              ],
+              [
+                80.5069351989534,
+                16.481922053226448,
+                0,
+                null
+              ],
+              [
+                80.50693522746035,
+                16.481910787995517,
+                0,
+                null
+              ],
+              [
+                80.50693553915488,
+                16.48178761351504,
+                0,
+                null
+              ],
+              [
+                80.5069394001043,
+                16.481787622610415,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "village": "Inavolu,Mandadam",
+      "locationCertainty": "verified-project-parcel",
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          130839
+        ],
+        "plotCodes": [
+          "20-658-4935-0-A082"
+        ],
+        "checkedDate": "2026-12-12",
+        "meaning": "Project parcel; individual building placement interpreted"
+      },
+      "modelFit": {
+        "width": 124.9403835102361,
+        "depth": 75.62181107198501,
+        "angle": -0.00244,
+        "offset": [
+          -19.621951782177348,
+          0.8699370222675498
+        ],
+        "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
+      }
+    },
+    {
+      "id": "nielit",
+      "name": "NIELIT Quantum & AI University",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "university-quantum",
+      "projectFamily": "Education",
+      "category": "Education",
+      "district": "knowledge-city",
+      "description": "A dedicated academic campus for quantum technologies, artificial intelligence, research and incubation.",
+      "coordinates": null,
+      "world": null,
+      "bounds": null,
+      "polygons": [],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "PIB confirms a20February2026 MoU for a dedicated Quantum and AI academic campus, laboratories, centres of excellence and incubation.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231125&lang=1&reg=3"
+      ],
+      "sourceDate": "2026-02-20",
+      "modelLayout": {
+        "width": 340,
+        "depth": 380
+      },
+      "auditId": "nielit"
+    },
+    {
+      "id": "aditya-biser",
+      "name": "Aditya Medical College & BISER Skill University",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "university-medical",
+      "projectFamily": "Education",
+      "category": "Education",
+      "district": "health-city",
+      "description": "Medical education, skills training, laboratories and student facilities at Nidamarru.",
+      "coordinates": [
+        80.50543604883411,
+        16.432891505878526
+      ],
+      "world": [
+        -10839.894199752674,
+        8634.11294018761
+      ],
+      "bounds": [
+        -10972.783660642172,
+        8448.670607052743,
+        -10666.465743336466,
+        8817.236570147117
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -10788.239068016224,
+              8513.342800900344
+            ],
+            [
+              -10788.2488109486,
+              8509.351100867021
+            ],
+            [
+              -10788.255489337414,
+              8506.614957225138
+            ],
+            [
+              -10788.27004295339,
+              8500.652338477796
+            ],
+            [
+              -10788.28241958354,
+              8495.581649417125
+            ],
+            [
+              -10788.396922777918,
+              8448.670607052743
+            ],
+            [
+              -10845.257533473787,
+              8448.80934597747
+            ],
+            [
+              -10873.974652251314,
+              8448.879472084083
+            ],
+            [
+              -10903.470839623591,
+              8448.951540349697
+            ],
+            [
+              -10972.783660642172,
+              8449.121051266879
+            ],
+            [
+              -10972.752891396618,
+              8461.68290648984
+            ],
+            [
+              -10972.734985512101,
+              8468.993210215976
+            ],
+            [
+              -10972.703150501697,
+              8481.990338401945
+            ],
+            [
+              -10972.699562901784,
+              8483.455037185797
+            ],
+            [
+              -10968.2929465244,
+              8484.842511115796
+            ],
+            [
+              -10967.799060849455,
+              8484.89536228976
+            ],
+            [
+              -10967.651012062639,
+              8484.932871781679
+            ],
+            [
+              -10965.481197510355,
+              8485.482448687191
+            ],
+            [
+              -10964.204877336799,
+              8485.805682401999
+            ],
+            [
+              -10967.516235276338,
+              8498.654607725819
+            ],
+            [
+              -10967.733110444928,
+              8499.496111184131
+            ],
+            [
+              -10970.38760142531,
+              8509.796029604979
+            ],
+            [
+              -10972.448094570489,
+              8522.165050565758
+            ],
+            [
+              -10972.60267936698,
+              8523.091538151933
+            ],
+            [
+              -10972.586244119262,
+              8529.801693455416
+            ],
+            [
+              -10971.984817054723,
+              8775.370801354908
+            ],
+            [
+              -10929.895162655128,
+              8817.236570147117
+            ],
+            [
+              -10778.284222179365,
+              8816.866447309876
+            ],
+            [
+              -10760.6004438631,
+              8816.823345690102
+            ],
+            [
+              -10751.406414469106,
+              8816.800942303455
+            ],
+            [
+              -10748.566801042363,
+              8816.794023715913
+            ],
+            [
+              -10727.5389658823,
+              8816.742801965893
+            ],
+            [
+              -10723.769842521184,
+              8816.733622910859
+            ],
+            [
+              -10723.951557821007,
+              8742.181828362764
+            ],
+            [
+              -10724.048641447689,
+              8702.353050856163
+            ],
+            [
+              -10724.17196149503,
+              8651.762160670749
+            ],
+            [
+              -10724.172747283832,
+              8651.439802871086
+            ],
+            [
+              -10724.214005379006,
+              8634.514419702584
+            ],
+            [
+              -10717.465355185523,
+              8634.497984559828
+            ],
+            [
+              -10716.596719016592,
+              8634.495869303366
+            ],
+            [
+              -10677.55617560307,
+              8634.400835870265
+            ],
+            [
+              -10673.344854440074,
+              8634.390588781767
+            ],
+            [
+              -10666.465743336466,
+              8634.373852126631
+            ],
+            [
+              -10666.756541981926,
+              8514.953175757446
+            ],
+            [
+              -10788.234415211129,
+              8515.249068248573
+            ],
+            [
+              -10788.239068016224,
+              8513.342800900344
+            ]
+          ]
+        ]
+      ],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "10November gazette confirms land-use variations in Venkatapalem,Thulluru andNidamarru, including Bedford rezoning.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://egazette.servantsofknowledge.in/details/in.gazette.andhra_extraordinary.2026-11-10.1065/pdf/",
+        "https://crda.ap.gov.in/APCRDAV2/Views/DynamicHorizantalGovTab.aspx/"
+      ],
+      "sourceDate": "2026-11-10",
+      "modelLayout": {
+        "width": 340,
+        "depth": 380
+      },
+      "auditId": "planning",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.50592002950594,
+                16.43398405282341,
+                0,
+                null
+              ],
+              [
+                80.50591993821993,
+                16.434020163733788,
+                0,
+                null
+              ],
+              [
+                80.50591987564704,
+                16.43404491625452,
+                0,
+                null
+              ],
+              [
+                80.50591973928752,
+                16.434098857079086,
+                0,
+                null
+              ],
+              [
+                80.50591962332518,
+                16.434144729062627,
+                0,
+                null
+              ],
+              [
+                80.50591855049213,
+                16.434569109760695,
+                0,
+                null
+              ],
+              [
+                80.50538579729532,
+                16.43456785465915,
+                0,
+                null
+              ],
+              [
+                80.50511673341006,
+                16.434567220263396,
+                0,
+                null
+              ],
+              [
+                80.50484037007305,
+                16.434566568297903,
+                0,
+                null
+              ],
+              [
+                80.50419094639425,
+                16.43456503481756,
+                0,
+                null
+              ],
+              [
+                80.50419123468545,
+                16.434451394006786,
+                0,
+                null
+              ],
+              [
+                80.50419140245391,
+                16.4343852613514,
+                0,
+                null
+              ],
+              [
+                80.50419170073076,
+                16.4342676828442,
+                0,
+                null
+              ],
+              [
+                80.50419173434463,
+                16.43425443244811,
+                0,
+                null
+              ],
+              [
+                80.50423302195891,
+                16.434241880666583,
+                0,
+                null
+              ],
+              [
+                80.5042376494008,
+                16.43424140254849,
+                0,
+                null
+              ],
+              [
+                80.50423903653794,
+                16.43424106321891,
+                0,
+                null
+              ],
+              [
+                80.5042593665278,
+                16.43423609147198,
+                0,
+                null
+              ],
+              [
+                80.50427132495815,
+                16.4342331673385,
+                0,
+                null
+              ],
+              [
+                80.5042402993236,
+                16.434116929548345,
+                0,
+                null
+              ],
+              [
+                80.50423826732046,
+                16.434109316888147,
+                0,
+                null
+              ],
+              [
+                80.50421339617436,
+                16.434016138686403,
+                0,
+                null
+              ],
+              [
+                80.50419409046701,
+                16.43390424235059,
+                0,
+                null
+              ],
+              [
+                80.504192642091,
+                16.433895860881563,
+                0,
+                null
+              ],
+              [
+                80.50419279608039,
+                16.433835157468287,
+                0,
+                null
+              ],
+              [
+                80.504198431127,
+                16.431613616778044,
+                0,
+                null
+              ],
+              [
+                80.504592788445,
+                16.431234878142327,
+                0,
+                null
+              ],
+              [
+                80.5060133010322,
+                16.431238226458206,
+                0,
+                null
+              ],
+              [
+                80.50617898847935,
+                16.431238616376966,
+                0,
+                null
+              ],
+              [
+                80.50626513156665,
+                16.43123881904918,
+                0,
+                null
+              ],
+              [
+                80.50629173721003,
+                16.431238881638176,
+                0,
+                null
+              ],
+              [
+                80.5064887566628,
+                16.431239345015687,
+                0,
+                null
+              ],
+              [
+                80.506524071312,
+                16.431239428054,
+                0,
+                null
+              ],
+              [
+                80.50652236873783,
+                16.43191386078919,
+                0,
+                null
+              ],
+              [
+                80.50652145911671,
+                16.43227417178527,
+                0,
+                null
+              ],
+              [
+                80.5065203036745,
+                16.43273184222299,
+                0,
+                null
+              ],
+              [
+                80.50652029631209,
+                16.432734758432503,
+                0,
+                null
+              ],
+              [
+                80.50651990974603,
+                16.432887873894494,
+                0,
+                null
+              ],
+              [
+                80.50658314095162,
+                16.432888022574996,
+                0,
+                null
+              ],
+              [
+                80.50659127960314,
+                16.43288804171066,
+                0,
+                null
+              ],
+              [
+                80.50695706839883,
+                16.43288890143052,
+                0,
+                null
+              ],
+              [
+                80.50699652620249,
+                16.432888994130796,
+                0,
+                null
+              ],
+              [
+                80.5070609797563,
+                16.43288914553893,
+                0,
+                null
+              ],
+              [
+                80.50705825513013,
+                16.433969484568866,
+                0,
+                null
+              ],
+              [
+                80.50592007310021,
+                16.43396680777774,
+                0,
+                null
+              ],
+              [
+                80.50592002950594,
+                16.43398405282341,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "village": "Nidamarru",
+      "locationCertainty": "verified-project-parcel",
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          145255
+        ],
+        "plotCodes": [
+          "26-790-4091-0-A066"
+        ],
+        "checkedDate": "2026-12-12",
+        "meaning": "Project parcel; individual building placement interpreted"
+      },
+      "modelFit": {
+        "width": 175.39346298531493,
+        "depth": 245.03498505301351,
+        "angle": 0.0,
+        "offset": [
+          20.269533538641554,
+          43.66281347840595
+        ],
+        "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
+      }
+    },
+    {
+      "id": "kvb",
+      "name": "Karur Vysya Bank — offices & training",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "bank-kvb",
+      "projectFamily": "Finance",
+      "category": "Finance",
+      "district": "finance-city",
+      "description": "Branch services, back offices and a staff training college in the Financial District.",
+      "coordinates": null,
+      "world": null,
+      "bounds": null,
+      "polygons": [],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "Early December reports describe registration of0.435acres at Uddandarayunipalem for a branch, back offices and training college.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://urbanacres.in/kvb-registers-amaravati-fina-uaa8aa5662f8741117/",
+        "https://newcitiesindia.com/amaravati/decisions/karur-vysya-bank-completes-registration-of-0-435-acre-amaravati-financial-district-plot/"
+      ],
+      "sourceDate": "2026-12-04",
+      "modelLayout": {
+        "width": 55,
+        "depth": 75
+      },
+      "auditId": "kvb"
+    },
+    {
+      "id": "sbi-housing",
+      "name": "SBI staff residences",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "housing-sbi",
+      "projectFamily": "Homes",
+      "category": "Homes",
+      "district": "finance-city",
+      "description": "Homes and shared facilities for SBI officers in Amaravati.",
+      "coordinates": null,
+      "world": null,
+      "bounds": null,
+      "polygons": [],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "SBI tender AMR/P&E/2026-27/10 dated25September appoints an architectural/PMC firm for TEGS and SMGS quarters.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://sbi.bank.in/documents/39129/51516783/NOTICE%2BINVITING%2BTENDER20260924125309974.pdf/d9f5ce1e-e9c3-bf0d-6667-bab80761c2ad?download=true&t=1790254390927&version=2.0"
+      ],
+      "sourceDate": "2026-09-25",
+      "modelLayout": {
+        "width": 170,
+        "depth": 210
+      },
+      "auditId": "sbi-housing"
+    },
+    {
+      "id": "xlri",
+      "name": "XLRI Amaravati",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "university-xlri",
+      "projectFamily": "Education",
+      "category": "Education",
+      "district": "knowledge-city",
+      "description": "A management education campus with academic buildings, student residences and public courtyards.",
+      "coordinates": [
+        80.49990392589038,
+        16.48011291251671
+      ],
+      "world": [
+        -11430.336248550946,
+        3414.258650402969
+      ],
+      "bounds": [
+        -11825.533406204275,
+        3255.028574406474,
+        -11034.74660618727,
+        3573.3712680813824
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -11824.743546416772,
+              3573.3712680813824
+            ],
+            [
+              -11034.74660618727,
+              3571.41665647064
+            ],
+            [
+              -11035.485536686601,
+              3270.9769768913443
+            ],
+            [
+              -11051.523685757908,
+              3255.028574406474
+            ],
+            [
+              -11825.533406204275,
+              3256.9442403931107
+            ],
+            [
+              -11824.743546416772,
+              3573.3712680813824
+            ]
+          ]
+        ]
+      ],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "March2026 report describes an APCRDA agreement for61.7acres and over1000seats.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://indianexpress.com/article/education/xlri-announces-61-acre-new-amaravati-andhra-pradesh-campus-over-1000-seats-added-xat-10585083/lite/"
+      ],
+      "sourceDate": "2026-03-17",
+      "modelLayout": {
+        "width": 340,
+        "depth": 380
+      },
+      "auditId": "xlri",
+      "siteGeometries": [
+        {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                80.49620854263277,
+                16.478673500379216,
+                0,
+                null
+              ],
+              [
+                80.50361038707702,
+                16.478691182771207,
+                0,
+                null
+              ],
+              [
+                80.50360346369753,
+                16.48140911003355,
+                0,
+                null
+              ],
+              [
+                80.50345319490717,
+                16.48155338724076,
+                0,
+                null
+              ],
+              [
+                80.49620114207337,
+                16.481536057170317,
+                0,
+                null
+              ],
+              [
+                80.49620854263277,
+                16.478673500379216,
+                0,
+                null
+              ]
+            ]
+          ]
+        }
+      ],
+      "village": "Inavolu",
+      "locationCertainty": "verified-project-parcel",
+      "geometrySource": {
+        "url": "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "objectIds": [
+          130827
+        ],
+        "plotCodes": [
+          "20-657-5112-0-A060"
+        ],
+        "checkedDate": "2026-12-12",
+        "meaning": "Project parcel; individual building placement interpreted"
+      },
+      "modelFit": {
+        "width": 270.7826931871141,
+        "depth": 756.5987015522305,
+        "angle": 1.56832,
+        "offset": [
+          0.1988034469595732,
+          -0.07821028323951396
+        ],
+        "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
+      }
+    },
+    {
+      "id": "energy",
+      "name": "Amaravati Energy Stations",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "energy-station",
+      "projectFamily": "Infrastructure",
+      "category": "Infrastructure",
+      "district": "electronics-city",
+      "description": "Multi-utility stations planned to support charging, fuel services and everyday travel.",
+      "coordinates": null,
+      "world": null,
+      "bounds": null,
+      "polygons": [],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "APCRDA August pre-bid post confirms identified station locations. November IOCL reporting describes an energy master plan and DPR work.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://www.linkedin.com/posts/amaravatithepeoplescapital_amaravati-apcrda-prajarajadhani-activity-7498987981161156608-8Fys",
+        "https://newsly-ai.com/article/apcrda-iocl-sign-mou-to-develop-green-energy-infrastructure-in-amaravati-7766192b"
+      ],
+      "sourceDate": "2026-08-27 to2026-11-10",
+      "modelLayout": {
+        "width": 130,
+        "depth": 120
+      },
+      "auditId": "energy"
+    },
+    {
+      "id": "transport",
+      "name": "Seed Access Road — steel bridges",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "bridge-e3",
+      "projectFamily": "Infrastructure",
+      "category": "Infrastructure",
+      "district": "government-city",
+      "description": "Steel bridge structures form part of the Seed Access Road gateway to the capital.",
+      "coordinates": null,
+      "world": null,
+      "bounds": null,
+      "polygons": [],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "E3Phase2 and two steel bridges opened13August. Phase3 elevated/cable-stayed link and Errupalem–Amaravati–Nambur rail are separate programmes.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2026/Aug/14/cm-naidu-inaugurates-primary-gateway-to-capital-region",
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2026/Nov/30/ports-roads-and-rail-network-set-to-power-amaravati-economic-regions-growth"
+      ],
+      "sourceDate": "2026-08 to2026-11",
+      "modelLayout": {
+        "width": 45,
+        "depth": 140
+      },
+      "auditId": "transport"
+    },
+    {
+      "id": "rail-conventional",
+      "name": "Amaravati conventional railway connection",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "railway-conventional",
+      "projectFamily": "Infrastructure",
+      "category": "Infrastructure",
+      "district": "government-city",
+      "description": "The 57-kilometre Errupalem–Amaravati–Namburu railway will connect the capital to the regional rail network.",
+      "coordinates": null,
+      "world": null,
+      "bounds": null,
+      "polygons": [],
+      "locationNote": "Exact parcel unverified; available as a building view.",
+      "scope": "Sanctioned conventional broad-gauge railway. No high-speed rail station or alignment is placed.",
+      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "sources": [
+        "https://sansad.in/getFile/loksabhaquestions/annex/185/AU4533_HugKtk.pdf?source=pqals"
+      ],
+      "sourceDate": "2026-08 to2026-11",
+      "modelLayout": {
+        "width": 230,
+        "depth": 230
+      },
+      "auditId": "transport"
+    },
+    {
+      "id": "srm-quantum-reference",
+      "name": "SRM Quantum Reference Facility",
+      "status": "planned",
+      "kind": "documented-project",
+      "modelKind": "existing-campus-facility",
+      "projectFamily": "Education",
+      "category": "Education",
+      "district": "knowledge-city",
+      "description": "A quantum reference facility within SRM University-AP.",
+      "world": [
+        -10763.596541158851,
+        5310.396869999894
+      ],
+      "coordinates": [
+        80.50615091666667,
+        16.4629595
+      ],
+      "bounds": [
+        -10981.496329669446,
+        4894.961462380088,
+        -10490.184895433686,
+        6713.819178564622
+      ],
+      "polygons": [
+        [
+          [
+            [
+              -10490.186323116948,
+              6488.292786744734
+            ],
+            [
+              -10490.24190192651,
+              6465.41970749371
+            ],
+            [
+              -10490.387588754293,
+              6405.46484863086
+            ],
+            [
+              -10490.746972785199,
+              6257.576309989961
+            ],
+            [
+              -10490.93881992889,
+              6178.635760664738
+            ],
+            [
+              -10492.01601160212,
+              5735.469612344931
+            ],
+            [
+              -10494.020532013481,
+              5733.4759738828625
+            ],
+            [
+              -10827.533381507774,
+              5734.288407532121
+            ],
+            [
+              -10952.442895449421,
+              5734.594011514917
+            ],
+            [
+              -10979.372116589693,
+              5761.639805339803
+            ],
+            [
+              -10978.975317333712,
+              5923.371339822302
+            ],
+            [
+              -10978.32169583865,
+              6189.81695638178
+            ],
+            [
+              -10978.177085905416,
+              6248.77251585984
+            ],
+            [
+              -10977.139237661435,
+              6671.953611568457
+            ],
+            [
+              -10935.045358129553,
+              6713.819178564622
+            ],
+            [
+              -10689.598101441085,
+              6713.219835438746
+            ],
+            [
+              -10684.035595681353,
+              6713.206284996923
+            ],
+            [
+              -10683.837238265221,
+              6713.205801818385
+            ],
+            [
+              -10683.777851013607,
+              6713.205657157554
+            ],
+            [
+              -10683.467417661512,
+              6713.204900977494
+            ],
+            [
+              -10684.013321994205,
+              6489.351673474
+            ],
+            [
+              -10490.184895433686,
+              6488.880344387999
+            ],
+            [
+              -10490.186323116948,
+              6488.292786744734
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              -10667.149703087205,
+              5668.945645989284
+            ],
+            [
+              -10509.17594848201,
+              5668.561342675171
+            ],
+            [
+              -10492.22006810137,
+              5651.532863825092
+            ],
+            [
+              -10492.603918010378,
+              5493.6517534461545
+            ],
+            [
+              -10492.749693661883,
+              5433.696945001094
+            ],
+            [
+              -10493.06562142775,
+              5303.769489847085
+            ],
+            [
+              -10493.297615917338,
+              5208.366917677552
+            ],
+            [
+              -10493.489689325444,
+              5129.42644027805
+            ],
+            [
+              -10494.059935089295,
+              4894.961462380088
+            ],
+            [
+              -10981.496329669446,
+              4896.151075870368
+            ],
+            [
+              -10981.19442403479,
+              5019.13653539468
+            ],
+            [
+              -10981.00407092938,
+              5096.684402032749
+            ],
+            [
+              -10980.922394981148,
+              5129.959487496552
+            ],
+            [
+              -10980.896256988086,
+              5140.608350416771
+            ],
+            [
+              -10980.751451884733,
+              5199.563856109885
+            ],
+            [
+              -10980.697104229328,
+              5221.706645595321
+            ],
+            [
+              -10979.70066079596,
+              5627.740798842999
+            ],
+            [
+              -10937.604681723535,
+              5669.60626562172
+            ],
+            [
+              -10667.149703087205,
+              5668.945645989284
+            ]
+          ]
+        ]
+      ],
+      "parentSiteId": "srm-ap",
+      "parentOnly": true,
+      "locationNote": "Verified parent campus; internal room allocation is not a separate building footprint.",
+      "scope": "SRM official8February2026 release confirms a Quantum Reference Facility agreement.",
+      "sources": [
+        "https://www.srmap.edu.in/wp-content/uploads/2026/02/Press-Note.pdf"
+      ],
+      "designCertainty": "Existing campus geometry retained; no invented facility building.",
+      "auditId": "srm-quantum"
     }
   ],
   "inventoryCoverage": [
