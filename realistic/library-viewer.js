@@ -1,0 +1,19 @@
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/OrbitControls.js';
+import {unpackArchitecture} from './architecture-cache.js';
+import {applyArchitectureMaterial} from './buildings.js';
+import {libraryMaterials} from './library-materials.js';
+export async function createModelViewer(stage,record){
+ const response=await fetch(record.model);if(!response.ok)throw Error('Model unavailable');let bytes=new Uint8Array(await response.arrayBuffer());if(bytes[0]===31&&bytes[1]===139)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ const materials=libraryMaterials(),architecture=await unpackArchitecture(bytes,materials,applyArchitectureMaterial),scene=new T.Scene();scene.background=new T.Color(0xe2e5dc);scene.add(architecture.root);architecture.root.updateMatrixWorld(true);
+ const box=new T.Box3().setFromObject(architecture.root),centre=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3()),radius=Math.max(size.x,size.y,size.z)*.6;
+ scene.add(new T.HemisphereLight(0xe7f1fa,0x8b9c78,1.8));const sun=new T.DirectionalLight(0xfff5df,2.2);sun.position.set(centre.x+radius,centre.y+radius*2,centre.z-radius*1.3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-radius*1.4,right:radius*1.4,top:radius*1.4,bottom:-radius*1.4,near:1,far:radius*8});sun.shadow.bias=-.0003;sun.shadow.normalBias=.25;sun.target.position.copy(centre);scene.add(sun.target);scene.add(sun);
+ const floor=new T.Mesh(new T.PlaneGeometry(radius*200,radius*200),new T.MeshStandardMaterial({color:0xd8ded0,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.set(centre.x,box.min.y-.5,centre.z);floor.receiveShadow=true;scene.add(floor);
+ const camera=new T.PerspectiveCamera(38,1,.1,Math.max(10000,radius*30));const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.domElement.setAttribute('aria-label','Interactive 3D model of '+record.name);renderer.domElement.setAttribute('role','img');stage.append(renderer.domElement);
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=false;controls.minDistance=radius*.15;controls.maxDistance=radius*9;controls.maxPolarAngle=Math.PI*.49;let disposed=false;
+ const draw=()=>{if(!disposed)renderer.render(scene,camera)};controls.addEventListener('change',draw);
+ function resize(){const rect=stage.getBoundingClientRect();if(!rect.width||!rect.height)return;camera.aspect=rect.width/rect.height;camera.updateProjectionMatrix();renderer.setSize(rect.width,rect.height,false);draw()}
+ function reset(){const rect=stage.getBoundingClientRect(),aspect=rect.width/Math.max(1,rect.height),distance=radius/Math.sin(T.MathUtils.degToRad(camera.fov)/2)/Math.min(1,aspect)*.9;scene.fog=new T.Fog(scene.background,distance+radius*2,distance+radius*7);camera.position.copy(centre).add(new T.Vector3(.85,.65,-1.1).normalize().multiplyScalar(distance));controls.target.copy(centre);controls.update();draw()}
+ const observer=new ResizeObserver(resize);observer.observe(stage);resize();reset();
+ return {resize,reset,dispose(){if(disposed)return;disposed=true;observer.disconnect();controls.dispose();const geometries=new Set(),mats=new Set(Object.values(materials));scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])mats.add(m)});geometries.forEach(g=>g.dispose());mats.forEach(m=>{m.map?.dispose();m.dispose()});renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove()}};
+}

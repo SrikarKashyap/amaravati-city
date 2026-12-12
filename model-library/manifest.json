@@ -1,0 +1,1289 @@
+{
+  "models": [
+    {
+      "id": "agc-e-01b",
+      "name": "Permanent Legislative Assembly",
+      "category": "Legislature",
+      "thumbnail": "./model-library/thumbnails/agc-e-01b.jpg?v=6db0f5025d",
+      "model": "./model-library/models/agc-e-01b.bin.gz?v=749ee08033",
+      "city": "./?site=agc-e-01b",
+      "references": [
+        {
+          "image": "./design-images/assembly-published-design.jpg",
+          "source": "https://www.archpaper.com/2018/05/foster-partners-designs-government-core-for-new-indian-state-capital/",
+          "credit": "Foster + Partners · The Architect’s Newspaper",
+          "date": "2018-05-11",
+          "label": "Design reference"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.archpaper.com/2018/05/foster-partners-designs-government-core-for-new-indian-state-capital/",
+          "label": "archpaper.com"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-e-11",
+      "name": "Secretariat and HoD towers — E-11",
+      "category": "Government & civic",
+      "thumbnail": "./model-library/thumbnails/agc-e-11.jpg?v=b08fa4b531",
+      "model": "./model-library/models/agc-e-11.bin.gz?v=27be0cfc26",
+      "city": "./?site=agc-e-11",
+      "references": [
+        {
+          "image": "./design-images/secretariat-published-design.jpg",
+          "source": "https://www.thenewsminute.com/andhra-pradesh/foundation-permanent-andhra-secretariat-be-laid-amaravati-dec-27-93986",
+          "credit": "APCRDA, · The News Minute",
+          "date": "2018-12",
+          "label": "Design reference"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.thenewsminute.com/andhra-pradesh/foundation-permanent-andhra-secretariat-be-laid-amaravati-dec-27-93986",
+          "label": "thenewsminute.com"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=MO8Y3tKEXy4",
+          "label": "youtube.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-e-12",
+      "name": "Secretariat and HoD towers — E-12",
+      "category": "Government & civic",
+      "thumbnail": "./model-library/thumbnails/agc-e-12.jpg?v=5e04904ae1",
+      "model": "./model-library/models/agc-e-12.bin.gz?v=153815fe14",
+      "city": "./?site=agc-e-12",
+      "references": [
+        {
+          "image": "./design-images/secretariat-published-design.jpg",
+          "source": "https://www.thenewsminute.com/andhra-pradesh/foundation-permanent-andhra-secretariat-be-laid-amaravati-dec-27-93986",
+          "credit": "APCRDA, · The News Minute",
+          "date": "2018-12",
+          "label": "Design reference"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.thenewsminute.com/andhra-pradesh/foundation-permanent-andhra-secretariat-be-laid-amaravati-dec-27-93986",
+          "label": "thenewsminute.com"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=MO8Y3tKEXy4",
+          "label": "youtube.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-f-01",
+      "name": "Permanent High Court complex",
+      "category": "Justice",
+      "thumbnail": "./model-library/thumbnails/agc-f-01.jpg?v=09488e70b7",
+      "model": "./model-library/models/agc-f-01.bin.gz?v=c4e8c9fbcc",
+      "city": "./?site=agc-f-01",
+      "references": [
+        {
+          "image": "./design-images/high-court-published-design.jpg",
+          "source": "https://www.archpaper.com/2018/05/foster-partners-designs-government-core-for-new-indian-state-capital/",
+          "credit": "Foster + Partners · The Architect’s Newspaper",
+          "date": "2018-05-11",
+          "label": "Design reference"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.archpaper.com/2018/05/foster-partners-designs-government-core-for-new-indian-state-capital/",
+          "label": "archpaper.com"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "quantum-centre",
+      "name": "Amaravati Quantum Computing Centre",
+      "category": "Technology",
+      "thumbnail": "./model-library/thumbnails/quantum-centre.jpg?v=8b78ade864",
+      "model": "./model-library/models/quantum-centre.bin.gz?v=e034ae3ddf",
+      "city": "./?site=quantum-centre",
+      "references": [
+        {
+          "image": "./model-library/references/quantum-centre.webp",
+          "source": "https://crda.ap.gov.in/apcrdav2/views/images/slider/Web_Banners-01.jpg",
+          "credit": "APCRDA",
+          "date": "2026-08-26",
+          "label": "Design reference",
+          "originalImage": "https://crda.ap.gov.in/apcrdav2/views/images/slider/Web_Banners-01.jpg"
+        },
+        {
+          "image": "./model-library/references/quantum-centre.webp",
+          "source": "https://crda.ap.gov.in/APCRDAV2/Views/Home.aspx",
+          "credit": "APCRDA",
+          "label": "Quantum Valley reference",
+          "originalImage": "https://crda.ap.gov.in/apcrdav2/views/images/slider/Web_Banners-01.jpg"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/views/images/slider/Web_Banners-01.jpg",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/cities/vijayawada/2026/Aug/26/amaravati-qc-facility-to-be-ready-by-december-end",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "central-offices-c8-c9",
+      "name": "Central Government General Pool Office Accommodation",
+      "category": "Government & civic",
+      "thumbnail": "./model-library/thumbnails/central-offices-c8-c9.jpg?v=22473df4c8",
+      "model": "./model-library/models/central-offices-c8-c9.bin.gz?v=bc665bdfde",
+      "city": "./?site=central-offices-c8-c9",
+      "references": [
+        {
+          "image": "./model-library/references/central-offices-c8-c9.webp",
+          "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271054&lang=1&reg=3",
+          "credit": "Press Information Bureau / CPWD",
+          "date": "2026",
+          "label": "Design reference",
+          "originalImage": "https://static.pib.gov.in/WriteReadData/userfiles/image/CentralGovernmentGeneralPoolOfficePic1C4JQ.jpg"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271054&lang=1&reg=3",
+          "label": "pib.gov.in"
+        },
+        {
+          "url": "https://static.pib.gov.in/WriteReadData/userfiles/image/CentralGovernmentGeneralPoolOfficePic1C4JQ.jpg",
+          "label": "static.pib.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "central-residential-gpra",
+      "name": "Central Government GPRA campus",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/central-residential-gpra.jpg?v=23a95320b9",
+      "model": "./model-library/models/central-residential-gpra.bin.gz?v=d08e23e9c7",
+      "city": "./?site=central-residential-gpra",
+      "references": [
+        {
+          "image": "./model-library/references/central-residential-gpra.webp",
+          "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271055&lang=1&reg=48",
+          "credit": "Press Information Bureau / CPWD",
+          "date": "2026",
+          "label": "Design reference",
+          "originalImage": "https://static.pib.gov.in/WriteReadData/userfiles/image/GeneralPoolResidentialAccommodationpic1G7TF.jpg"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271055&lang=1&reg=48",
+          "label": "pib.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "ttd-venkatapalem",
+      "name": "Sri Venkateswara Swamy Divyakshetram",
+      "category": "Culture",
+      "thumbnail": "./model-library/thumbnails/ttd-venkatapalem.jpg?v=78d69c15b7",
+      "model": "./model-library/models/ttd-venkatapalem.bin.gz?v=d085dc2a62",
+      "city": "./?site=ttd-venkatapalem",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://news.tirumala.org/ttd-jeo-reviews-construction-works-at-venkatpalem-srivari-temple-_-%E0%B0%B5%E0%B1%87%E0%B0%97%E0%B0%82%E0%B0%97%E0%B0%BE-%E0%B0%B8%E0%B0%BE%E0%B0%97%E0%B1%81%E0%B0%A4%E0%B1%81%E0%B0%A8%E0%B1%8D/",
+          "label": "news.tirumala.org"
+        },
+        {
+          "url": "https://news.tirumala.org/amaravati-sv-temple-works-must-be-completed-on-time-ttd-jeo-dr-a-sharath-_-%E0%B0%85%E0%B0%AE%E0%B0%B0%E0%B0%BE%E0%B0%B5%E0%B0%A4%E0%B0%BF-%E0%B0%8E%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B1%80-%E0%B0%86/",
+          "label": "news.tirumala.org"
+        }
+      ]
+    },
+    {
+      "id": "apiic-convention",
+      "name": "Amaravati Convention Centre — APIIC",
+      "category": "Culture",
+      "thumbnail": "./model-library/thumbnails/apiic-convention.jpg?v=82d81a1368",
+      "model": "./model-library/models/apiic-convention.bin.gz?v=f78e8c33cb",
+      "city": "./?site=apiic-convention",
+      "references": [
+        {
+          "image": "./model-library/references/apiic-convention.png",
+          "source": "https://apiic.in/wp-content/uploads/2026/11/Land-Infrastructure-Investment-The-APIIC-Advantage.pdf#page=36",
+          "credit": "APIIC · Land, Infrastructure & Investment",
+          "date": "November 2026",
+          "label": "Concept reference"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://apiic.in/wp-content/uploads/2026/11/Land-Infrastructure-Investment-The-APIIC-Advantage.pdf#page=36",
+          "label": "apiic.in"
+        }
+      ]
+    },
+    {
+      "id": "sanghamam",
+      "name": "Amaravati Sanghamam",
+      "category": "Culture",
+      "thumbnail": "./model-library/thumbnails/sanghamam.jpg?v=924a755b88",
+      "model": "./model-library/models/sanghamam.bin.gz?v=92db5c5a9c",
+      "city": "./?site=sanghamam",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://in.linkedin.com/company/amaravatithepeoplescapital",
+          "label": "in.linkedin.com"
+        },
+        {
+          "url": "https://app.atlenza.com/tender/construction-of-amaravati-sanghamam-ap-state-public-library-auditorium-35b86593dbfd4e55ac909f79abec662a",
+          "label": "app.atlenza.com"
+        }
+      ]
+    },
+    {
+      "id": "aditya-biser",
+      "name": "Aditya Medical College & BISER Skill University",
+      "category": "Education",
+      "thumbnail": "./model-library/thumbnails/aditya-biser.jpg?v=bf6568e3db",
+      "model": "./model-library/models/aditya-biser.bin.gz?v=57fc462caa",
+      "city": "./?site=aditya-biser",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://egazette.servantsofknowledge.in/details/in.gazette.andhra_extraordinary.2026-11-10.1065/pdf/",
+          "label": "egazette.servantsofknowledge.in"
+        },
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/DynamicHorizantalGovTab.aspx/",
+          "label": "crda.ap.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "basilwoods",
+      "name": "Basil Woods International School",
+      "category": "Education",
+      "thumbnail": "./model-library/thumbnails/basilwoods.jpg?v=4cdf16526b",
+      "model": "./model-library/models/basilwoods.bin.gz?v=c79b6ee98f",
+      "city": "./?site=basilwoods",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.andhrajyothy.com/2026/andhra-pradesh/two-international-schools-to-come-up-in-amaravati-with-rupees-350-crore-investment-1581056.html",
+          "label": "andhrajyothy.com"
+        }
+      ]
+    },
+    {
+      "id": "bedford",
+      "name": "Bedford International School",
+      "category": "Education",
+      "thumbnail": "./model-library/thumbnails/bedford.jpg?v=1e814631dd",
+      "model": "./model-library/models/bedford.bin.gz?v=1c5c2c58ad",
+      "city": "./?site=bedford",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.thehansindia.com/news/cities/amaravati/bedford-school-to-establish-campus-in-amaravati-1147099",
+          "label": "thehansindia.com"
+        },
+        {
+          "url": "https://egazette.servantsofknowledge.in/details/in.gazette.andhra_extraordinary.2026-11-10.1065/pdf/",
+          "label": "egazette.servantsofknowledge.in"
+        }
+      ]
+    },
+    {
+      "id": "bits-amaravati",
+      "name": "BITS Pilani Amaravati AI+ campus",
+      "category": "Education",
+      "thumbnail": "./model-library/thumbnails/bits-amaravati.jpg?v=a078ff4611",
+      "model": "./model-library/models/bits-amaravati.bin.gz?v=1c24198b72",
+      "city": "./?site=bits-amaravati",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/crda_norifications/NOT01101333/01~BITS_Pilani_Amaravati_Campus_Land_Sale_Agreement.pdf",
+          "label": "crda.ap.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "nielit",
+      "name": "NIELIT Quantum & AI University",
+      "category": "Education",
+      "thumbnail": "./model-library/thumbnails/nielit.jpg?v=f3350955f3",
+      "model": "./model-library/models/nielit.bin.gz?v=7ee29fbed7",
+      "city": "./?site=nielit",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2231125&lang=1&reg=3",
+          "label": "pib.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "xlri",
+      "name": "XLRI Amaravati",
+      "category": "Education",
+      "thumbnail": "./model-library/thumbnails/xlri.jpg?v=32aad0b137",
+      "model": "./model-library/models/xlri.bin.gz?v=f489df31b7",
+      "city": "./?site=xlri",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://indianexpress.com/article/education/xlri-announces-61-acre-new-amaravati-andhra-pradesh-campus-over-1000-seats-added-xat-10585083/lite/",
+          "label": "indianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-ap-grameena",
+      "name": "Andhra Pradesh Grameena Bank",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-ap-grameena.jpg?v=ef9e7767a9",
+      "model": "./model-library/models/financial-ap-grameena.bin.gz?v=73746924f4",
+      "city": "./?site=financial-ap-grameena",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-apcob",
+      "name": "AP Cooperative Bank",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-apcob.jpg?v=324736282a",
+      "model": "./model-library/models/financial-apcob.bin.gz?v=14538f461d",
+      "city": "./?site=financial-apcob",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-bank-of-baroda",
+      "name": "Bank of Baroda",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-bank-of-baroda.jpg?v=2e8d8f1f28",
+      "model": "./model-library/models/financial-bank-of-baroda.bin.gz?v=d3d556682f",
+      "city": "./?site=financial-bank-of-baroda",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-bank-of-india",
+      "name": "Bank of India",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-bank-of-india.jpg?v=2dedaedfc0",
+      "model": "./model-library/models/financial-bank-of-india.bin.gz?v=102d15ec2c",
+      "city": "./?site=financial-bank-of-india",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-canara",
+      "name": "Canara Bank",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-canara.jpg?v=2d2c2f7849",
+      "model": "./model-library/models/financial-canara.bin.gz?v=b7b5099a1a",
+      "city": "./?site=financial-canara",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-central-bank",
+      "name": "Central Bank of India",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-central-bank.jpg?v=06e5f4250b",
+      "model": "./model-library/models/financial-central-bank.bin.gz?v=0ecdc1f9ab",
+      "city": "./?site=financial-central-bank",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-idbi",
+      "name": "IDBI Bank",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-idbi.jpg?v=ba4015ae38",
+      "model": "./model-library/models/financial-idbi.bin.gz?v=8054883770",
+      "city": "./?site=financial-idbi",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-indian-bank",
+      "name": "Indian Bank",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-indian-bank.jpg?v=e3a987c78e",
+      "model": "./model-library/models/financial-indian-bank.bin.gz?v=32e3a6b006",
+      "city": "./?site=financial-indian-bank",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-iob",
+      "name": "Indian Overseas Bank",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-iob.jpg?v=d7050f2b63",
+      "model": "./model-library/models/financial-iob.bin.gz?v=c0c482282f",
+      "city": "./?site=financial-iob",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "kvb",
+      "name": "Karur Vysya Bank — offices & training",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/kvb.jpg?v=a01ad32f9b",
+      "model": "./model-library/models/kvb.bin.gz?v=5ca711d44f",
+      "city": "./?site=kvb",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://urbanacres.in/kvb-registers-amaravati-fina-uaa8aa5662f8741117/",
+          "label": "urbanacres.in"
+        },
+        {
+          "url": "https://newcitiesindia.com/amaravati/decisions/karur-vysya-bank-completes-registration-of-0-435-acre-amaravati-financial-district-plot/",
+          "label": "newcitiesindia.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-lic",
+      "name": "Life Insurance Corporation",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-lic.jpg?v=d8b8af15c1",
+      "model": "./model-library/models/financial-lic.bin.gz?v=e2806bca00",
+      "city": "./?site=financial-lic",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-nabard",
+      "name": "NABARD regional office",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-nabard.jpg?v=955f018d0c",
+      "model": "./model-library/models/financial-nabard.bin.gz?v=a3d7d3a259",
+      "city": "./?site=financial-nabard",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-new-india-assurance",
+      "name": "New India Assurance",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-new-india-assurance.jpg?v=959ff1cb46",
+      "model": "./model-library/models/financial-new-india-assurance.bin.gz?v=f4963dbabd",
+      "city": "./?site=financial-new-india-assurance",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-pnb",
+      "name": "Punjab National Bank",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-pnb.jpg?v=ac8cd2d037",
+      "model": "./model-library/models/financial-pnb.bin.gz?v=6ab876f8c7",
+      "city": "./?site=financial-pnb",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/crda_norifications/NOT01101315/01~Punjab%20National%20Bank%20to%20Establish%20Administrative%20Office%20in%20Amaravati%20%E2%80%93%20Lease%20Agreement%20Registered.pdf",
+          "label": "crda.ap.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "rbi-office",
+      "name": "Reserve Bank of India regional office",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/rbi-office.jpg?v=06aab0c9ce",
+      "model": "./model-library/models/rbi-office.bin.gz?v=3ceeabd7d5",
+      "city": "./?site=rbi-office",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://rbi.org.in/scripts/BS_ViewTendersIDDetails.aspx?TId=4742",
+          "label": "rbi.org.in"
+        },
+        {
+          "url": "https://www.nbccindia.in/webEnglish/news",
+          "label": "nbccindia.in"
+        }
+      ]
+    },
+    {
+      "id": "financial-sbi",
+      "name": "SBI Local Head Office",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-sbi.jpg?v=78ead94f41",
+      "model": "./model-library/models/financial-sbi.bin.gz?v=9b2fe26fd6",
+      "city": "./?site=financial-sbi",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "financial-union-bank",
+      "name": "Union Bank of India",
+      "category": "Finance",
+      "thumbnail": "./model-library/thumbnails/financial-union-bank.jpg?v=a4818e65bc",
+      "model": "./model-library/models/financial-union-bank.bin.gz?v=31a214654a",
+      "city": "./?site=financial-union-bank",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "basavatarakam",
+      "name": "Basavatarakam Cancer Hospital",
+      "category": "Health",
+      "thumbnail": "./model-library/thumbnails/basavatarakam.jpg?v=7ff415a979",
+      "model": "./model-library/models/basavatarakam.bin.gz?v=eb995cb3de",
+      "city": "./?site=basavatarakam",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/basavatarakam-indo-american-cancer-hospital_nbtrmcf-amaravati-cancercare-activity-7455970340830175232-v8MB",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/construction-begins-for-new-campus-of-basavatarakam-cancer-hospital-in-amaravati-1954031",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "kims",
+      "name": "KIMS Amaravati Hospital",
+      "category": "Health",
+      "thumbnail": "./model-library/thumbnails/kims.jpg?v=a6700b2fbd",
+      "model": "./model-library/models/kims.bin.gz?v=f3ae11d405",
+      "city": "./?site=kims",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://nsearchives.nseindia.com/corporate/KIMS_08052026193914_Disclosure_to_SE_Amravati_Land.pdf",
+          "label": "nsearchives.nseindia.com"
+        }
+      ]
+    },
+    {
+      "id": "lvpei",
+      "name": "LVPEI — Sudha & Venkat Jasti Campus",
+      "category": "Health",
+      "thumbnail": "./model-library/thumbnails/lvpei.jpg?v=3354c1070e",
+      "model": "./model-library/models/lvpei.bin.gz?v=057334034b",
+      "city": "./?site=lvpei",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.lvpei.org/news/cm-chandrababu-naidu-breaks-ground-lvpei-amravati-campus/",
+          "label": "lvpei.org"
+        },
+        {
+          "url": "https://www.lvpei.org/wp-content/uploads/2026/09/A-Vision-of-LVPEI-in-Amaravati-.pdf",
+          "label": "lvpei.org"
+        }
+      ]
+    },
+    {
+      "id": "agc-d-05c",
+      "name": "AIS Housing — D-05C",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-d-05c.jpg?v=0953b0a423",
+      "model": "./model-library/models/agc-d-05c.bin.gz?v=027db3e87a",
+      "city": "./?site=agc-d-05c",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-h-17a",
+      "name": "GO Apartments Type 1 and 2 — H-17A",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-h-17a.jpg?v=fe61e23e88",
+      "model": "./model-library/models/agc-h-17a.bin.gz?v=e9dff5c699",
+      "city": "./?site=agc-h-17a",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-h-22c",
+      "name": "GO Apartments Type 1 and 2 — H-22C",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-h-22c.jpg?v=42eb16184c",
+      "model": "./model-library/models/agc-h-22c.bin.gz?v=3a74ee0724",
+      "city": "./?site=agc-h-22c",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "governor-complex",
+      "name": "Governor residence / Lok Bhavan complex",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/governor-complex.jpg?v=e9395ae918",
+      "model": "./model-library/models/governor-complex.bin.gz?v=e2e50b6eca",
+      "city": "./?site=governor-complex",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDADOCS/GOSACTSRULES/Capital%20City/01~16202025MAUD_RT1115_E.pdf",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdadocs/Environment_New/Amaravati%20Capital%20City%20and%20Inter%20Linked%20Projects/Governors%20Residence%20Complex%20-%20Environmental%20Clearance/CTE%20Copy%20-%20Governor's%20Residence%20Complex.pdf",
+          "label": "crda.ap.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "agc-h-03b",
+      "name": "Group D Housing — H-03B",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-h-03b.jpg?v=948ab1696e",
+      "model": "./model-library/models/agc-h-03b.bin.gz?v=9fef3f8d42",
+      "city": "./?site=agc-h-03b",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "happynest",
+      "name": "HappyNest — twelve residential towers",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/happynest.jpg?v=0bd45e40bc",
+      "model": "./model-library/models/happynest.bin.gz?v=9a0742030d",
+      "city": "./?site=happynest",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.youtube.com/watch?v=JFUMhS02pZE",
+          "label": "youtube.com"
+        },
+        {
+          "url": "https://crda.ap.gov.in/apcrdav2/Views/EnvironmentWeb.aspx",
+          "label": "crda.ap.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "agc-f-11",
+      "name": "Judge's Housing — F-11",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-f-11.jpg?v=1c9aaa79cd",
+      "model": "./model-library/models/agc-f-11.bin.gz?v=c242143011",
+      "city": "./?site=agc-f-11",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-d-11b",
+      "name": "MLA / MLC Housing — D-11B",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-d-11b.jpg?v=3e996ccd68",
+      "model": "./model-library/models/agc-d-11b.bin.gz?v=fee5bc0548",
+      "city": "./?site=agc-d-11b",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-d-16b",
+      "name": "MLA / MLC Housing — D-16B",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-d-16b.jpg?v=097d0d4b8e",
+      "model": "./model-library/models/agc-d-16b.bin.gz?v=5545437aa8",
+      "city": "./?site=agc-d-16b",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-g-04a",
+      "name": "NGO Apartments — G-04A",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-g-04a.jpg?v=14a355cc20",
+      "model": "./model-library/models/agc-g-04a.bin.gz?v=74b359c522",
+      "city": "./?site=agc-g-04a",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-g-05c",
+      "name": "NGO Apartments — G-05C",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-g-05c.jpg?v=5077d3c7e4",
+      "model": "./model-library/models/agc-g-05c.bin.gz?v=2a4d0ba5d6",
+      "city": "./?site=agc-g-05c",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-g-07a",
+      "name": "NGO Apartments — G-07A",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-g-07a.jpg?v=3b8d76087f",
+      "model": "./model-library/models/agc-g-07a.bin.gz?v=9443c8b9a9",
+      "city": "./?site=agc-g-07a",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-g-08a",
+      "name": "NGO Apartments — G-08A",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-g-08a.jpg?v=8e392dc108",
+      "model": "./model-library/models/agc-g-08a.bin.gz?v=825862f354",
+      "city": "./?site=agc-g-08a",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-g-09c",
+      "name": "NGO Apartments — G-09C",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-g-09c.jpg?v=be5f9489b5",
+      "model": "./model-library/models/agc-g-09c.bin.gz?v=1b8803ff2e",
+      "city": "./?site=agc-g-09c",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-g-10b",
+      "name": "NGO Apartments — G-10B",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-g-10b.jpg?v=5b09fe318a",
+      "model": "./model-library/models/agc-g-10b.bin.gz?v=591c492242",
+      "city": "./?site=agc-g-10b",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "agc-d-08",
+      "name": "Principal Sec Housing — D-08",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/agc-d-08.jpg?v=dc05b180bf",
+      "model": "./model-library/models/agc-d-08.bin.gz?v=87dfb40648",
+      "city": "./?site=agc-d-08",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
+          "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.deccanchronicle.com/southern-states/andhra-pradesh/no-elections-in-amaravati-land-pooling-villages-for-now-1994776",
+          "label": "deccanchronicle.com"
+        }
+      ]
+    },
+    {
+      "id": "rbi-residential",
+      "name": "Reserve Bank of India staff residences",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/rbi-residential.jpg?v=e04cb4a884",
+      "model": "./model-library/models/rbi-residential.bin.gz?v=5d96aa6762",
+      "city": "./?site=rbi-residential",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://rbi.org.in/scripts/BS_ViewTendersIDDetails.aspx?TId=4742",
+          "label": "rbi.org.in"
+        },
+        {
+          "url": "https://www.nbccindia.in/webEnglish/news",
+          "label": "nbccindia.in"
+        }
+      ]
+    },
+    {
+      "id": "sbi-housing",
+      "name": "SBI staff residences",
+      "category": "Homes",
+      "thumbnail": "./model-library/thumbnails/sbi-housing.jpg?v=9fbe8df824",
+      "model": "./model-library/models/sbi-housing.bin.gz?v=258e8a2de0",
+      "city": "./?site=sbi-housing",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://sbi.bank.in/documents/39129/51516783/NOTICE%2BINVITING%2BTENDER20260924125309974.pdf/d9f5ce1e-e9c3-bf0d-6667-bab80761c2ad?download=true&t=1790254390927&version=2.0",
+          "label": "sbi.bank.in"
+        }
+      ]
+    },
+    {
+      "id": "courtyard",
+      "name": "Courtyard by Marriott Amaravati",
+      "category": "Hospitality",
+      "thumbnail": "./model-library/thumbnails/courtyard.jpg?v=a38c358ae2",
+      "model": "./model-library/models/courtyard.bin.gz?v=11900cd7e0",
+      "city": "./?site=courtyard",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2026/May/09/marriott-hotel-to-come-up-in-amaravati",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "crowne-plaza",
+      "name": "Crowne Plaza Amaravati",
+      "category": "Hospitality",
+      "thumbnail": "./model-library/thumbnails/crowne-plaza.jpg?v=5c457a8f03",
+      "model": "./model-library/models/crowne-plaza.bin.gz?v=a7b4fba81f",
+      "city": "./?site=crowne-plaza",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://crda.ap.gov.in/APCRDACOMMUNI/Media/Articlesdocs/CRDAMU1385.pdf",
+          "label": "crda.ap.gov.in"
+        }
+      ]
+    },
+    {
+      "id": "doubletree",
+      "name": "DoubleTree by Hilton Amaravati",
+      "category": "Hospitality",
+      "thumbnail": "./model-library/thumbnails/doubletree.jpg?v=74b9c21b87",
+      "model": "./model-library/models/doubletree.bin.gz?v=053300c75b",
+      "city": "./?site=doubletree",
+      "references": [
+        {
+          "image": "./model-library/references/doubletree.webp",
+          "source": "https://malaxmiprojects.com/hospitality/",
+          "credit": "Malaxmi",
+          "date": "2019 concept",
+          "label": "Concept reference",
+          "originalImage": "https://malaxmiprojects.com/wp-content/uploads/2019/06/hotel2.jpg"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://malaxmiprojects.com/hospitality/",
+          "label": "malaxmiprojects.com"
+        },
+        {
+          "url": "https://malaxmiprojects.com/wp-content/uploads/2019/06/hotel2.jpg",
+          "label": "malaxmiprojects.com"
+        },
+        {
+          "url": "https://propnewstime.com/latestnewsstories/Mjc0NDg%3D/bhumi-pooja-marks-start-of-doubletree-by-hilton-hotel-and-convention-center-in-amaravati",
+          "label": "propnewstime.com"
+        }
+      ]
+    },
+    {
+      "id": "rail-conventional",
+      "name": "Amaravati conventional railway connection",
+      "category": "Infrastructure",
+      "thumbnail": "./model-library/thumbnails/rail-conventional.jpg?v=a932ee2c68",
+      "model": "./model-library/models/rail-conventional.bin.gz?v=f746957a88",
+      "city": "./?site=rail-conventional",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://sansad.in/getFile/loksabhaquestions/annex/185/AU4533_HugKtk.pdf?source=pqals",
+          "label": "sansad.in"
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "name": "Amaravati Energy Stations",
+      "category": "Infrastructure",
+      "thumbnail": "./model-library/thumbnails/energy.jpg?v=b282519cac",
+      "model": "./model-library/models/energy.bin.gz?v=7717f6fc70",
+      "city": "./?site=energy",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.linkedin.com/posts/amaravatithepeoplescapital_amaravati-apcrda-prajarajadhani-activity-7498987981161156608-8Fys",
+          "label": "linkedin.com"
+        },
+        {
+          "url": "https://newsly-ai.com/article/apcrda-iocl-sign-mou-to-develop-green-energy-infrastructure-in-amaravati-7766192b",
+          "label": "newsly-ai.com"
+        }
+      ]
+    },
+    {
+      "id": "transport",
+      "name": "Seed Access Road — steel bridges",
+      "category": "Infrastructure",
+      "thumbnail": "./model-library/thumbnails/transport.jpg?v=e427d6166f",
+      "model": "./model-library/models/transport.bin.gz?v=54866b22b9",
+      "city": "./?site=transport",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2026/Aug/14/cm-naidu-inaugurates-primary-gateway-to-capital-region",
+          "label": "newindianexpress.com"
+        },
+        {
+          "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2026/Nov/30/ports-roads-and-rail-network-set-to-power-amaravati-economic-regions-growth",
+          "label": "newindianexpress.com"
+        }
+      ]
+    },
+    {
+      "id": "quantum-t1",
+      "name": "Quantum Valley office tower T1",
+      "category": "Technology",
+      "thumbnail": "./model-library/thumbnails/quantum-t1.jpg?v=494ac33751",
+      "model": "./model-library/models/quantum-t1.bin.gz?v=41d044c830",
+      "city": "./?site=quantum-t1",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.larsentoubro.com/pressreleases/2026/2026-10-21-lt-wins-orders-large-in-new-delhi-and-andhra-pradesh",
+          "label": "larsentoubro.com"
+        },
+        {
+          "url": "https://www.thehansindia.com/andhra-pradesh/minister-narayana-laid-stone-for-quantum-valley-towers-in-amaravati-1132082",
+          "label": "thehansindia.com"
+        }
+      ]
+    },
+    {
+      "id": "quantum-t2",
+      "name": "Quantum Valley office tower T2",
+      "category": "Technology",
+      "thumbnail": "./model-library/thumbnails/quantum-t2.jpg?v=bf7d6675a1",
+      "model": "./model-library/models/quantum-t2.bin.gz?v=4e3c8e0ab1",
+      "city": "./?site=quantum-t2",
+      "references": [],
+      "sources": [
+        {
+          "url": "https://www.larsentoubro.com/pressreleases/2026/2026-10-21-lt-wins-orders-large-in-new-delhi-and-andhra-pradesh",
+          "label": "larsentoubro.com"
+        },
+        {
+          "url": "https://www.thehansindia.com/andhra-pradesh/minister-narayana-laid-stone-for-quantum-valley-towers-in-amaravati-1132082",
+          "label": "thehansindia.com"
+        }
+      ]
+    }
+  ]
+}
