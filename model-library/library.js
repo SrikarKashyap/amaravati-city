@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s),dialog=$('#model-dialog');
 const MANIFEST_URL='./model-library/manifest.json?v=4371a143c8';
-const VIEWER_URL='./viewer.bundle.js?v=4b7e8e291f';
+const VIEWER_URL='./viewer.bundle.js?v=1642a1eefb';
 let models=[],filtered=[],selected=null,viewer=null,viewerModule=null,openToken=0,lastTrigger=null;
 function image(src,alt,classes=''){const img=document.createElement('img');img.src=src;img.alt=alt;img.className=classes;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';return img}
 function external(url,label){const a=document.createElement('a');a.href=url;a.textContent=label;a.target='_blank';a.rel='noopener';return a}
