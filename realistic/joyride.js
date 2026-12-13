@@ -13,6 +13,7 @@ export function installJoyride({showPanel,details,assemblyModel,setMode,masterpl
   ['.transport-guide','Roads and transit','Explore road corridors, highlight reserved bus lanes and view the MRT masterplan.',()=>{showPanel('city-guide');const section=$('.transport-guide');if(section)section.open=true;}],
   ['.guide-documents','Planning and investment','Find the official city master plans, development presentation and university investment prospectus here.',()=>showPanel('city-guide')],
   ['#open-projects','Every destination in one place','Places lists the landmarks, campuses and district venues, grouped for easy browsing.',reset],
+  ['#confirmed-buildings-toggle','Confirmed buildings','Show located confirmed projects and clear illustrative infill from undeveloped plots.',()=>showPanel('projects')],
   ['#project-search','Find your next stop','Search by building, campus or venue name to narrow the list.',()=>showPanel('projects')],
   ['#building-info','Get to know a destination','Select a place to frame its model and open its details.',()=>details(assemblyModel)],
   ['.project-pagination','Keep exploring','Use Previous and Next to move between destinations. Left and right arrow keys work while this panel is open.',()=>details(assemblyModel)],

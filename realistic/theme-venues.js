@@ -2,7 +2,7 @@ import * as T from 'three';
 
 const PI=Math.PI;
 export function buildThemeVenues(scene,city,architecture,m,planning,definitions,{mobile=false,preparedThemes=null}={}){
- if(preparedThemes){const previous=city.omitBuilding;city.omitBuilding=(key,index,x,z)=>preparedThemes.reserves.some(r=>Math.abs(x-r.x)<r.w/2&&Math.abs(z-r.z)<r.d/2)||previous(key,index,x,z);return preparedThemes;}
+ if(preparedThemes){const previous=city.omitBuilding;city.omitBuilding=(key,index,x,z)=>!city.confirmedBuildingsOnly&&preparedThemes.reserves.some(r=>Math.abs(x-r.x)<r.w/2&&Math.abs(z-r.z)<r.d/2)||previous(key,index,x,z);return preparedThemes;}
  const records=[],reserves=[],trees=[];
  const mat=(color,roughness=.75)=>new T.MeshStandardMaterial({color,roughness});
  const turf=mat(0x447448),track=mat(0x9c5446),blue=mat(0x416f86),ochre=mat(0xc8ac77),rose=mat(0xb48c75),white=mat(0xe4e7df),paving=m.stone;
@@ -152,7 +152,7 @@ export function buildThemeVenues(scene,city,architecture,m,planning,definitions,
  }
  const intersects=(b,r,pad=0)=>Math.abs(b.x-r.x)<(b.w+r.w)/2+pad&&Math.abs(b.z-r.z)<(b.d+r.d)/2+pad;
  if(planning.layout){planning.layout={...planning.layout,buildings:planning.layout.buildings.filter(b=>!reserves.some(r=>intersects(b,r,4))),trees:[...candidateTrees.filter(p=>!reserves.some(r=>Math.abs(p.x-r.x)<r.w/2+2&&Math.abs(p.z-r.z)<r.d/2+2)),...trees]};}
- city.omitBuilding=(key,index,x,z)=>reserves.some(r=>Math.abs(x-r.x)<r.w/2&&Math.abs(z-r.z)<r.d/2)||contextOmit(key,index,x,z);
+ city.omitBuilding=(key,index,x,z)=>!city.confirmedBuildingsOnly&&reserves.some(r=>Math.abs(x-r.x)<r.w/2&&Math.abs(z-r.z)<r.d/2)||contextOmit(key,index,x,z);
  return{records,reserves,trees,byDistrict:id=>records.filter(r=>r.site.district===id)};
 }
 function category(district){return {'sports-city':'Sports & recreation','media-city':'Arts & culture','health-city':'Health & wellness','knowledge-city':'Education & research','electronics-city':'Technology','finance-city':'Business & finance','justice-city':'Justice','government-city':'Government & civic','tourism-city':'Tourism & hospitality'}[district];}

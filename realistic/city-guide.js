@@ -1,5 +1,5 @@
 export function installCityGuide({initialDistrict,themeVenues,details,data,groups,camera,controls,city,showPanel,focus,setMode,districtViews={},presentationViews=[],onView=()=>{}}){
- const $=s=>document.querySelector(s),content=$('#guide-content'),districtButtons=new Map();
+ const $=s=>document.querySelector(s),content=$('#guide-content'),districtButtons=new Map(),destinationButtons=new Map();
  const views=document.createElement('section');views.className='presentation-views';views.setAttribute('aria-label','Featured views');for(const view of presentationViews){const button=document.createElement('button');button.textContent=view.name;button.onclick=()=>onView(view);views.append(button);}content.append(views);
  const themes={
   'government-city':['Government City','Public administration','Assembly, Secretariat and state administration.'],
@@ -20,7 +20,7 @@ export function installCityGuide({initialDistrict,themeVenues,details,data,group
   button.onclick=()=>{showPanel();setMode('orbit');const venues=themeVenues.byDistrict(d.id),view=districtViews[d.id],cx=view?.x??(venues.length?venues.reduce((n,r)=>n+r.group.position.x,0)/venues.length:d.e),cz=view?.z??(venues.length?venues.reduce((n,r)=>n+r.group.position.z,0)/venues.length:d.s),extent=venues.length?Math.max(...venues.map(r=>Math.hypot(r.group.position.x-cx,r.group.position.z-cz)+(r.radius||100))):1200,range=view?.range||Math.max(1000,extent*1.65),y=city.ground(cx,cz)||0;camera.position.set(cx+range*(view?.offsetX??.85),y+range*(view?.elevation??.85),cz+range*(view?.offsetZ??1));controls.target.set(cx,y,cz);controls.update();const u=new URL(location.href);u.searchParams.set('district',d.id);u.searchParams.delete('site');u.searchParams.delete('view');history.replaceState(null,'',u);};
   districtButtons.set(d.id,button);
   const p=document.createElement('p');p.textContent=info[2];card.append(button,p);
-  const destinations=document.createElement('div');destinations.className='guide-destinations';const nearby=[...groups.filter(r=>r.site.kind!=='district-amenity'&&(r.site.district===d.id||d.id==='knowledge-city'&&/vit-|srm-|amrita|nid-ap|bits|quantum/.test(r.site.id))),...themeVenues.byDistrict(d.id)];for(const r of nearby){const b=document.createElement('button');b.textContent=r.site.name;b.onclick=()=>details(r);destinations.append(b);}card.append(destinations);
+  const destinations=document.createElement('div');destinations.className='guide-destinations';const nearby=[...groups.filter(r=>r.site.kind!=='district-amenity'&&(r.site.district===d.id||d.id==='knowledge-city'&&/vit-|srm-|amrita|nid-ap|bits|quantum/.test(r.site.id))),...themeVenues.byDistrict(d.id)];for(const r of nearby){const b=document.createElement('button');b.textContent=r.site.name;b.onclick=()=>details(r);destinationButtons.set(b,r);destinations.append(b);}card.append(destinations);
   content.append(card);
  }
  const documents=document.createElement('section');documents.className='guide-documents';const h=document.createElement('h3');h.textContent='Planning & investment';const p=document.createElement('p');p.textContent='Explore APCRDA’s sector opportunities, city strategy and university prospectus.';documents.append(h,
@@ -33,5 +33,5 @@ export function installCityGuide({initialDistrict,themeVenues,details,data,group
  $('#open-guide').onclick=()=>{showPanel($('#city-guide').hidden?'city-guide':null);$('#open-guide').setAttribute('aria-expanded',String(!$('#city-guide').hidden));};$('#close-guide').onclick=()=>showPanel();
  const openDistrict=id=>districtButtons.get(id)?.click();
  const initial=initialDistrict;if(initial){const index=data.districts.findIndex(d=>d.id===initial);if(index>=0)content.querySelectorAll('.district-view')[index]?.click();}
- return {openDistrict};
+ return {openDistrict,setFilter(predicate){for(const[button,record]of destinationButtons)button.hidden=!predicate(record);}};
 }
