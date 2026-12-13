@@ -129,7 +129,17 @@
         "notes": "Official 2019 construction gallery exists but must not be presented as November 2026 progress. Current status varies by block."
       },
       "placementNote": "Project/site parcel, not as-built building footprint. Construction geometry illustrates the reported stage; exact current floor counts and equipment positions are not verified.",
-      "mappedBuildings": []
+      "mappedBuildings": [],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
+      "designCertainty": "Facade family reconstructed from APCRDA labelled AIS / MLA / GO-I / NGO elevations; existing parcel and model arrangement retained."
     },
     {
       "id": "agc-d-05c",
@@ -301,7 +311,17 @@
           "source": "https://www.openstreetmap.org/way/750542279",
           "kind": "site"
         }
-      ]
+      ],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
+      "designCertainty": "Facade family reconstructed from APCRDA labelled AIS / MLA / GO-I / NGO elevations; existing parcel and model arrangement retained."
     },
     {
       "id": "agc-h-03b",
@@ -606,7 +626,17 @@
           "source": "https://www.openstreetmap.org/way/750542277",
           "kind": "site"
         }
-      ]
+      ],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
+      "designCertainty": "Facade family reconstructed from APCRDA labelled AIS / MLA / GO-I / NGO elevations; existing parcel and model arrangement retained."
     },
     {
       "id": "agc-f-01",
@@ -1194,7 +1224,17 @@
           "source": "https://www.openstreetmap.org/way/888166837",
           "kind": "building"
         }
-      ]
+      ],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/arcop-vip-bungalow.webp",
+          "source": "https://www.arcop.co.in/inner-page-th-sub-category-by-name.php?id=175",
+          "credit": "ARCOP Associates",
+          "label": "VIP housing architect reference",
+          "date": "Architect portfolio"
+        }
+      ],
+      "designCertainty": "Portico, carport and upper pergola from ARCOP VIP housing reference; exact allocation of bungalow variants interpreted."
     },
     {
       "id": "agc-g-09c",
@@ -1383,7 +1423,17 @@
         "notes": "Official 2019 construction gallery exists but must not be presented as November 2026 progress. Current status varies by block."
       },
       "placementNote": "Project/site parcel, not as-built building footprint. Construction geometry illustrates the reported stage; exact current floor counts and equipment positions are not verified.",
-      "mappedBuildings": []
+      "mappedBuildings": [],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
+      "designCertainty": "Facade family reconstructed from APCRDA labelled AIS / MLA / GO-I / NGO elevations; existing parcel and model arrangement retained."
     },
     {
       "id": "agc-g-04a",
@@ -2185,7 +2235,17 @@
           "source": "https://www.openstreetmap.org/way/886661704",
           "kind": "building"
         }
-      ]
+      ],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
+      "designCertainty": "Facade family reconstructed from APCRDA labelled AIS / MLA / GO-I / NGO elevations; existing parcel and model arrangement retained."
     },
     {
       "id": "agc-g-05c",
@@ -2306,7 +2366,17 @@
         "notes": "Official 2019 construction gallery exists but must not be presented as November 2026 progress. Current status varies by block."
       },
       "placementNote": "Project/site parcel, not as-built building footprint. Construction geometry illustrates the reported stage; exact current floor counts and equipment positions are not verified.",
-      "mappedBuildings": []
+      "mappedBuildings": [],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
+      "designCertainty": "Facade family reconstructed from APCRDA labelled AIS / MLA / GO-I / NGO elevations; existing parcel and model arrangement retained."
     },
     {
       "id": "agc-g-10b",
@@ -2459,7 +2529,17 @@
         "notes": "Official 2019 construction gallery exists but must not be presented as November 2026 progress. Current status varies by block."
       },
       "placementNote": "Project/site parcel, not as-built building footprint. Construction geometry illustrates the reported stage; exact current floor counts and equipment positions are not verified.",
-      "mappedBuildings": []
+      "mappedBuildings": [],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
+      "designCertainty": "Facade family reconstructed from APCRDA labelled AIS / MLA / GO-I / NGO elevations; existing parcel and model arrangement retained."
     },
     {
       "id": "agc-d-08",
@@ -4371,7 +4451,17 @@
           "source": "https://www.openstreetmap.org/way/886769641",
           "kind": "building"
         }
-      ]
+      ],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/arcop-vip-bungalow.webp",
+          "source": "https://www.arcop.co.in/inner-page-th-sub-category-by-name.php?id=175",
+          "credit": "ARCOP Associates",
+          "label": "VIP housing architect reference",
+          "date": "Architect portfolio"
+        }
+      ],
+      "designCertainty": "Portico, carport and upper pergola from ARCOP VIP housing reference; exact allocation of bungalow variants interpreted."
     },
     {
       "id": "agc-h-22c",
@@ -4674,7 +4764,17 @@
           "source": "https://www.openstreetmap.org/way/886669050",
           "kind": "building"
         }
-      ]
+      ],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
+      "designCertainty": "Facade family reconstructed from APCRDA labelled AIS / MLA / GO-I / NGO elevations; existing parcel and model arrangement retained."
     },
     {
       "id": "agc-h-17a",
@@ -5166,7 +5266,17 @@
           "source": "https://www.openstreetmap.org/way/886669049",
           "kind": "building"
         }
-      ]
+      ],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
+      "designCertainty": "Facade family reconstructed from APCRDA labelled AIS / MLA / GO-I / NGO elevations; existing parcel and model arrangement retained."
     },
     {
       "id": "agc-e-11",
@@ -6824,7 +6934,17 @@
           "source": "https://www.openstreetmap.org/way/886661707",
           "kind": "building"
         }
-      ]
+      ],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
+      "designCertainty": "Facade family reconstructed from APCRDA labelled AIS / MLA / GO-I / NGO elevations; existing parcel and model arrangement retained."
     },
     {
       "id": "agc-g-08a",
@@ -6941,7 +7061,17 @@
         "notes": "Official 2019 construction gallery exists but must not be presented as November 2026 progress. Current status varies by block."
       },
       "placementNote": "Project/site parcel, not as-built building footprint. Construction geometry illustrates the reported stage; exact current floor counts and equipment positions are not verified.",
-      "mappedBuildings": []
+      "mappedBuildings": [],
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
+      "designCertainty": "Facade family reconstructed from APCRDA labelled AIS / MLA / GO-I / NGO elevations; existing parcel and model arrangement retained."
     },
     {
       "id": "vit-ap",

@@ -1,3 +1,4 @@
+import {buildReferenceBuilding} from './reference-buildings.js';
 import {buildLokBhavan} from './lok-bhavan.js';
 import * as T from 'three';
 import {buildDhyanaBuddha} from './dhyana-buddha.js';
@@ -65,6 +66,8 @@ export function buildProjectDesign(source,site,m,{mobile=false}={}){
  }
  function slopedRoof(x,z,w,d,low,high){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([x-w/2,high,z-d/2,x+w/2,low,z-d/2,x+w/2,low,z+d/2,x-w/2,high,z+d/2],3));g.setIndex([0,2,1,0,3,2]);g.computeVertexNormals();b.add(g,p.roof);}
 
+ const referenceDesign=buildReferenceBuilding(b,site,p,m,{mobile},{block,path,court,parking,entry,tree});
+ if(referenceDesign){source.floor(ox,oz,fit.width,fit.depth,.15,angle);const en=point(0,-D*.46);return {...referenceDesign,projectTrees,entrance:[source.group.position.x+en[0],source.group.position.z+en[1]],radius:Math.max(fit.width,fit.depth)*.55};}
  if(kind==='dhyana-buddha'){const result=buildDhyanaBuddha({...b,group:source.group},m,{mobile}),entry=point(0,-38);return {...result,entrance:[source.group.position.x+entry[0],source.group.position.z+entry[1]],radius:68};}
  if(kind==='central-offices-reference'){
   // PIB, 10 June 2026: connected parking podium, G+13 and G+10 office blocks.

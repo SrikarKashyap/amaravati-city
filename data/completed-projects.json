@@ -996,10 +996,11 @@
       "coordinateOrder": "longitude,latitude",
       "locationNote": "Current GIS BITS70.0204acre parcel in Mandadam/Venkatapalem matches Jan2026 agreement70.011acre location/programme within survey rounding. Not verified completed campus architecture.",
       "scope": "70.011-acre campus in Mandadam/Venkatapalem; agreement Jan30 2026. Three phases, proposed first intake2027. Land agreement does not prove erected buildings.",
-      "designCertainty": "Building/programme confirmed; facade not verified",
+      "designCertainty": "Curved academic courtyard loops, entrance bar, disc auditorium and residential masses reconstructed from March 2026 ministerial design-review boards; dimensions and individual placements interpreted within the retained GIS parcel.",
       "sources": [
         "https://crda.ap.gov.in/crda_norifications/NOT01101333/01~BITS_Pilani_Amaravati_Campus_Land_Sale_Agreement.pdf",
-        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "https://www.ap7am.com/tn/859845/nara-lokesh-reviews-bits-pilani-ai-campus-plans-in-amaravati"
       ],
       "village": "Mandadam,Venkatapalem",
       "locationCertainty": "verified-project-parcel",
@@ -2101,7 +2102,16 @@
           178.23734069109878
         ],
         "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
-      }
+      },
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/bits-review-board.webp",
+          "source": "https://www.ap7am.com/tn/859845/nara-lokesh-reviews-bits-pilani-ai-campus-plans-in-amaravati",
+          "credit": "Ministerial design-review boards photographed by AP7AM",
+          "label": "Campus design review",
+          "date": "13 March 2026"
+        }
+      ]
     },
     {
       "id": "financial-ap-grameena",
@@ -3204,7 +3214,7 @@
       "id": "financial-sbi",
       "name": "SBI Local Head Office",
       "status": "foundation-announced",
-      "modelKind": "financial-office",
+      "modelKind": "sbi-lho-reference",
       "coordinates": [
         80.5117934912674,
         16.536520805335932
@@ -3212,12 +3222,15 @@
       "coordinateOrder": "longitude,latitude",
       "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
       "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
-      "designCertainty": "Building/programme confirmed; facade not verified",
+      "designCertainty": "Massing and facade reconstructed from the published Amaravati design; fitted inside the unchanged GIS parcel. Engineering details interpreted.",
       "sources": [
         "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
         "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
         "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
-        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "https://www.andhrajyothy.com/2026/andhra-pradesh/amaravati-finance-city-bank-offices-sbi-and-bob-construction-plans-revealed-1503896.html",
+        "https://sbi.bank.in/webfiles/uploads/files_2526/10/13102025_1538_PART%20F3.pdf",
+        "https://sbi.bank.in/webfiles/uploads/files_2526/11/101120251212-Pre%20bid%20queries%20responses_SBI%20Amaravati.pdf"
       ],
       "village": "Uddandarayunipalem",
       "locationCertainty": "verified-project-parcel",
@@ -3327,7 +3340,30 @@
         -10093.429666900947,
         -2745.505195400629
       ],
-      "modelStatus": "Completed design study; unpublished elevations interpreted"
+      "modelStatus": "Completed design study; unpublished elevations interpreted",
+      "modelLayout": {
+        "width": 110,
+        "depth": 110
+      },
+      "modelFit": {
+        "width": 89.04497566223145,
+        "depth": 89.04497566223145,
+        "angle": 0.47171,
+        "offset": [
+          -8.88427873892033,
+          3.482202429764129
+        ],
+        "method": "Aspect-preserving reference envelope inside retained CRDA parcel, 5m parcel and 3m road setback"
+      },
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/sbi-bob-designs.webp",
+          "source": "https://www.andhrajyothy.com/2026/andhra-pradesh/amaravati-finance-city-bank-offices-sbi-and-bob-construction-plans-revealed-1503896.html",
+          "credit": "Andhra Jyothy / published bank design renders",
+          "label": "Published bank designs",
+          "date": "15 March 2026"
+        }
+      ]
     },
     {
       "id": "financial-union-bank",
@@ -3506,7 +3542,7 @@
       "id": "financial-bank-of-baroda",
       "name": "Bank of Baroda",
       "status": "foundation-announced",
-      "modelKind": "financial-office",
+      "modelKind": "bob-reference",
       "coordinates": [
         80.51253745433739,
         16.535767555409333
@@ -3514,12 +3550,13 @@
       "coordinateOrder": "longitude,latitude",
       "locationNote": "Official current institutional/site parcel; exact completed building placement inside parcel remains schematic.",
       "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
-      "designCertainty": "Building/programme confirmed; facade not verified",
+      "designCertainty": "Massing and facade reconstructed from the published Amaravati design; fitted inside the unchanged GIS parcel. Engineering details interpreted.",
       "sources": [
         "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
         "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
         "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
-        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0"
+        "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
+        "https://www.andhrajyothy.com/2026/andhra-pradesh/amaravati-finance-city-bank-offices-sbi-and-bob-construction-plans-revealed-1503896.html"
       ],
       "village": "Uddandarayunipalem",
       "locationCertainty": "verified-project-parcel",
@@ -3663,29 +3700,66 @@
           "width": 29.79619,
           "depth": 24.18528
         }
+      ],
+      "modelLayout": {
+        "width": 40,
+        "depth": 51
+      },
+      "modelFit": {
+        "width": 23.081520080566406,
+        "depth": 29.428938102722167,
+        "angle": -1.09908,
+        "offset": [
+          -12.59817132369244,
+          -3.7726357156266204
+        ],
+        "method": "Aspect-preserving reference envelope inside retained CRDA parcel, 5m parcel and 3m road setback"
+      },
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/sbi-bob-designs.webp",
+          "source": "https://www.andhrajyothy.com/2026/andhra-pradesh/amaravati-finance-city-bank-offices-sbi-and-bob-construction-plans-revealed-1503896.html",
+          "credit": "Andhra Jyothy / published bank design renders",
+          "label": "Published bank designs",
+          "date": "15 March 2026"
+        }
       ]
     },
     {
       "id": "financial-indian-bank",
       "name": "Indian Bank",
       "status": "foundation-announced",
-      "modelKind": "financial-office",
+      "modelKind": "indian-bank-reference",
       "coordinates": null,
       "coordinateOrder": "longitude,latitude",
       "locationNote": "Exact plot unverified; do not invent a surveyed position",
       "scope": "Part of15 offices with foundation ceremony Nov28 2025. Institution and programme confirmed; site-by-site current progress, exact footprint, floor count and final facade unverified.",
-      "designCertainty": "Building/programme confirmed; facade not verified",
+      "designCertainty": "NBCC public tender elevations A-D and floor plans, July 2026. Grid dimensions and levels used; exact mapped parcel remains unverified.",
       "sources": [
         "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
         "https://crda.ap.gov.in/apcrdav2/Views/Statusofeconomicprojectsreport.aspx",
-        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today"
+        "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
+        "https://indianbank.bank.in/documents/20117/518589/6.%20Tender%20drawings%20-%20Indian%20Bank_%20Amravati%201-442026_08_04_08_11_07.pdf/b24e3a7f-e647-707c-6a2b-bc60c34e39f6"
       ],
       "village": "Uddandarayunipalem / Velagapudi financial precinct",
       "modelPlacement": "Unlocated review pavilion until current parcel verified",
       "world": null,
       "polygons": [],
       "bounds": null,
-      "modelStatus": "Completed design study; unpublished elevations interpreted"
+      "modelStatus": "Completed design study; unpublished elevations interpreted",
+      "modelLayout": {
+        "width": 36,
+        "depth": 57
+      },
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/indian-bank-tender.webp",
+          "source": "https://indianbank.bank.in/documents/20117/518589/6.%20Tender%20drawings%20-%20Indian%20Bank_%20Amravati%201-442026_08_04_08_11_07.pdf/b24e3a7f-e647-707c-6a2b-bc60c34e39f6",
+          "credit": "Indian Bank / NBCC / Architect Yetinder Mathur",
+          "label": "Tender design and elevations",
+          "date": "July 2026"
+        }
+      ]
     },
     {
       "id": "financial-nabard",
@@ -5852,11 +5926,12 @@
       ],
       "locationNote": "Official MALAXMI project parcel; exact four-acre hotel portion within the larger parcel is not surveyed here.",
       "scope": "Malaxmi lists four acres,225keys, an800person banquet venue and retail; March2026 foundation ceremony reported.",
-      "designCertainty": "Published programme; unpublished architectural details interpreted.",
+      "designCertainty": "Single G+25 / 110m tower programme and guestroom facade from the project MEP consultant; unseen sides and podium layout interpreted.",
       "sources": [
         "https://malaxmiprojects.com/hospitality/",
         "https://malaxmiprojects.com/wp-content/uploads/2019/06/hotel2.jpg",
-        "https://propnewstime.com/latestnewsstories/Mjc0NDg%3D/bhumi-pooja-marks-start-of-doubletree-by-hilton-hotel-and-convention-center-in-amaravati"
+        "https://propnewstime.com/latestnewsstories/Mjc0NDg%3D/bhumi-pooja-marks-start-of-doubletree-by-hilton-hotel-and-convention-center-in-amaravati",
+        "https://technogroupmep.com/hospitality.html"
       ],
       "sourceDate": "2026-03",
       "modelLayout": {
@@ -6043,15 +6118,24 @@
         "meaning": "Project parcel; individual building placement interpreted"
       },
       "modelFit": {
-        "width": 218.1118301007229,
-        "depth": 87.24473204028915,
+        "width": 89.04369163513184,
+        "depth": 89.04369163513184,
         "angle": 0.47191,
         "offset": [
           0.009087999624171061,
           0.4161025675464316
         ],
-        "method": "Parcel-aligned campus envelope, 5m boundary setback and 3m pavement clearance"
-      }
+        "method": "Aspect-preserving reference envelope inside retained CRDA parcel, 5m parcel and 3m road setback"
+      },
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/doubletree.webp",
+          "source": "https://technogroupmep.com/hospitality.html",
+          "credit": "Techno Group / DoubleTree Amaravati project",
+          "label": "Consultant project reference",
+          "date": "Consultant portfolio"
+        }
+      ]
     },
     {
       "id": "courtyard",

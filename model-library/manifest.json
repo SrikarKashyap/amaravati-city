@@ -313,14 +313,26 @@
       "id": "bits-amaravati",
       "name": "BITS Pilani Amaravati AI+ campus",
       "category": "Education",
-      "thumbnail": "./model-library/thumbnails/bits-amaravati.jpg?v=a078ff4611",
-      "model": "./model-library/models/bits-amaravati.bin.gz?v=1c24198b72",
+      "thumbnail": "./model-library/thumbnails/bits-amaravati.jpg?v=520f24ba03",
+      "model": "./model-library/models/bits-amaravati.bin.gz?v=d6e79b495f",
       "city": "./?site=bits-amaravati&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/bits-review-board.webp",
+          "source": "https://www.ap7am.com/tn/859845/nara-lokesh-reviews-bits-pilani-ai-campus-plans-in-amaravati",
+          "credit": "Ministerial design-review boards photographed by AP7AM",
+          "label": "Campus design review",
+          "date": "13 March 2026"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/crda_norifications/NOT01101333/01~BITS_Pilani_Amaravati_Campus_Land_Sale_Agreement.pdf",
           "label": "crda.ap.gov.in"
+        },
+        {
+          "url": "https://www.ap7am.com/tn/859845/nara-lokesh-reviews-bits-pilani-ai-campus-plans-in-amaravati",
+          "label": "ap7am.com"
         }
       ]
     },
@@ -404,10 +416,18 @@
       "id": "financial-bank-of-baroda",
       "name": "Bank of Baroda",
       "category": "Finance",
-      "thumbnail": "./model-library/thumbnails/financial-bank-of-baroda.jpg?v=2e8d8f1f28",
-      "model": "./model-library/models/financial-bank-of-baroda.bin.gz?v=d3d556682f",
+      "thumbnail": "./model-library/thumbnails/financial-bank-of-baroda.jpg?v=f9afe3c30b",
+      "model": "./model-library/models/financial-bank-of-baroda.bin.gz?v=89d3c0877f",
       "city": "./?site=financial-bank-of-baroda&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/sbi-bob-designs.webp",
+          "source": "https://www.andhrajyothy.com/2026/andhra-pradesh/amaravati-finance-city-bank-offices-sbi-and-bob-construction-plans-revealed-1503896.html",
+          "credit": "Andhra Jyothy / published bank design renders",
+          "label": "Published bank designs",
+          "date": "15 March 2026"
+        }
+      ],
       "sources": [
         {
           "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
@@ -420,6 +440,10 @@
         {
           "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
           "label": "newindianexpress.com"
+        },
+        {
+          "url": "https://www.andhrajyothy.com/2026/andhra-pradesh/amaravati-finance-city-bank-offices-sbi-and-bob-construction-plans-revealed-1503896.html",
+          "label": "andhrajyothy.com"
         }
       ]
     },
@@ -519,10 +543,18 @@
       "id": "financial-indian-bank",
       "name": "Indian Bank",
       "category": "Finance",
-      "thumbnail": "./model-library/thumbnails/financial-indian-bank.jpg?v=e3a987c78e",
-      "model": "./model-library/models/financial-indian-bank.bin.gz?v=32e3a6b006",
+      "thumbnail": "./model-library/thumbnails/financial-indian-bank.jpg?v=1ffe7fbc79",
+      "model": "./model-library/models/financial-indian-bank.bin.gz?v=7a8eb3f4d7",
       "city": null,
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/indian-bank-tender.webp",
+          "source": "https://indianbank.bank.in/documents/20117/518589/6.%20Tender%20drawings%20-%20Indian%20Bank_%20Amravati%201-442026_08_04_08_11_07.pdf/b24e3a7f-e647-707c-6a2b-bc60c34e39f6",
+          "credit": "Indian Bank / NBCC / Architect Yetinder Mathur",
+          "label": "Tender design and elevations",
+          "date": "July 2026"
+        }
+      ],
       "sources": [
         {
           "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
@@ -535,6 +567,10 @@
         {
           "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
           "label": "newindianexpress.com"
+        },
+        {
+          "url": "https://indianbank.bank.in/documents/20117/518589/6.%20Tender%20drawings%20-%20Indian%20Bank_%20Amravati%201-442026_08_04_08_11_07.pdf/b24e3a7f-e647-707c-6a2b-bc60c34e39f6",
+          "label": "indianbank.bank.in"
         }
       ]
     },
@@ -699,10 +735,18 @@
       "id": "financial-sbi",
       "name": "SBI Local Head Office",
       "category": "Finance",
-      "thumbnail": "./model-library/thumbnails/financial-sbi.jpg?v=78ead94f41",
-      "model": "./model-library/models/financial-sbi.bin.gz?v=9b2fe26fd6",
+      "thumbnail": "./model-library/thumbnails/financial-sbi.jpg?v=6d0fc5e364",
+      "model": "./model-library/models/financial-sbi.bin.gz?v=85b4a495e7",
       "city": "./?site=financial-sbi&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/sbi-bob-designs.webp",
+          "source": "https://www.andhrajyothy.com/2026/andhra-pradesh/amaravati-finance-city-bank-offices-sbi-and-bob-construction-plans-revealed-1503896.html",
+          "credit": "Andhra Jyothy / published bank design renders",
+          "label": "Published bank designs",
+          "date": "15 March 2026"
+        }
+      ],
       "sources": [
         {
           "url": "https://www.linkedin.com/posts/state-bank-of-india_sbi-thebankertoeveryindian-amaravati-activity-7400365402867929090-_pU3",
@@ -715,6 +759,18 @@
         {
           "url": "https://www.newindianexpress.com/amp/story/states/andhra-pradesh/2025/Nov/28/foundation-stone-for-financial-institutions-to-be-laid-in-amaravati-today",
           "label": "newindianexpress.com"
+        },
+        {
+          "url": "https://www.andhrajyothy.com/2026/andhra-pradesh/amaravati-finance-city-bank-offices-sbi-and-bob-construction-plans-revealed-1503896.html",
+          "label": "andhrajyothy.com"
+        },
+        {
+          "url": "https://sbi.bank.in/webfiles/uploads/files_2526/10/13102025_1538_PART%20F3.pdf",
+          "label": "sbi.bank.in"
+        },
+        {
+          "url": "https://sbi.bank.in/webfiles/uploads/files_2526/11/101120251212-Pre%20bid%20queries%20responses_SBI%20Amaravati.pdf",
+          "label": "sbi.bank.in"
         }
       ]
     },
@@ -838,10 +894,18 @@
       "id": "agc-d-05c",
       "name": "AIS Housing — D-05C",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-d-05c.jpg?v=0953b0a423",
-      "model": "./model-library/models/agc-d-05c.bin.gz?v=027db3e87a",
+      "thumbnail": "./model-library/thumbnails/agc-d-05c.jpg?v=79ee8dbff4",
+      "model": "./model-library/models/agc-d-05c.bin.gz?v=4d34627f05",
       "city": "./?site=agc-d-05c&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -857,10 +921,18 @@
       "id": "agc-h-17a",
       "name": "GO Apartments Type 1 and 2 — H-17A",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-h-17a.jpg?v=fe61e23e88",
-      "model": "./model-library/models/agc-h-17a.bin.gz?v=e9dff5c699",
+      "thumbnail": "./model-library/thumbnails/agc-h-17a.jpg?v=c704db18fe",
+      "model": "./model-library/models/agc-h-17a.bin.gz?v=8b0e229d64",
       "city": "./?site=agc-h-17a&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -876,10 +948,18 @@
       "id": "agc-h-22c",
       "name": "GO Apartments Type 1 and 2 — H-22C",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-h-22c.jpg?v=42eb16184c",
-      "model": "./model-library/models/agc-h-22c.bin.gz?v=3a74ee0724",
+      "thumbnail": "./model-library/thumbnails/agc-h-22c.jpg?v=459a708a46",
+      "model": "./model-library/models/agc-h-22c.bin.gz?v=2956193146",
       "city": "./?site=agc-h-22c&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -966,10 +1046,18 @@
       "id": "agc-f-11",
       "name": "Judge's Housing — F-11",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-f-11.jpg?v=1c9aaa79cd",
-      "model": "./model-library/models/agc-f-11.bin.gz?v=c242143011",
+      "thumbnail": "./model-library/thumbnails/agc-f-11.jpg?v=2362539e6b",
+      "model": "./model-library/models/agc-f-11.bin.gz?v=3fc75a3ce5",
       "city": "./?site=agc-f-11&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/arcop-vip-bungalow.webp",
+          "source": "https://www.arcop.co.in/inner-page-th-sub-category-by-name.php?id=175",
+          "credit": "ARCOP Associates",
+          "label": "VIP housing architect reference",
+          "date": "Architect portfolio"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -985,10 +1073,18 @@
       "id": "agc-d-11b",
       "name": "MLA / MLC Housing — D-11B",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-d-11b.jpg?v=3e996ccd68",
-      "model": "./model-library/models/agc-d-11b.bin.gz?v=fee5bc0548",
+      "thumbnail": "./model-library/thumbnails/agc-d-11b.jpg?v=aed95f4433",
+      "model": "./model-library/models/agc-d-11b.bin.gz?v=25795db8f5",
       "city": "./?site=agc-d-11b&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -1004,10 +1100,18 @@
       "id": "agc-d-16b",
       "name": "MLA / MLC Housing — D-16B",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-d-16b.jpg?v=097d0d4b8e",
-      "model": "./model-library/models/agc-d-16b.bin.gz?v=5545437aa8",
+      "thumbnail": "./model-library/thumbnails/agc-d-16b.jpg?v=e951ff1582",
+      "model": "./model-library/models/agc-d-16b.bin.gz?v=d9ada6098f",
       "city": "./?site=agc-d-16b&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -1023,10 +1127,18 @@
       "id": "agc-g-04a",
       "name": "NGO Apartments — G-04A",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-g-04a.jpg?v=14a355cc20",
-      "model": "./model-library/models/agc-g-04a.bin.gz?v=74b359c522",
+      "thumbnail": "./model-library/thumbnails/agc-g-04a.jpg?v=6ef49ba904",
+      "model": "./model-library/models/agc-g-04a.bin.gz?v=7e8f0742dc",
       "city": "./?site=agc-g-04a&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -1042,10 +1154,18 @@
       "id": "agc-g-05c",
       "name": "NGO Apartments — G-05C",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-g-05c.jpg?v=5077d3c7e4",
-      "model": "./model-library/models/agc-g-05c.bin.gz?v=2a4d0ba5d6",
+      "thumbnail": "./model-library/thumbnails/agc-g-05c.jpg?v=e5a7853b56",
+      "model": "./model-library/models/agc-g-05c.bin.gz?v=ef9744c345",
       "city": "./?site=agc-g-05c&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -1061,10 +1181,18 @@
       "id": "agc-g-07a",
       "name": "NGO Apartments — G-07A",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-g-07a.jpg?v=3b8d76087f",
-      "model": "./model-library/models/agc-g-07a.bin.gz?v=9443c8b9a9",
+      "thumbnail": "./model-library/thumbnails/agc-g-07a.jpg?v=95514f655f",
+      "model": "./model-library/models/agc-g-07a.bin.gz?v=74eaf55dd3",
       "city": "./?site=agc-g-07a&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -1080,10 +1208,18 @@
       "id": "agc-g-08a",
       "name": "NGO Apartments — G-08A",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-g-08a.jpg?v=8e392dc108",
-      "model": "./model-library/models/agc-g-08a.bin.gz?v=825862f354",
+      "thumbnail": "./model-library/thumbnails/agc-g-08a.jpg?v=0dc3b218ee",
+      "model": "./model-library/models/agc-g-08a.bin.gz?v=63e0d5797a",
       "city": "./?site=agc-g-08a&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -1099,10 +1235,18 @@
       "id": "agc-g-09c",
       "name": "NGO Apartments — G-09C",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-g-09c.jpg?v=be5f9489b5",
-      "model": "./model-library/models/agc-g-09c.bin.gz?v=1b8803ff2e",
+      "thumbnail": "./model-library/thumbnails/agc-g-09c.jpg?v=26d9393f2e",
+      "model": "./model-library/models/agc-g-09c.bin.gz?v=2ec57d3d32",
       "city": "./?site=agc-g-09c&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -1118,10 +1262,18 @@
       "id": "agc-g-10b",
       "name": "NGO Apartments — G-10B",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-g-10b.jpg?v=5b09fe318a",
-      "model": "./model-library/models/agc-g-10b.bin.gz?v=591c492242",
+      "thumbnail": "./model-library/thumbnails/agc-g-10b.jpg?v=1db3eca40e",
+      "model": "./model-library/models/agc-g-10b.bin.gz?v=1b12534231",
       "city": "./?site=agc-g-10b&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/crda-government-housing.webp",
+          "source": "https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32",
+          "credit": "APCRDA",
+          "label": "Labelled housing elevations",
+          "date": "2017 published scheme"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -1137,10 +1289,18 @@
       "id": "agc-d-08",
       "name": "Principal Sec Housing — D-08",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/agc-d-08.jpg?v=dc05b180bf",
-      "model": "./model-library/models/agc-d-08.bin.gz?v=87dfb40648",
+      "thumbnail": "./model-library/thumbnails/agc-d-08.jpg?v=63dad80f46",
+      "model": "./model-library/models/agc-d-08.bin.gz?v=17748bcda2",
       "city": "./?site=agc-d-08&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/arcop-vip-bungalow.webp",
+          "source": "https://www.arcop.co.in/inner-page-th-sub-category-by-name.php?id=175",
+          "credit": "ARCOP Associates",
+          "label": "VIP housing architect reference",
+          "date": "Architect portfolio"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDAV2/Views/gallery.aspx",
@@ -1220,17 +1380,16 @@
       "id": "doubletree",
       "name": "DoubleTree by Hilton Amaravati",
       "category": "Hospitality",
-      "thumbnail": "./model-library/thumbnails/doubletree.jpg?v=74b9c21b87",
-      "model": "./model-library/models/doubletree.bin.gz?v=053300c75b",
+      "thumbnail": "./model-library/thumbnails/doubletree.jpg?v=15be8fd9f2",
+      "model": "./model-library/models/doubletree.bin.gz?v=f7e10a4c78",
       "city": "./?site=doubletree&view=city",
       "references": [
         {
           "image": "./model-library/references/doubletree.webp",
-          "source": "https://malaxmiprojects.com/hospitality/",
-          "credit": "Malaxmi",
-          "date": "2019 concept",
-          "label": "Concept reference",
-          "originalImage": "https://malaxmiprojects.com/wp-content/uploads/2019/06/hotel2.jpg"
+          "source": "https://technogroupmep.com/hospitality.html",
+          "credit": "Techno Group / DoubleTree Amaravati project",
+          "label": "Consultant project reference",
+          "date": "Consultant portfolio"
         }
       ],
       "sources": [
@@ -1245,6 +1404,10 @@
         {
           "url": "https://propnewstime.com/latestnewsstories/Mjc0NDg%3D/bhumi-pooja-marks-start-of-doubletree-by-hilton-hotel-and-convention-center-in-amaravati",
           "label": "propnewstime.com"
+        },
+        {
+          "url": "https://technogroupmep.com/hospitality.html",
+          "label": "technogroupmep.com"
         }
       ]
     },

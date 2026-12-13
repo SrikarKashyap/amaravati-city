@@ -1,3 +1,4 @@
+import {governmentApartment,governmentBungalow} from './government-housing.js';
 import * as T from 'three';
 import {buildProjectDesign} from './project-designs.js';
 import {mergeGeometries} from 'three/addons/BufferGeometryUtils.js';
@@ -111,6 +112,7 @@ export function buildCompletedCity(scene,city,sites,m,additions=[],{mobile=false
  const housingWall=mobile?m.concrete.clone():m.concrete;
  if(mobile)applyArchitectureMaterial(housingWall,'housing');
  function apartment(b,x,z,w,d,h,compound=false){
+  if(!compound&&governmentApartment(b,m,x,z,w,d,h,{mobile})){b.collider(x,z,w,d);buildingCount++;return;}
   if(compound){b.box(x,0,z,w*.20,h,d,housingWall);for(const r of[-1,0,1])b.box(x,0,z+r*d*.36,w,h,d*.26,housingWall);}else b.box(x,0,z,w,h,d,housingWall);b.box(x,0,z,w*.14,h+.6,d+1,m.ivory);
   for(let y=3;y<h-1;y+=3.2)for(const s of[-1,1])for(let xx=-w/2+3;xx<w/2-1;xx+=5.4){b.box(x+xx,y,z+s*(d/2+.1),2.3,1.8,.15,m.glass);b.box(x+xx,y-.2,z+s*(d/2+1.1),3.4,.18,2.1,m.ivory);b.box(x+xx,y,z+s*(d/2+2),3.4,.9,.08,m.silver)}
   if(!mobile)for(const side of[-1,1])for(let y=3;y<h-1;y+=3.2)for(let zz=-d/2+3;zz<d/2-1;zz+=5){b.box(x+side*(w/2+.1),y,z+zz,.14,1.8,2.2,m.glass);b.box(x+side*(w/2+.3),y-1,z+zz,.65,.13,3.2,m.ivory);}
@@ -127,10 +129,10 @@ export function buildCompletedCity(scene,city,sites,m,additions=[],{mobile=false
    for(const side of[-1,1]){b.box(side*w*.13,.13,0,3,.08,d*.6,m.stone);for(let j=-3;j<=3;j++)b.box(side*w*.13,.2,j*d*.07,.2,.8,.2,m.lamp);}
    b.box(w*.44,.15,0,w*.065,.04,d*.22,m.seat);for(const edge of[-1,1])b.box(w*.44+edge*w*.027,.2,0,.08,.03,d*.21,m.paint);
   }
-  else if(/principal|judge/i.test(site.name)){for(let i=0;i<4;i++)for(let j=0;j<5;j++){const xx=(i-1.5)*Math.min(62,w/4.4),zz=(j-2)*Math.min(72,d/5.4);b.box(xx,0,zz,21,6.6,23,m.concrete);b.box(xx+5,6.6,zz-3,15,3.3,16,m.ivory);b.box(xx,2,zz-11.6,17,3,.1,m.glass);b.box(xx,0,zz-15,14,.2,8,m.stone);b.box(xx-6,3.4,zz-14,12,.25,6,m.ivory);b.collider(xx,zz,21,23);buildingCount++;}}
+  else if(/principal|judge/i.test(site.name)){for(let i=0;i<4;i++)for(let j=0;j<5;j++){const xx=(i-1.5)*Math.min(62,w/4.4),zz=(j-2)*Math.min(72,d/5.4);governmentBungalow(b,m,xx,zz);b.collider(xx,zz,21,23);buildingCount++;}}
   else if(['agc-d-16b','agc-d-05c','agc-d-11b'].includes(site.id)){for(let i=0;i<2;i++)for(let j=0;j<3;j++)apartment(b,(i-.5)*w*.49,(j-1)*d*.30,Math.min(35,w*.35),Math.min(28,d*.15),42);}
   else {const n=Math.max(2,Math.min(6,Math.floor(d/55))),h=/group d/i.test(site.name)?29:42;for(let i=0;i<n;i++)apartment(b,0,(i-(n-1)/2)*Math.min(60,d/(n+.2)),Math.min(45,w*.65),26,h);}
-  b.finish();register(site,b.group,{height:61,entrance:[x+w*.45,z-d*.45],radius:Math.max(w,d)*.55,design:site.id==='happynest'?'12 towers, G+18 floors, documented by APCRDA. Facade and amenity details interpreted.':'Confirmed housing project and official parcel; completed elevations and block counts are representative.'});
+  b.finish();register(site,b.group,{height:61,entrance:[x+w*.45,z-d*.45],radius:Math.max(w,d)*.55,design:site.designCertainty||(site.id==='happynest'?'12 towers, G+18 floors, documented by APCRDA. Facade and amenity details interpreted.':'Confirmed housing project and official parcel; completed elevations and block counts are representative.')});
  }
  function quantumCentre(b){
   // D-shaped G+1 building and paired flared fins from APCRDA's published banner.
