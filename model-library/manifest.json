@@ -895,10 +895,24 @@
       "id": "governor-complex",
       "name": "Governor residence / Lok Bhavan complex",
       "category": "Homes",
-      "thumbnail": "./model-library/thumbnails/governor-complex.jpg?v=e9395ae918",
-      "model": "./model-library/models/governor-complex.bin.gz?v=e2e50b6eca",
+      "thumbnail": "./model-library/thumbnails/governor-complex.jpg?v=56216967a0",
+      "model": "./model-library/models/governor-complex.bin.gz?v=eeecc8e200",
       "city": "./?site=governor-complex&view=city",
-      "references": [],
+      "references": [
+        {
+          "image": "./model-library/references/lok-bhavan-elevation.webp",
+          "label": "Governor mansion front and rear elevations",
+          "credit": "Government of Andhra Pradesh / Architect Hafeez Contractor; supplied by user",
+          "date": "June 2025",
+          "source": "./model-library/references/lok-bhavan-elevation.webp"
+        },
+        {
+          "image": "./model-library/references/lok-bhavan-site-plan.webp",
+          "label": "Governor residence campus site plan",
+          "credit": "Drawing supplied by user",
+          "source": "./model-library/references/lok-bhavan-site-plan.webp"
+        }
+      ],
       "sources": [
         {
           "url": "https://crda.ap.gov.in/APCRDADOCS/GOSACTSRULES/Capital%20City/01~16202025MAUD_RT1115_E.pdf",

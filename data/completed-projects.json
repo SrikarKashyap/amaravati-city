@@ -754,8 +754,8 @@
       ],
       "coordinateOrder": "longitude,latitude",
       "locationNote": "Official CTE plot2-277-8888-22-SR2, surveys183/184/89/91/92/93, area47216.76sqm match GISobject110117. CTE text has one227 typo but277 elsewhere; consistent plot/surveys/area establish match.",
-      "scope": "2026 CTE covers mansion G+1 (6621.76sqm), ceremonial hall LGF+G+1 (12530.02sqm), office G+1 (2630.27sqm), two guesthouses G+1 (1693.25sqm each), watchtowers and guardhouses; total27418.55sqm. Earlier sanction additionally describes staff quarters/barracks. Model main approved campus; final facade unverified.",
-      "designCertainty": "Building/programme confirmed; facade not verified",
+      "scope": "2026 CTE covers mansion G+1 (6621.76sqm), ceremonial hall LGF+G+1 (12530.02sqm), office G+1 (2630.27sqm), two guesthouses G+1 (1693.25sqm each), watchtowers and guardhouses; total27418.55sqm. Earlier sanction additionally describes staff quarters/barracks. Mansion, ceremonial hall, office, paired guesthouses, formal gardens and south-edge staff blocks modelled from the supplied drawings.",
+      "designCertainty": "Mansion massing and facade follow the supplied June 2025 architect elevation; campus arrangement follows the supplied site plan. Unlabelled dimensions and secondary elevations interpreted.",
       "sources": [
         "https://crda.ap.gov.in/APCRDADOCS/GOSACTSRULES/Capital%20City/01~16202025MAUD_RT1115_E.pdf",
         "https://gis.apcrda.org/server/rest/services/LSP19Aug2026/MapServer/0",
@@ -962,7 +962,27 @@
         -12071.784289362296,
         -5221.972718963206
       ],
-      "modelStatus": "Completed design study; unpublished elevations interpreted"
+      "modelStatus": "Reference-led campus reconstruction",
+      "modelLayout": {
+        "width": 344,
+        "depth": 124,
+        "basis": "Supplied site plan fitted within unchanged CRDA GIS parcel"
+      },
+      "referenceDocuments": [
+        {
+          "image": "./model-library/references/lok-bhavan-elevation.webp",
+          "label": "Governor mansion front and rear elevations",
+          "credit": "Government of Andhra Pradesh / Architect Hafeez Contractor; supplied by user",
+          "date": "June 2025",
+          "source": "./model-library/references/lok-bhavan-elevation.webp"
+        },
+        {
+          "image": "./model-library/references/lok-bhavan-site-plan.webp",
+          "label": "Governor residence campus site plan",
+          "credit": "Drawing supplied by user",
+          "source": "./model-library/references/lok-bhavan-site-plan.webp"
+        }
+      ]
     },
     {
       "id": "bits-amaravati",

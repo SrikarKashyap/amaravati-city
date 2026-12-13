@@ -1,3 +1,4 @@
+import {buildLokBhavan} from './lok-bhavan.js';
 import * as T from 'three';
 import {buildDhyanaBuddha} from './dhyana-buddha.js';
 
@@ -12,6 +13,7 @@ function palette(m){
 // Reference-led models use published programme dimensions where known. Unpublished
 // building arrangements are stored as interpretations in the project evidence.
 export function buildProjectDesign(source,site,m,{mobile=false}={}){
+ if(site.id==='governor-complex')return buildLokBhavan(source,site,m,{mobile});
  const p=palette(m),kind=site.modelKind,layout=site.modelLayout||{},W=layout.width||220,D=layout.depth||220;
  const fit=site.modelFit||{width:W,depth:D,offset:[0,0]},sx=fit.width/W,sz=fit.depth/D,ox=fit.offset?.[0]||0,oz=fit.offset?.[1]||0;
  const angle=fit.angle||0,ca=Math.cos(angle),sa=Math.sin(angle);
