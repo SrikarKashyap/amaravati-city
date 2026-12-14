@@ -1,4 +1,4 @@
-import {makeRoadConstraint} from './route-core.js?v=1eb2738207';
+import {makeRoadConstraint,roundRoadCorners} from './route-core.js?v=1eb2738207';
 // All positions come from retained CRDA centre lines. This module chooses lanes,
 // not alignments; the source navigation graph remains untouched.
 export function makeTransportNetwork(data){
@@ -32,12 +32,14 @@ export function makeTransportNetwork(data){
  function alignRoute(route,canDrive=null){
   const source=route.points;
   if(source.length<2)return {...route,roadCentrePoints:source};
-  const original=[],lanes=[],at=[];
+  const original=[],lanes=[],at=[],arms=[];
   let travelled=0;
   for(let i=1;i<source.length;i++){
    const a=source[i-1],b=source[i],dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz);
    if(L<.001)continue;
    const n=Math.ceil(L/12);
+   const start=Math.max(0,original.length-1);
+   if(L>=24)arms.push({start,end:start+n,x:dx/L,z:dz/L});
    for(let j=original.length?1:0;j<=n;j++){
     const t=j/n,x=a[0]+dx*t,z=a[1]+dz*t;
     original.push([x,z]);lanes.push(lanePoint(x,z,dx/L,dz/L));at.push(travelled+L*t);
@@ -74,9 +76,42 @@ export function makeTransportNetwork(data){
    points[i-1]=original[i-1];points[i]=original[i];
    i=Math.max(0,i-2);
   }
-  return {...route,points,roadCentrePoints:source};
+  return {...route,points:canDrive?joinTurns(points,arms,at,canDrive):points,roadCentrePoints:source};
  }
  return {data,segments,locate,lanePoint,alignRoute};
+}
+
+// At a real corner, intersect the two travel lanes rather than steering
+// back to the median first. Only replace a short bend between straight arms
+// when its entire new path (including the arc) clears the mapped pavement.
+function joinTurns(points,arms,at,canDrive){
+ let cursor=0;
+ const joined=[];
+ for(let i=1;i<arms.length;i++){
+  const left=arms[i-1],right=arms[i];
+  if(at[right.start]-at[left.end]>20)continue;
+  const det=left.x*right.z-left.z*right.x;
+  if(Math.abs(det)<.57||left.x*right.x+left.z*right.z<-.55)continue;
+  let a=left.end,b=right.start;
+  while(a>left.start&&at[left.end]-at[a]<52)a--;
+  while(b<right.end&&at[b]-at[right.start]<52)b++;
+  if(!points[a].corridor&&!points[b].corridor)continue;
+  // A local street only needs enough lead-in for the turn radius.
+  if(!points[a].corridor)a=left.end-2;
+  if(!points[b].corridor)b=right.start+2;
+  if(a<cursor||a<=left.start||b>=right.end)continue;
+  const p=points[a],q=points[b];
+  const dx=q[0]-p[0],dz=q[1]-p[1];
+  const run=(dx*right.z-dz*right.x)/det,rise=(left.x*dz-left.z*dx)/det;
+  if(run<5||rise<5||run>90||rise>90)continue;
+  const corner=[p[0]+left.x*run,p[1]+left.z*run];
+  const curve=roundRoadCorners([p,corner,q],canDrive);
+  if(curve.length===3)continue;
+  // roundRoadCorners validates the arc and both connections.
+  for(let j=cursor;j<a;j++)joined.push(points[j]);
+  joined.push(...curve.slice(0,-1));cursor=b;
+ }
+ return cursor?joined.concat(points.slice(cursor)):points;
 }
 
 export function corridorSample(road,fraction=.5){
