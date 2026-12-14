@@ -9,3 +9,55 @@ body[data-design] #report-print{color:var(--surface);background:var(--accent)}
 body[data-design=voyage] h1{font-family:Georgia,serif}
 body[data-design=land] #gallery{grid-template-columns:repeat(auto-fill,minmax(min(248px,100%),1fr))}
 body[data-design=civic] h1{color:var(--fg)}
+
+/* Fit two plots side by side on phones. Keep row labels visible for longer lists. */
+@media screen and (max-width:760px){
+ #report-toolbar{align-items:center;gap:4px;padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left))}
+ #report-toolbar :is(a,button){min-height:42px;display:inline-flex;align-items:center;font-size:12px}
+ #report-content .report-comparison-table th,#report-content .report-comparison-table td{padding:9px 6px;font-size:12px;line-height:1.4}
+ .report-comparison-table th:first-child{position:sticky;left:0;z-index:1}
+ .report-comparison-table table:has(th:nth-child(3):last-child){min-width:0}
+ .report-page{scroll-margin-top:8px}
+ .site-header{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+ .site-header a,.mobile-tabs button,.city-link,.model-pagination button{min-height:42px;display:inline-flex;align-items:center}
+ .model-pagination button{min-width:42px;justify-content:center}
+ .stage-tools button{min-height:38px}
+ .stage-tools span{display:none}.stage-tools{position:absolute;right:8px;bottom:8px;padding:0}
+ .stage-tools button{background:#fff;border-color:#c5d3de;font-size:12px}
+ .source-links{font-size:11px}
+ .dialog-bottom{padding:8px 12px max(8px,env(safe-area-inset-bottom));gap:6px}
+ .dialog-head{padding: max(10px,env(safe-area-inset-top)) 12px 8px;gap:8px}
+ .dialog-head h2{font-size:21px}
+ .mobile-tabs{padding:0 12px 8px}
+ #model-dialog .model-pane,#model-dialog #model-stage{min-height:0}
+ .dialog-shell{overflow:hidden}
+ .filters :is(input,select){font-size:16px}
+}
+@media screen and (max-width:540px){
+ #report-content .report-comparison-table table:has(th:nth-child(3):last-child) tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .report-comparison-table table:has(th:nth-child(3):last-child) :is(tbody,thead){display:block}
+ .report-comparison-table table:has(th:nth-child(3):last-child) thead th:first-child{display:none}
+ #report-content .report-comparison-table table:has(th:nth-child(3):last-child) tbody th{grid-column:1/-1;width:auto;padding:6px;font-weight:600;color:#42555a}
+ #report-content .report-comparison-table table:has(th:nth-child(3):last-child) td{font-variant-numeric:tabular-nums}
+ .report-comparison-table thead a{min-height:34px;display:flex;align-items:center}
+}
+@media screen and (max-height:600px) and (orientation:landscape) and (max-width:1100px){
+ .site-header{padding-block:8px}
+ #model-dialog{width:100vw;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding:0}
+ #model-dialog .dialog-shell{height:100%;max-height:100%;padding:0 max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left))}
+ #model-dialog .dialog-head{align-items:center;padding:4px;gap:8px}
+ #model-dialog .dialog-head h2{font-size:19px;line-height:1.15}
+ #model-dialog .eyebrow,#model-dialog .mobile-tabs{display:none}
+ #model-dialog .comparison{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);overflow:hidden}
+ #model-dialog .no-reference{grid-template-columns:1fr}
+ #model-dialog .model-pane{display:flex;min-height:0;height:100%}
+ #model-dialog .model-pane #model-stage{min-height:0;height:auto}
+ #model-dialog .reference-pane:not([hidden]){display:block;overflow:auto;min-height:0;padding:6px}
+ #model-dialog .reference-pane img{min-height:0;height:45dvh}
+ #model-dialog .dialog-bottom{padding:4px 0 max(4px,env(safe-area-inset-bottom));gap:10px;flex-wrap:nowrap}
+ #model-dialog .source-links{flex:1;min-width:0;max-height:40px;overflow:auto;overflow-wrap:anywhere}
+ #model-dialog .stage-tools{position:absolute;right:6px;bottom:6px;padding:0}
+ #model-dialog .stage-tools span{display:none}
+ #model-dialog .stage-tools button{min-height:38px;background:#fff}
+ #model-dialog .model-pagination button{width:42px;height:42px}
+}

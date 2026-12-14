@@ -2,7 +2,7 @@ import {putReport} from './report-store.js';
 import {formatTrip,DRIVE_TIME_HINT} from './drive-time.js';
 import {createContextMaps,satelliteView,gpsFor} from './plot-report-model.js';
 import {SQYD,escapeHTML as esc,cleanSaved,shareURL,parcelSVG,routeSVG,dimensions} from './plot-tools-core.js';
-const STORE='amaravati-plot-shortlist-v1',WORKER_VERSION='08f4690d24';
+const STORE='amaravati-plot-shortlist-v1',WORKER_VERSION='5c8d83f0c9';
 export function installPlotTools({groups,showPanel,openExplorer,focusProject,routeBetween,setOverlay,loadGzip,mapData,capturePlot,getReportReady,getCurrent}){
  const contextMap=createContextMaps(mapData);
  const $=s=>document.querySelector(s),panel=$('#plot-workspace'),content=$('#plot-workspace-content'),factsRoot=$('#plot-investor-details');
