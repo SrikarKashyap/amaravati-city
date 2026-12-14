@@ -195,3 +195,5 @@ button.map-pin{pointer-events:auto;cursor:pointer;min-height:30px;padding:6px 9p
 .route-network[hidden]{display:none!important}
 
 @media(max-width:760px){.plot-comparison[data-columns="2"] table{min-width:0;table-layout:fixed}.plot-comparison[data-columns="2"] th,.plot-comparison[data-columns="2"] td{min-width:0;padding:9px 5px;font-size:11px;overflow-wrap:anywhere}.plot-comparison[data-columns="2"] th:first-child{width:26%;min-width:0}.plot-comparison[data-columns="2"] th:not(:first-child){width:37%;min-width:0}.plot-comparison[data-columns="2"] .compare-plot-link{font-size:11px}.plot-comparison[data-columns="2"] .compare-remove{margin-left:0}}
+
+#world canvas,#gis-canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}

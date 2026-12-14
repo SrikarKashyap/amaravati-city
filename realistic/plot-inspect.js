@@ -1,3 +1,4 @@
+import {installLongPress} from './long-press.js';
 import {pointInGISPolygon} from './address-map.js';
 import {findLanding} from './walk-surface.js';
 
@@ -22,7 +23,7 @@ export function installPlotContext({T,canvas,camera,city,onInspect,enabled=()=>t
  const ray=new T.Raycaster(),pointer=new T.Vector2(),prompt=globalThis.document?.querySelector('#plot-pick-prompt');
  let start=null,moved=false,pick=null,onCancel=null;const pointers=new Set();
  function groundPoint(e){const rect=canvas.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2);ray.setFromCamera(pointer,camera);return findLanding(ray.ray,city,()=>false);}
- function cancel(){pick=null;onCancel=null;start=null;moved=false;pointers.clear();if(prompt)prompt.hidden=true;canvas.style&&(canvas.style.cursor='');globalThis.document?.body.classList.remove('choosing-plot');}
+ function cancel(){hold?.cancel();pick=null;onCancel=null;start=null;moved=false;pointers.clear();if(prompt)prompt.hidden=true;canvas.style&&(canvas.style.cursor='');globalThis.document?.body.classList.remove('choosing-plot');}
  const down=e=>{
   if(e.button===2){start=[e.clientX,e.clientY];moved=false;}
   else if(pick&&e.button===0){pointers.add(e.pointerId);if(pointers.size>1)moved=true;else{start=[e.clientX,e.clientY];moved=false;}}
@@ -32,10 +33,11 @@ export function installPlotContext({T,canvas,camera,city,onInspect,enabled=()=>t
   const tap=pick&&e.button===0&&pointers.size===1&&start&&!moved&&Math.hypot(e.clientX-start[0],e.clientY-start[1])<=8;
   pointers.delete(e.pointerId);if(!tap)return;const point=groundPoint(e);if(!point)return;const callback=pick;cancel();callback(point);
  };
- const context=e=>{e.preventDefault();if(!enabled()||moved)return;const point=groundPoint(e);if(point){const callback=pick||onInspect;cancel();callback(point);}};
+ const context=e=>{e.preventDefault();if(hold.suppressed||!enabled()||moved)return;const point=groundPoint(e);if(point){const callback=pick||onInspect;cancel();callback(point);}};
  const pointerCancel=e=>{pointers.delete(e.pointerId);start=null;moved=true;};
+ const hold=installLongPress({target:canvas,enabled:()=>enabled()&&!pick,onHold:e=>{const point=groundPoint(e);if(point){cancel();onInspect(point);}}});
  const key=e=>{if(e.key==='Escape'&&pick){const callback=onCancel;cancel();callback?.();}};
  const cancelButton=globalThis.document?.querySelector('#cancel-plot-pick');if(cancelButton)cancelButton.onclick=()=>{const callback=onCancel;cancel();callback?.();};
  canvas.addEventListener('pointerdown',down,{capture:true});canvas.addEventListener('pointermove',move,{capture:true});canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',pointerCancel);canvas.addEventListener('contextmenu',context);globalThis.addEventListener?.('keydown',key);
- return{get active(){return !!pick;},start(callback,cancelled){cancel();pick=callback;onCancel=cancelled;if(prompt)prompt.hidden=false;canvas.style&&(canvas.style.cursor='crosshair');globalThis.document?.body.classList.add('choosing-plot');},cancel,dispose(){cancel();canvas.removeEventListener('pointerdown',down,true);canvas.removeEventListener('pointermove',move,true);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',pointerCancel);canvas.removeEventListener('contextmenu',context);globalThis.removeEventListener?.('keydown',key);}};
+ return{get active(){return !!pick;},start(callback,cancelled){cancel();pick=callback;onCancel=cancelled;if(prompt)prompt.hidden=false;canvas.style&&(canvas.style.cursor='crosshair');globalThis.document?.body.classList.add('choosing-plot');},cancel,dispose(){cancel();hold.dispose();canvas.removeEventListener('pointerdown',down,true);canvas.removeEventListener('pointermove',move,true);canvas.removeEventListener('pointerup',up);canvas.removeEventListener('pointercancel',pointerCancel);canvas.removeEventListener('contextmenu',context);globalThis.removeEventListener?.('keydown',key);}};
 }
