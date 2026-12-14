@@ -1,5 +1,5 @@
 import {createDriveTimeEstimator} from './drive-time.js?v=ad6f989cb8';
-import {makeRouter,toWorld} from './route-core.js?v=2dc46de3ac';
+import {makeRouter,toWorld} from './route-core.js?v=b74fe5631e';
 const dataVersion=new URL(import.meta.url).searchParams.get('v')||'1';
 let indexPromise,routerPromise;const shards=new Map();
 async function load(path){const r=await fetch(path+'?v='+dataVersion);if(!r.ok)throw Error('Data unavailable. Try again.');let bytes=new Uint8Array(await r.arrayBuffer());if(bytes[0]===31&&bytes[1]===139)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());return JSON.parse(new TextDecoder().decode(bytes));}

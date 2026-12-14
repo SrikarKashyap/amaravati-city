@@ -1,5 +1,5 @@
 import {installZoneLayer} from './zone-layer.js';
-import {installFlowNavigation} from './flow-navigation.js?v=b4cad6720b';
+import {installFlowNavigation} from './flow-navigation.js?v=dfdf1c5c7d';
 import {installPlotContext} from './plot-inspect.js';
 import {createDevelopmentFilter,initialConfirmedBuildings} from './development-filter.js';
 import {installTransportGuide} from './transport-guide.js';
@@ -10,7 +10,7 @@ import {unpackArchitecture} from './architecture-cache.js?v=d8e673660f';
 import {installFeedback} from './feedback.js?v=8fbead1c5d';
 import {buildRoadDetails,unpackRoadGeometry} from './road-details.js?v=b303144cc3';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
-import {installNavigation} from './navigation.js?v=b4cad6720b';
+import {installNavigation} from './navigation.js?v=dfdf1c5c7d';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
 import {buildThemeVenues} from './theme-venues.js?v=388b182362';
 import {installJoyride} from './joyride.js?v=aca542a8bf';

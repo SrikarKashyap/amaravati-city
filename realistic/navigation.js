@@ -3,7 +3,7 @@ import {createDriveTimeEstimator,formatTrip,DRIVE_TIME_HINT} from './drive-time.
 import {createPlotPicker} from './plot-inspect.js';
 import {installAddressMap,pointInGISPolygon} from './address-map.js?v=2d210a3650';
 import * as T from 'three';
-import {makeRouter,toWorld,makeJourney,distance,roadDirections,fitRouteOverview} from './route-core.js?v=2dc46de3ac';
+import {makeRouter,toWorld,makeJourney,distance,roadDirections,fitRouteOverview} from './route-core.js?v=b74fe5631e';
 
 export function installNavigation({scene,camera,controls,city,groups,showPanel,prepare,loadJSON,loadGzip,mapData,carriageways=null,getTransport=null,isPlaceVisible=()=>true,pickIn3D=null,onExplore=null,districts=[],focusPlace=null}){
  const $=s=>document.querySelector(s),root=new T.Group();root.name='Plot lookup and GIS road navigation';scene.add(root);
@@ -127,7 +127,7 @@ export function installNavigation({scene,camera,controls,city,groups,showPanel,p
    const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));geo.setAttribute('other',new T.Float32BufferAttribute(others,3));geo.setAttribute('side',new T.Float32BufferAttribute(sides,1));
    for(const [width,color,order]of [[12,0x123d58,100],[7,0x54e4ff,101]]){const mat=new T.ShaderMaterial({uniforms:{viewport:{value:new T.Vector2(innerWidth,innerHeight)},width:{value:width},color:{value:new T.Color(color)}},vertexShader:'attribute vec3 other;attribute float side;uniform vec2 viewport;uniform float width;void main(){vec4 va=modelViewMatrix*vec4(position,1.);vec4 vb=modelViewMatrix*vec4(other,1.);if(va.z>-.5&&vb.z>-.5){gl_Position=vec4(2.,2.,2.,1.);return;}if(va.z>-.5)va=mix(va,vb,(-.5-va.z)/(vb.z-va.z));if(vb.z>-.5)vb=mix(vb,va,(-.5-vb.z)/(va.z-vb.z));vec4 a=projectionMatrix*va;vec4 b=projectionMatrix*vb;vec2 d=(b.xy/b.w-a.xy/a.w)*viewport;vec2 n=vec2(-d.y,d.x)/max(length(d),.0001);a.xy+=n*side*width/viewport*a.w;gl_Position=a;}',fragmentShader:'uniform vec3 color;void main(){gl_FragColor=vec4(color,1.);}',transparent:true,depthTest:false,depthWrite:false});const mesh=new T.Mesh(geo.clone(),mat);mesh.frustumCulled=false;mesh.renderOrder=order;mesh.userData.routeWidth=width;mesh.onBeforeRender=()=>mat.uniforms.viewport.value.set(innerWidth,innerHeight);routeGroup.add(mesh);}geo.dispose();
   }
-  for(const[p,color]of [[result.startRoad,0xf6c96b],[result.endRoad,0x9cdde0]]){const m=new T.Mesh(new T.CylinderGeometry(5,5,.6,24),new T.MeshBasicMaterial({color,depthTest:false,depthWrite:false}));m.position.set(p[0],(city.ground(...p)||0)+1.6,p[1]);m.renderOrder=102;m.userData.routeEndpoint=true;routeGroup.add(m);}
+  for(const[p,color]of [[result.points[0],0xf6c96b],[result.points.at(-1),0x9cdde0]]){const m=new T.Mesh(new T.CylinderGeometry(5,5,.6,24),new T.MeshBasicMaterial({color,depthTest:false,depthWrite:false}));m.position.set(p[0],(city.ground(...p)||0)+1.6,p[1]);m.renderOrder=102;m.userData.routeEndpoint=true;routeGroup.add(m);}
  }
  function routeStyle(car=false){if(routeGroup)for(const mesh of routeGroup.children)if(mesh.material?.uniforms?.width){mesh.material.depthTest=car;mesh.material.uniforms.width.value=car?(mesh.userData.routeWidth===12?5:3):mesh.userData.routeWidth;}}
  function frameInMap(points,panel,ground,minDistance){

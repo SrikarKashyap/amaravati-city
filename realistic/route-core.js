@@ -63,7 +63,17 @@ export function normaliseRoadLine(points,allowed,tolerance=6){
   if(far<=tolerance&&allowed(p,q))continue;if(far<.01)index=(a+b)>>1;keep.add(index);stack.push([a,index],[index,b]);
  }const result=[...keep].sort((a,b)=>a-b).map(i=>points[i]);
  // Remove local extraction elbows left at the boundaries of RDP partitions.
- for(let i=1;i<result.length-1;){const a=result[i-1],p=result[i],b=result[i+1],dx=b[0]-a[0],dz=b[1]-a[1],len=dx*dx+dz*dz,t=len?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/len)):0,offset=Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz);if(offset<=tolerance&&allowed(a,b)){result.splice(i,1);i=Math.max(1,i-1);}else i++;}return result;
+ for(let i=1;i<result.length-1;){const a=result[i-1],p=result[i],b=result[i+1],dx=b[0]-a[0],dz=b[1]-a[1],len=dx*dx+dz*dz,t=len?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/len)):0,offset=Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dz);if(offset<=tolerance&&allowed(a,b)){result.splice(i,1);i=Math.max(1,i-1);}else i++;}
+ // A junction spur can run a short distance down a street and immediately
+ // retrace it. Remove only a collinear reversal with a clear pavement chord.
+ for(let i=1;i<result.length-1;){
+  const a=result[i-1],p=result[i],b=result[i+1],ap=distance(a,p),pb=distance(p,b);
+  const dot=(p[0]-a[0])*(b[0]-p[0])+(p[1]-a[1])*(b[1]-p[1]);
+  if(dot<-.99999*ap*pb&&Math.min(ap,pb)<30&&allowed(a,b)){
+   result.splice(i,1);i=Math.max(1,i-1);
+  }else i++;
+ }
+ return result;
 }
 // Small tangent arcs make car journeys turn naturally, only inside the carriageway.
 export function roundRoadCorners(points,allowed){
