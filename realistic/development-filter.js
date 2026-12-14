@@ -1,3 +1,9 @@
+export function initialConfirmedBuildings(params,saved=false){
+ const sharedPlots=(params.get('plots')||'').split(',').some(code=>/^[A-Z0-9-]{3,80}$/.test(code));
+ if(sharedPlots)return true;
+ const setting=params.get('development');return setting?setting==='confirmed':saved;
+}
+
 export function isLocatedConfirmedBuilding(record){
  return !record.unlocated&&record.site.kind!=='district-amenity'&&Array.isArray(record.site.world)&&record.site.world.length===2&&record.site.world.every(Number.isFinite);
 }

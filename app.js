@@ -1,6 +1,6 @@
 import {unpackTerrain} from './realistic/packed-terrain.js?v=2825cf706a';
 import {getRenderProfile} from './realistic/profile.js?v=e1536e9f2a';
-import {placeType,placeDescription,statusLabel,placeName,imageCredit} from './place-copy.js?v=9a0db0902c';
+import {placeType,placeDescription,statusLabel,placeName,imageCredit} from './place-copy.js?v=a5f05cd821';
 
 import * as T from 'three';
 
@@ -8,7 +8,7 @@ import {OrbitControls} from 'three/addons/OrbitControls.js';
 
 import {CityStream} from './stream.js';
 
-import {setupCityBuildings} from './city-buildings.js?v=47a818c669';
+import {setupCityBuildings} from './city-buildings.js?v=bd65c11731';
 
 import {contextMaterials} from './context.js';
 

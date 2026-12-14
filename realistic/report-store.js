@@ -1,0 +1,16 @@
+const PREFIX='amv-plot-report-';let connection;
+function database(){if(!globalThis.indexedDB)return Promise.reject(Error('Report storage is blocked in this browser.'));return connection??=new Promise((resolve,reject)=>{const request=indexedDB.open('amaravati-generated-reports',1);request.onupgradeneeded=()=>request.result.createObjectStore('reports',{keyPath:'id'});request.onsuccess=()=>{const db=request.result;db.onversionchange=()=>{db.close();connection=null;};resolve(db);};request.onerror=()=>{connection=null;reject(request.error);};});}
+async function trim(keep=2){const db=await database();await new Promise((resolve,reject)=>{const tx=db.transaction('reports','readwrite'),store=tx.objectStore('reports'),keys=[],cursor=store.openKeyCursor();cursor.onsuccess=()=>{const row=cursor.result;if(row){keys.push(row.primaryKey);row.continue();}else{keys.sort();for(const key of keys.slice(0,Math.max(0,keys.length-keep)))store.delete(key);}};tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);tx.onerror=()=>reject(tx.error);});}
+function clearLegacy(){try{for(let i=sessionStorage.length-1;i>=0;i--){const key=sessionStorage.key(i);if(key?.startsWith(PREFIX))sessionStorage.removeItem(key);}}catch{}}
+async function writeDB(token,payload){const db=await database();await new Promise((resolve,reject)=>{const tx=db.transaction('reports','readwrite');tx.objectStore('reports').put({id:token,createdAt:Date.now(),payload});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}
+export async function putReport(token,payload){
+ try{await trim(2);try{await writeDB(token,payload);}catch{await trim(0);await writeDB(token,payload);}clearLegacy();return;}catch(dbError){
+  clearLegacy();try{const text=JSON.stringify(payload);if(typeof CompressionStream==='function'){const bytes=new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));sessionStorage.setItem(PREFIX+token,'gzip:'+btoa(binary));}else sessionStorage.setItem(PREFIX+token,text);return;}catch{throw Error('The browser could not save this report.');}
+ }
+}
+export async function getReport(token){
+ try{const db=await database(),record=await new Promise((resolve,reject)=>{const tx=db.transaction('reports','readonly'),request=tx.objectStore('reports').get(token);request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});if(record?.payload)return record.payload;}catch{}
+ let raw;try{raw=sessionStorage.getItem(PREFIX+token)||window.opener?.sessionStorage.getItem(PREFIX+token);}catch{}
+ if(!raw)return null;if(raw.startsWith('gzip:')){const bytes=Uint8Array.from(atob(raw.slice(5)),c=>c.charCodeAt(0));raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();}return raw.startsWith('{')?JSON.parse(raw):null;
+}
+export async function waitForReport(token,{timeout=45000}={}){const until=Date.now()+timeout;do{const payload=await getReport(token);if(payload)return payload;await new Promise(resolve=>setTimeout(resolve,250));}while(Date.now()<until);throw Error('The report did not finish. Return to the plots and try again.');}
