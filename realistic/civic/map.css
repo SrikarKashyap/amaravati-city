@@ -1,0 +1,360 @@
+/* Site CSS is in the base layer. Keep the map renderer and replace interface surfaces here. */
+:root{font:14px/1.4 "Segoe UI",system-ui,sans-serif;color-scheme:light}
+body{--paper:white;--ink:#132035;--muted:#566579;--accent:#125bd3;--on:white;--wash:#eef4ff;--line:#dfe5ed;--radius:20px;--button:24px;--shadow:0 2px 6px #13233816,0 10px 32px #12204026;--gap:18px;--safe:max(12px,env(safe-area-inset-bottom));color:var(--ink);background:#dce7eb}
+body[data-design=land]{--ink:#192922;--muted:#53675a;--accent:#146343;--wash:#e6f2e9;--line:#dbe5dc;--radius:10px;--button:7px}
+body[data-design=voyage]{color-scheme:dark;--ink:#fffaf1;--paper:#1e1d20;--wash:#383538;--muted:#d0c9c4;--accent:#ffbd83;--on:#2d2118;--line:#474447;--radius:16px;--button:8px}
+body[data-design=civic]{--ink:#002e5b;--muted:#485e72;--accent:#002e5b;--gold:#ffad18;--wash:#eef4fa;--line:#d7e1eb;--radius:5px;--button:4px}
+[hidden]{display:none!important}
+body:not(.tour-running) :is(.top,.bottom,#maker-credit),#metrics,.mobile-credit,.exit-mode{display:none}
+body.tour-running #design-ui{display:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:none;border-radius:var(--button);background:transparent;font-size:14px;min-height:42px;font-weight:550;padding:9px 13px;transition:background .14s,box-shadow .14s}
+button:disabled{opacity:.55;cursor:default}
+a{color:var(--accent)}
+@media(hover:hover){button:enabled:hover,summary:hover{background:var(--wash)}a:hover{text-decoration:underline}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:active{filter:brightness(.9)}
+.symbol{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[data-do],.row,.signature,.mode-strip,.jump,#restore-start{display:flex;align-items:center;gap:9px}
+[data-do]{justify-content:center;white-space:nowrap}
+[data-do]:not(:has(span)){padding:0;width:44px;min-width:44px;height:44px}
+button.primary,.solid,.address-views button[aria-pressed=true],.selected,.mode-strip button:first-child{background:var(--accent);color:var(--on)}
+.primary:enabled:hover,.solid:enabled:hover,.address-views button[aria-pressed=true]:hover{background:var(--accent);filter:brightness(1.08)}
+.row{justify-content:space-between;font-size:18px}
+.signature{gap:0;flex-direction:column;flex:none}
+.signature img{width:91px;padding:4px 7px;display:block;background:white;border-radius:8px}
+.signature a{font-size:11px;background:var(--paper);color:var(--ink);font-weight:600;padding:3px 7px;border-radius:5px;margin-top:3px}
+#design-ui{position:fixed;inset:0;pointer-events:none;z-index:24}
+#design-ui>*{position:absolute;pointer-events:auto}
+#design-ui :is(.go-top,.voy-head){pointer-events:none}
+#design-ui :is(.go-top,.voy-head)>*{pointer-events:auto}
+#restore-start,.exit-mode{bottom:var(--safe);left:50%;transform:translateX(-50%);background:var(--paper);box-shadow:var(--shadow);border-radius:var(--button);white-space:nowrap}
+body:is(.panel-open,.address-2d,:has(#flow-map-return:not([hidden]))) :is(.start,.resting,#restore-start){display:none}
+body:is(.immersive,.choosing-plot,.choosing-walk,.route-journey,.gis-picking) #design-ui>*{display:none}
+body.immersive:not(.route-journey) #design-ui .exit-mode{display:flex}
+#all-tools,#display{background:var(--paper);color:var(--ink);box-shadow:var(--shadow);border:none;margin:auto;padding:18px 22px;width:min(420px,94vw);max-height:90dvh;border-radius:var(--radius);overflow:auto}
+dialog::backdrop{background:rgba(7,16,31,.38)}
+.tool-group{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);padding:6px 0}
+.tool-group button{justify-content:flex-start;min-height:44px;padding:8px;font-size:14px}
+.tool-group svg{color:var(--accent)}
+.related{display:block;font-size:13px;padding:12px 8px}
+#display label,.toggle{display:flex;align-items:center;gap:10px;min-height:48px;margin:0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+#display label{justify-content:space-between}
+input[type=checkbox],input[type=range]{accent-color:var(--accent)}
+input[type=checkbox]{width:18px;height:18px;margin:0;flex:none}
+#display input,.toggle input:not([name]){appearance:none;width:39px;height:23px;border-radius:20px;padding:3px;background:var(--muted);cursor:pointer}
+#display input:before,.toggle input:not([name]):before{content:"";display:block;width:17px;height:17px;border-radius:50%;background:var(--paper);transition:transform .15s}
+#display input:checked,.toggle input:checked:not([name]){background:var(--accent)}
+#display input:checked:before,.toggle input:not([name]):checked:before{transform:translateX(16px)}
+#loading{background:var(--paper);color:var(--ink)}
+#load-message{color:var(--muted)}progress{accent-color:var(--accent)}
+.map-pin{background:var(--paper);border:1px solid var(--line);border-radius:var(--button);box-shadow:0 1px 5px #12223630;padding:5px 10px;font:600 11px/1.3 system-ui;color:var(--ink);min-height:26px}
+.jump{height:54px;position:relative;flex:1;min-width:0;padding:4px 6px 4px 16px;border:1px solid var(--line);background:var(--paper);border-radius:var(--button)}
+.jump input{min-width:0;width:100%;background:none;border:none;padding:6px 0;font-size:16px;outline:none}
+.jump input::placeholder{color:var(--muted)}
+.jump:focus-within{box-shadow:0 0 0 2px var(--accent)}
+.jump>button{display:grid;place-items:center;width:42px;padding:0;color:var(--accent)}
+.matches{position:absolute;top:calc(100% + 8px);left:0;right:0;border-radius:14px;padding:6px;background:var(--paper);z-index:10;box-shadow:var(--shadow)}
+.matches button{display:flex;align-items:center;width:100%;text-align:left;gap:10px;white-space:normal;overflow-wrap:anywhere;border-radius:7px;font-size:13px}
+.matches .symbol{width:16px;color:var(--muted)}
+/* Go */
+.go-top,.voy-head{inset:var(--gap) var(--gap) auto;display:flex;align-items:flex-start;justify-content:space-between}
+.go-corner,.go-search,.go-links,.go-orbit,.land-float,.voy-camera,.voy-head>div:last-child{display:flex;gap:8px}
+.go-corner button,.go-orbit>button,.mode-strip,.go-links button,.go-search,.land-float,.voy-camera,.voy-head>div:last-child{background:var(--paper);box-shadow:var(--shadow)}
+.go-dock{top:var(--gap);left:132px;width:min(504px,calc(100% - 284px))}
+.go-search{border-radius:32px;padding:5px;gap:2px;align-items:center}
+.go-search .jump{border:none;height:46px;padding-right:0}
+.go-search .jump>button{display:none}
+.go-search .solid{height:46px;padding:0 18px}
+.go-links{padding:10px 4px}
+.go-links button{min-height:38px;font-size:13px}
+.go-links svg{width:17px;color:var(--accent)}
+.go-orbit{bottom:22px;right:22px;align-items:center}
+.mode-strip{padding:4px;gap:0;border-radius:28px}
+.go-orbit>button{border-radius:100%}
+/* Land */
+.land-head,.ap-head{inset:0 0 auto;display:flex;align-items:center;gap:14px;padding:0 20px;height:68px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 2px 6px #16203010}
+.land-head .signature,.ap-head .signature{flex-direction:row;gap:10px}
+.land-head .signature a,.ap-head .signature a{background:none;color:inherit}
+.land-tabs,.ap-nav{display:flex;margin-left:auto;gap:7px;height:100%}
+.land-tabs button,.ap-nav button{border-radius:0;min-width:108px}
+.land-tabs .selected{color:var(--accent);background:var(--wash);box-shadow:inset 0 -3px currentColor}
+.land-desk,.service{top:88px;right:20px;box-shadow:var(--shadow);background:var(--paper);width:min(390px,43vw);padding:16px 20px 22px;border-radius:var(--radius)}
+.land-desk .row{font-size:23px;letter-spacing:-.8px;margin-bottom:12px}
+.land-shortcuts{display:none}
+.size-heading,.land-bottom,.service-foot{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.size-heading{margin:22px 0 10px;font-weight:650}
+.size-heading span{font-weight:400;color:var(--muted);font-size:12px}
+.sizes,.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sizes button{background:var(--wash);color:var(--accent);min-height:46px}
+.sizes button:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+.land-bottom{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.land-bottom button{flex:1}
+.land-float{left:16px;bottom:20px;border-radius:10px;padding:4px}
+
+/* Voyage */
+.voy-head>div:last-child,.voy-camera{background:var(--paper);padding:4px;gap:0;border-radius:30px}
+.voy-head button,.voy-camera button{border-radius:24px}
+.voy-head .selected,.voy-head .selected:hover{background:var(--wash);color:var(--accent)}
+button.selected:hover{color:var(--accent)}
+.ap-head button.selected{background:var(--gold);color:var(--ink)}
+.mode-strip button:first-child:hover{background:var(--accent);color:var(--on)}
+body[data-design=civic] button.primary:hover{background:var(--gold);color:var(--ink)}
+.voy-deck{bottom:24px;left:24px;width:min(378px,42vw);border-radius:var(--radius);background:var(--paper);color:var(--ink);box-shadow:var(--shadow);overflow:hidden}
+.voy-line,.voy-foot{display:flex;align-items:center;justify-content:space-between;padding:1px 12px}
+.voy-line span{font-size:11px;text-transform:uppercase;letter-spacing:.2em;margin-left:8px}
+.picture{position:relative;display:flex;align-items:end;justify-content:space-between;isolation:isolate;height:clamp(146px,27vh,244px);width:100%;padding:20px;text-align:left;border-radius:0}
+.picture img,.picture:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .4s}
+.picture:after{content:'';background:linear-gradient(0deg,#100e10ef,transparent 80%);z-index:-1}
+.picture:hover img{transform:scale(1.04)}.picture{overflow:hidden}
+.picture b{display:block;font:normal 29px/1.1 Georgia;letter-spacing:-.6px;margin-top:7px}
+.picture small{font-size:12px;color:#ffdfbe}
+.stops{display:flex}.stops button{display:grid;place-items:center;width:28px;padding:0}
+.stops button:before{content:'';width:6px;height:6px;background:#898687;border-radius:8px}
+.stops [aria-pressed=true]{background:transparent}.stops [aria-pressed=true]:before{width:21px;background:var(--accent)}
+.voy-camera{bottom:24px;right:24px}
+/* APCRDA accents */
+.ap-head{height:76px;border-top:4px solid var(--gold);background:var(--ink);color:white}
+.ap-head button:hover{background:#ffffff26}
+.ap-head .signature{flex-direction:column;gap:0}
+.ap-head .signature img{border-radius:2px;width:83px;padding:2px 5px}
+.ap-head .signature a{font-size:10px;margin-top:0}
+.ap-name{display:grid;border-left:1px solid #ffffff50;padding-left:15px;line-height:1.2}
+.ap-name b{font-size:21px;color:var(--gold)}
+.ap-name span{font-size:12px;margin-top:4px}
+.service{top:98px;border-top:4px solid var(--gold);padding:0;overflow:hidden}
+.service .row{padding:6px 12px 6px 20px}
+.service-grid{grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.service-grid button{background:white;flex-direction:column;min-height:100px;padding:8px 2px;border-radius:0;white-space:normal;font-size:13px}
+.service-grid button:hover{background:var(--wash);box-shadow:inset 0 -3px var(--gold)}
+.service-grid .symbol{width:29px;height:29px;stroke-width:1.55}
+.service-foot{padding:4px 10px;background:var(--wash)}
+.service-foot button{font-size:13px}
+/* Shared controls */
+.panel,.tour-card,.transport-plan,#zone-legend,.gis-toolbar,#gis-message,#journey-controls,#landing-prompt,#plot-pick-prompt,#flow-map-return,#clear-route,#walk-controls button,#altitude-controls button{
+ background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:none;text-shadow:none}
+.panel{position:fixed;inset:96px 20px auto auto;max-height:calc(100dvh - 116px);width:min(398px,47vw);max-width:none;display:block;padding:0 20px 20px;z-index:33;font-size:14px;scrollbar-width:thin;overscroll-behavior:contain;overflow:auto}
+#plot-workspace{width:min(590px,57vw)}
+body[data-design=go] .panel:where(:not(#plot-workspace):not(#address-explorer)){inset:100px auto auto 18px}
+body[data-design=land] .panel{inset:68px 0 0 auto;border-radius:0;max-height:none}
+body[data-design=voyage] .panel:where(:not(#plot-workspace):not(#address-explorer)){inset:auto auto 20px 20px}
+body[data-design=voyage] #plot-workspace{inset:auto 20px 20px auto;width:min(690px,58vw)}
+body[data-design=civic] .panel{border-top:4px solid var(--gold)}
+body[data-design=civic] button.primary{background:var(--gold);color:var(--ink)}
+.panel-head,.navigation-head{position:sticky;top:0;background:var(--paper);display:flex;align-items:center;gap:6px;padding:12px 0;z-index:6;min-height:60px}
+.panel :is(h1,h2),#all-tools b,#display b{font:650 21px/1.15 "Segoe UI",system-ui,sans-serif;margin:0;letter-spacing:-.6px}
+.panel-head>:is(h1,h2,div,span),.navigation-head h2{flex:1;min-width:0;white-space:normal}
+.panel-head button,.navigation-head>button{display:grid;place-items:center;width:40px;height:42px;padding:0;border:0;color:var(--ink)}
+.panel-head .flow-back,.navigation-head .flow-back{font-size:22px}
+.panel .group-label,.panel .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:650;color:var(--muted)}
+.panel p,.panel small,.panel dt,.panel output,.panel .fact span,.project-pagination span,#route-status,#explorer-status,#feedback-status,.tour-card p,.tour-card small,#journey-distance,#guide-content p,#guide-content small,.compare-add-status{color:var(--muted)}
+.panel a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.panel :is(input:not([type=checkbox],[type=range]),select,textarea),#zone-legend select,#journey-speed{
+ color:var(--ink);background:var(--paper);font:inherit;border:1px solid var(--line);border-radius:min(10px,var(--button));padding:10px 12px;min-height:44px;max-width:100%;min-width:0}
+.panel input::placeholder,.panel textarea::placeholder{color:var(--muted)}
+.panel .toggle{display:flex;margin:0;padding:5px 0}
+.panel .setting{margin:12px 0}
+.panel .route-search{display:flex;align-items:center;border:1px solid var(--line);border-radius:min(12px,var(--button));background:var(--paper);min-width:0}
+.panel .route-search:focus-within{outline:2px solid var(--accent)}
+.panel .route-search input{background:none;border:0;min-width:0;width:100%;font-size:15px;outline:0;padding:8px}
+.panel .route-search button,#swap-route{color:var(--accent);width:39px;min-width:36px;min-height:44px;padding:4px;display:grid;place-items:center}
+.panel .endpoint-symbol{color:var(--accent)}
+.address-views{margin:0;padding:3px;border-radius:var(--button);background:var(--wash);gap:0}
+.address-views button{font-size:13px;min-height:34px;padding:5px 11px}
+#reset-addresses{font-size:20px}
+#route-extra{overflow:visible}
+#road-distance{font:650 22px/1.45 system-ui}
+#route-result{border-top:1px solid var(--line);margin-top:12px}
+#explorer-details p{margin:12px 0 0}
+#explorer-directions,#open-plot-tools{background:var(--wash);color:var(--accent)}
+#open-plot-tools{width:100%;margin:0 0 12px}
+#project-list button{display:flex;align-items:center;justify-content:space-between;text-align:left;border-radius:0;padding:13px 4px;border-bottom:1px solid var(--line);min-height:50px}
+#project-list button:after{content:'›';color:var(--muted);font-size:20px}
+#project-list strong{font-size:14px}
+#info-name{font-size:26px;margin:4px 0 12px;text-wrap:balance}
+.building-art{display:none}
+[data-design=voyage] .building-art{display:block;margin:0 -20px 16px}
+.building-art img{display:block;width:100%;height:clamp(106px,20vh,190px);object-fit:cover}
+[data-design=voyage] .panel :is(h1,h2){font:normal 26px/1.12 Georgia}
+.info-actions,.route-actions{display:flex;gap:6px;margin:12px 0}
+.info-actions button,.route-actions button{flex:1;font-size:14px;background:var(--wash);min-height:44px;padding:7px}
+.info-actions button.primary,.route-actions button.primary{background:var(--accent);color:var(--on)}
+#cutaway{color:var(--accent);border:1px solid var(--line)}
+.project-pagination{position:static;padding-top:8px;margin:8px 0 0;background:var(--paper);border-color:var(--line)}
+.project-pagination button{font-size:13px;color:var(--accent)}
+.panel summary{font-weight:600;cursor:pointer;padding:12px 0;min-height:42px}
+.panel details,.compare-secondary,.plot-card,.district-card,.transport-guide,.plot-comparison :is(th,td){border-color:var(--line)}
+.panel details{border-top:1px solid var(--line);margin-top:9px;padding:0}
+.panel #guide-content button,.plot-card button:not(.primary),#plot-workspace-content .plot-actions button:not(.primary),.plot-actions button:not(.primary){color:var(--accent);background:var(--wash);min-height:40px}
+.panel #guide-content :is(.district-view,.district-view strong){color:var(--ink)}
+.panel #guide-content :is(a,span){color:var(--accent)}
+#plot-workspace-tabs{display:flex;flex-wrap:nowrap;gap:0;border-bottom:1px solid var(--line);background:var(--paper);margin:0 0 12px;position:static}
+#plot-workspace-tabs button{flex:1;background:none;border-radius:0;font-size:14px;min-height:43px;padding:6px 4px;color:var(--muted);white-space:nowrap}
+#plot-workspace-tabs button[aria-pressed=true]{color:var(--accent);box-shadow:inset 0 -3px currentColor}
+.plot-comparison table{font-size:13px;color:var(--ink)}
+.plot-comparison th,.plot-comparison th:first-child{background:var(--wash);color:var(--ink)}
+.plot-comparison button{color:var(--accent);font-size:13px;padding:4px;min-height:32px}
+.plot-comparison .compare-remove{color:var(--muted);min-width:30px}
+#clear-plot-highlights{color:var(--accent);font-size:13px;text-decoration:underline}
+#find-plots-form .primary{width:100%;margin-top:10px}
+.quick-facts{display:none}
+[data-design=land] .quick-facts,[data-design=civic] .quick-facts{display:grid;gap:12px;background:var(--wash);padding:14px;margin:12px 0}
+.quick-facts div{color:var(--muted);font-size:12px}.quick-facts strong{color:var(--ink);display:block;font-size:15px;margin-top:2px}
+.plot-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.plot-actions button{padding:9px 12px;font-size:13px}
+.plot-actions details.exports{position:relative;border:0;margin:0;padding:0}
+.exports summary{display:flex;align-items:center;gap:6px;list-style:none;font-size:13px;padding:8px;min-height:40px}
+.exports summary::-webkit-details-marker{display:none}
+.exports>div{position:absolute;right:0;top:100%;z-index:5;background:var(--paper);padding:6px;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);min-width:145px}
+.exports button{display:block;width:100%;text-align:left;margin:2px 0}
+
+#zone-legend{inset:auto auto 22px 18px;z-index:32}
+#zone-legend:has(details[open]){max-height:48dvh}
+#flow-map-return,#clear-route{font-size:13px;min-height:44px;top:auto;bottom:var(--safe)}
+#clear-route{left:14px;right:auto;transform:none}
+#flow-map-return{left:50%;transform:translateX(-50%)}
+body:has(#clear-route:not([hidden])) .resting{display:none}
+body:has(#clear-route:not([hidden])) #flow-map-return{left:auto;right:14px;transform:none}
+body:has(#clear-route:not([hidden])) .start{display:none}
+#journey-controls{bottom:var(--safe)}
+.gis-toolbar{left:14px;top:100px;max-width:42vw}
+body.address-2d .panel{inset:96px 16px auto auto;max-height:calc(100dvh - 112px)}
+body.address-2d .go-top,body.address-2d .voy-head{background:none}
+.address-2d #design-ui{z-index:22}
+body.zones-visible:has(.panel:not([hidden])) #zone-legend{inset:auto 12px 18px auto}
+body.zones-visible:is([data-design=land],[data-design=civic],:has(#plot-workspace:not([hidden]),#address-explorer:not([hidden]))) #zone-legend{inset:auto auto 20px 12px}
+@media(max-width:850px){
+.ap-nav button,.land-tabs button{min-width:0;font-size:13px;padding:6px}
+.ap-head,.land-head{padding-inline:12px;gap:7px}
+.go-search .solid span{display:none}
+}
+@media(max-width:760px),(max-width:1100px) and (pointer:coarse){
+body{--gap:12px}
+.signature img{width:76px}.signature a{font-size:10px}
+#design-ui .go-dock{inset:auto 9px var(--safe);width:auto;display:flex;flex-direction:column-reverse}
+.go-links{padding-inline:0;justify-content:center;gap:6px}
+.go-links button{font-size:12px;padding:8px 12px;gap:5px}
+.go-search .solid{padding:0;width:46px;min-width:46px}
+.go-search .matches{top:auto;bottom:calc(100% + 12px);max-height:42dvh;overflow:auto}
+body:has(.go-search:focus-within) .go-links{visibility:hidden}
+body:has(.go-search:focus-within) .go-dock{bottom:calc(var(--keyboard-inset,0px) + 8px)!important}
+.go-orbit{inset:85px 10px auto auto;flex-direction:column-reverse}
+.go-orbit .mode-strip{flex-direction:column}
+.go-orbit .mode-strip button{flex-direction:column;padding:6px 2px;gap:1px;width:46px;font-size:10px}
+.go-orbit .mode-strip svg{width:18px}
+.land-head{height:61px;padding:0 10px}
+.land-head .signature{margin-right:auto}
+.land-head .signature img{width:75px}
+.land-tabs,.ap-nav{display:none}
+.land-shortcuts{display:flex;justify-content:space-between;margin:8px -4px}
+.land-shortcuts button,.land-bottom button{font-size:12px;padding:6px 7px;gap:6px}
+.land-shortcuts svg,.land-bottom svg{width:17px}
+.land-desk{inset:auto 0 0;width:100%;padding:10px 16px var(--safe);border-radius:20px 20px 0 0}
+.land-desk .row{font-size:20px;margin-bottom:6px}
+.land-desk .jump{height:48px}
+.land-desk .matches{max-height:32dvh;overflow:auto}
+.sizes{grid-template-columns:repeat(4,1fr);gap:6px}.sizes button{font-size:12px;padding:5px 2px}
+.size-heading{margin:4px 0 8px}
+.land-bottom{margin-top:12px;padding-top:10px}
+.land-float{top:75px;left:12px;bottom:auto}
+body:has(.land-desk input:focus) .land-desk{bottom:var(--keyboard-inset,0px)}
+body:has(.land-desk input:focus) .land-desk :is(.size-heading,.sizes,.land-bottom){display:none}
+body:has(.land-desk input:focus) .land-desk .matches{bottom:calc(100% + 6px);top:auto;max-height:28dvh}
+.voy-deck{inset:auto 12px var(--safe);width:auto}
+.voy-camera{top:76px;bottom:auto;right:12px}
+.voy-head button,.voy-camera button{font-size:12px;padding-inline:9px}
+.voy-head .symbol,.voy-camera .symbol{width:18px}
+.picture{height:clamp(112px,20dvh,184px);padding:15px}
+.picture b{font-size:26px}
+.ap-head{height:70px;padding-inline:12px}.ap-head>button{margin-left:auto}
+.service{inset:84px 12px auto;width:auto;max-width:450px;margin:auto}
+.service-grid button{min-height:78px;font-size:12px}
+.service-grid svg.symbol{width:24px;height:24px}
+.service-foot button{font-size:12px}
+body[data-design=civic] #restore-start{top:84px;bottom:auto}
+body[data-design] .panel,body[data-design] #plot-workspace,body[data-design].address-2d .panel,body[data-design].address-2d #plot-workspace{
+ inset:auto 0 var(--keyboard-inset,0px);width:auto;max-width:none;height:auto;max-height:min(46dvh,var(--panel-room,70dvh));padding:0 14px var(--safe);border-radius:20px 20px 0 0;scroll-padding-top:76px;overflow:auto}
+body[data-design] #plot-workspace:has(#find-plots-form),body[data-design] #projects{max-height:min(55dvh,var(--panel-room,70dvh))}
+#find-plots-form .plot-fields{margin:0;gap:10px}
+#find-plots-form .primary{position:sticky;bottom:0}
+body[data-design=go] .panel,body[data-design=go] #plot-workspace{left:7px;right:7px;bottom:calc(var(--keyboard-inset,0px) + 7px);border-radius:22px}
+body[data-design=civic] .panel,body[data-design=civic] #plot-workspace{border-radius:3px}
+body[data-design=voyage] .panel,body[data-design=voyage] #plot-workspace{border-radius:18px 18px 0 0}
+body[data-design=voyage] .building-art{margin:0 -14px 12px}
+body[data-design=voyage] #building-info:not([data-expanded=true]) .building-art{float:left;width:80px;margin:0 10px 8px 0}
+body[data-design=voyage] #building-info:not([data-expanded=true]) img{height:64px;border-radius:8px}
+body[data-design=voyage] #building-info .info-actions{clear:both}
+.panel[data-expanded=true],body[data-design].keyboard-open .panel{max-height:min(var(--panel-room,76dvh),76dvh)!important}
+.panel .panel-grip{display:flex;justify-content:center;align-items:center;position:sticky;top:0;z-index:8;width:100%;min-height:24px;height:24px;background:var(--paper);padding:3px;touch-action:none}
+.panel-grip svg{display:none}.panel-grip:after{content:'';width:44px;height:4px;border-radius:3px;background:var(--muted);opacity:.6}
+.panel :is(.panel-head,.navigation-head){top:24px;min-height:44px;padding:0 0 6px}
+.panel :is(h1,h2),[data-design=voyage] .panel .navigation-head h2{font-size:19px}
+.panel .navigation-head{gap:2px}.navigation-head>button{width:36px;min-width:32px}.address-views button{padding:5px 9px}
+.panel :is(input:not([type=checkbox],[type=range]),select,textarea){font-size:16px}
+#plot-workspace-tabs button{font-size:13px}
+#projects #open-plot-tools{display:none}
+.plot-comparison[data-columns="2"] table{min-width:0;table-layout:fixed}
+.plot-comparison[data-columns="2"] :is(td,th){min-width:0;overflow-wrap:anywhere;padding:8px 4px;font-size:12px}
+.plot-comparison[data-columns="2"] th:first-child{width:25%}
+.plot-comparison button{font-size:12px;padding:0;line-height:1.25}
+.plot-comparison .compare-remove{min-height:28px}
+#explorer-directions{margin-top:8px}.plot-actions{gap:4px}.plot-actions button{padding:8px 10px}
+#all-tools,#display{margin:auto auto 0;width:100%;max-width:100%;border-radius:20px 20px 0 0;padding:12px 16px var(--safe)}
+.tool-group button{font-size:13px;gap:7px;padding:7px}
+#zone-legend,body.zones-visible #zone-legend,body.zones-visible:has(.panel:not([hidden])) #zone-legend,body.zones-visible:is([data-design=land],[data-design=civic],:has(#plot-workspace:not([hidden]),#address-explorer:not([hidden]))) #zone-legend{inset:85px auto auto 10px;max-height:32dvh;width:210px;z-index:23}
+body.zones-visible :is(.land-float,.service,.voy-camera){display:none}
+body.zones-visible[data-design=civic] .service{display:none}
+.gis-toolbar{top:78px;left:8px;max-width:calc(100vw - 16px);gap:2px}
+.gis-toolbar button{min-height:38px;padding:5px 8px;font-size:12px}
+.gis-compass{top:140px}.gis-legend{display:none}
+body.zones-visible.address-2d #zone-legend{top:140px!important;left:56px!important}
+#landing-prompt,#plot-pick-prompt{top:14px;max-width:96vw;font-size:13px}
+#clear-route,#flow-map-return{padding:7px 11px}
+#journey-controls{width:calc(100vw - 20px);max-width:none}
+}
+@media(max-height:520px){
+.start,.panel{max-height:calc(100dvh - 90px)!important;overflow:auto}
+.voy-deck{bottom:8px}
+.go-orbit{flex-direction:row;top:68px}
+.go-orbit .mode-strip{flex-direction:row}
+.go-dock{overflow:visible}
+}
+
+
+/* Plot details and directories */
+.quick-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quick-facts div:nth-child(3){grid-column:1/-1}
+body[data-flow-panel=plot-workspace] .land-tabs{visibility:hidden}
+#find-plots-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#find-plots-form>:not(label){grid-column:1/-1;margin:0}
+#find-plots-form label{min-width:0}
+#find-plots-form select{width:100%}
+#guide-content .district-card{border-left-color:var(--accent)}
+.panel #guide-content .guide-destinations button{background:transparent;text-align:left;border-bottom:1px solid var(--line);border-radius:0}
+.panel #guide-content .guide-destinations button:hover{background:var(--wash)}
+#project-list .project-image{display:none}
+[data-design=voyage] #project-list .project-image{display:block;object-fit:cover;width:82px;height:58px;border-radius:6px}
+[data-design=voyage] #project-list .project-row{gap:13px;justify-content:flex-start}
+[data-design=voyage] #project-list .project-row:after{margin-left:auto}
+[data-design=voyage] #projects h1{font:27px Georgia,serif}
+[data-design=civic] #project-list{counter-reset:project}
+[data-design=civic] #project-list .project-row{counter-increment:project;display:grid;grid-template-columns:36px 1fr auto;gap:6px}
+[data-design=civic] #project-list .project-row:before{content:counter(project,decimal-leading-zero);font:600 14px system-ui;color:var(--muted);border-right:2px solid var(--gold)}
+[data-design=civic] .plot-comparison thead :is(th,button){background:var(--accent);color:white}
+[data-design=civic] .plot-comparison thead th{border-bottom:3px solid var(--gold)}
+[data-design=land] .plot-comparison[data-columns="2"] :is(table,tbody,thead){display:block;width:100%;min-width:0}
+[data-design=land] .plot-comparison[data-columns="2"] tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-design=land] .plot-comparison[data-columns="2"] tbody th:first-child{grid-column:1/-1;width:auto;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:9px 8px 0;border:0;background:none;color:var(--muted)}
+[data-design=land] .plot-comparison[data-columns="2"] td{font-variant-numeric:tabular-nums;font-size:14px;padding:5px 8px 10px}
+[data-design=land] .plot-comparison[data-columns="2"] thead th:first-child{display:none}
+[data-design=land] .plot-comparison[data-columns="2"] thead th:not(:first-child){width:auto}
+[data-design=voyage] .plot-comparison[data-columns="2"] table{display:grid;width:100%;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:9px}
+[data-design=voyage] .plot-comparison[data-columns="2"] :is(thead,tbody,tr){display:contents}
+[data-design=voyage] .plot-comparison[data-columns="2"] th:first-child{display:none}
+[data-design=voyage] .plot-comparison[data-columns="2"] :is(td,th){background:var(--wash);padding:10px;width:auto;position:static;font-size:14px;overflow-wrap:anywhere}
+[data-design=voyage] .plot-comparison[data-columns="2"] th{border-radius:10px 10px 0 0}
+[data-design=voyage] .plot-comparison[data-columns="2"] td:before{content:attr(data-field);display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
+@media(max-width:370px){
+.go-links button,.land-shortcuts button{font-size:11px;padding-inline:5px}
+.tool-group button{padding-inline:4px;font-size:12px}
+}

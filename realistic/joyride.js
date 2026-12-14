@@ -1,4 +1,4 @@
-export function installJoyride({showPanel,details,assemblyModel,setMode,masterplan,placement,camera,controls,getSelected,getMode,focus,restoreView,allowWelcome=true}){
+export function installJoyride({walkUI,showPanel,details,assemblyModel,setMode,masterplan,placement,camera,controls,getSelected,getMode,focus,restoreView,allowWelcome=true}){
  const $=s=>document.querySelector(s),key='amaravati-explorer-tour-v1';
  const root=document.createElement('div');root.id='joyride';root.hidden=true;
  root.innerHTML='<div class="tour-spotlight" aria-hidden="true"></div><section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title"><div class="tour-heading"><span id="tour-progress"></span><button id="tour-close" aria-label="Close guided tour">×</button></div><h2 id="tour-title"></h2><p id="tour-description"></p><div class="tour-actions"><button id="tour-back">Back</button><button id="tour-skip">Skip tour</button><button id="tour-next" class="primary">Next</button></div></section>';
@@ -7,7 +7,7 @@ export function installJoyride({showPanel,details,assemblyModel,setMode,masterpl
  const touchLayout=()=>innerWidth<=1100||matchMedia('(pointer:coarse)').matches;
  const reset=()=>{showPanel();masterplan();},settings=()=>showPanel('environment');
  const steps=[
-  ['#world','Welcome to Amaravati','Explore the capital from above, visit its buildings and walk through its streets.',reset],
+  ['#world','Welcome to Amaravati','Explore the capital and its landmarks from above.',reset],
   ['#open-guide','Nine cities, nine identities','Open City to discover sports venues, cultural spaces, health campuses and the other theme cities.',reset],
   ['.district-view','Explore a city district','Choose a district for an overview. Its venue buttons take you straight to stadiums, temples, campuses and public spaces.',()=>showPanel('city-guide')],
   ['.transport-guide','Roads and transit','Explore road corridors, highlight reserved bus lanes and view the MRT masterplan.',()=>{showPanel('city-guide');const section=$('.transport-guide');if(section)section.open=true;}],
@@ -17,11 +17,11 @@ export function installJoyride({showPanel,details,assemblyModel,setMode,masterpl
   ['#project-search','Find your next stop','Search by building, campus or venue name to narrow the list.',()=>showPanel('projects')],
   ['#building-info','Get to know a destination','Select a place to frame its model and open its details.',()=>details(assemblyModel)],
   ['.project-pagination','Keep exploring','Use Previous and Next to move between destinations. Left and right arrow keys work while this panel is open.',()=>details(assemblyModel)],
-  ['#walk-here','Arrive at the entrance','Walk here takes you to the selected building’s public approach.',()=>details(assemblyModel)],
+  ...(walkUI?[['#walk-here','Arrive at the entrance','Walk here takes you to the selected building’s public approach.',()=>details(assemblyModel)]]:[]),
   ['#cutaway','Look inside the Assembly','Reveal interior lifts the Assembly canopy so you can explore the chambers and public spaces.',()=>details(assemblyModel)],
   ['[data-mode="orbit"]','Explore from above','Drag to orbit, scroll or pinch to zoom, and use two fingers to pan on a phone.',reset],
-  ['#landing-prompt','Choose where to land','Tap Walk, then point at a street or clear ground. A ground marker shows where you can land.',()=>{reset();placement.start();}],
-  [()=>touchLayout()?'#walk-controls':'#world','Walk through the city','Use the movement buttons on a phone, or WASD and arrow keys on a keyboard. Drag the view to look around.',()=>{showPanel();setMode('walk');}],
+  ...(walkUI?[['#landing-prompt','Choose where to land','Tap Walk, then point at a street or clear ground. A ground marker shows where you can land.',()=>{reset();placement.start();}],
+  [()=>touchLayout()?'#walk-controls':'#world','Walk through the city','Use the movement buttons on a phone, or WASD and arrow keys on a keyboard. Drag the view to look around.',()=>{showPanel();setMode('walk');}]]:[]),
   ['[data-mode="fly"]','Take to the sky','Fly lets you move freely above the streets and buildings.',()=>{placement.cancel();reset();setMode('fly');}],
   [()=>touchLayout()?'#altitude-controls':'#world','Rise, lower and move','Use Rise and Lower on a phone, or Q and E on a keyboard. WASD moves you forward and sideways; Shift boosts speed.',()=>setMode('fly')],
   ['#open-navigation','Directions','Road routes between plots and places, with Fly and Drive journeys.',reset],
@@ -76,5 +76,5 @@ export function installJoyride({showPanel,details,assemblyModel,setMode,masterpl
   if(e.key==='Tab'){const buttons=[...card.querySelectorAll('button')].filter(b=>!b.hidden&&!b.disabled),first=buttons[0],last=buttons.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
  },true);
  addEventListener('resize',position);document.addEventListener('scroll',position,true);
- return{start,welcome(){let seen=false;try{seen=Boolean(localStorage.getItem(key));}catch{}if(seen||!allowWelcome)return;welcomeOpen=true;root.hidden=false;returnFocus=$('#start-tour');$('#tour-progress').textContent='WELCOME TO THE CAPITAL';$('#tour-title').textContent='Find your way around';$('#tour-description').textContent='Take a quick guided tour of the cities, buildings, walking controls and settings.';$('#tour-back').hidden=true;$('#tour-skip').textContent='Explore on my own';$('#tour-next').textContent='Show me around';position();$('#tour-next').focus({preventScroll:true});}};
+ return{start,welcome(){let seen=false;try{seen=Boolean(localStorage.getItem(key));}catch{}if(seen||!allowWelcome)return;welcomeOpen=true;root.hidden=false;returnFocus=$('#start-tour');$('#tour-progress').textContent='WELCOME TO THE CAPITAL';$('#tour-title').textContent='Find your way around';$('#tour-description').textContent='Take a quick guided tour of the cities, buildings and settings.';$('#tour-back').hidden=true;$('#tour-skip').textContent='Explore on my own';$('#tour-next').textContent='Show me around';position();$('#tour-next').focus({preventScroll:true});}};
 }

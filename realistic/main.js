@@ -1,5 +1,5 @@
 import {installZoneLayer} from './zone-layer.js';
-import {installFlowNavigation} from './flow-navigation.js?v=d1db529dbd';
+import {installFlowNavigation} from './flow-navigation.js?v=497f829389';
 import {installPlotContext} from './plot-inspect.js';
 import {createDevelopmentFilter,initialConfirmedBuildings} from './development-filter.js';
 import {installTransportGuide} from './transport-guide.js';
@@ -10,10 +10,10 @@ import {unpackArchitecture} from './architecture-cache.js?v=d8e673660f';
 import {installFeedback} from './feedback.js?v=8fbead1c5d';
 import {buildRoadDetails,unpackRoadGeometry} from './road-details.js?v=b303144cc3';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
-import {installNavigation} from './navigation.js?v=d1db529dbd';
+import {installNavigation} from './navigation.js?v=497f829389';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
 import {buildThemeVenues} from './theme-venues.js?v=388b182362';
-import {installJoyride} from './joyride.js?v=e162aadc8a';
+import {installJoyride} from './joyride.js?v=cc2ac4568f';
 import {getRenderProfile,renderPixelRatio} from './profile.js?v=e1536e9f2a';
 import {unpackTerrain} from './packed-terrain.js?v=2825cf706a';
 import {installWalkPlacement} from './walk-placement.js?v=996988d27f';
@@ -76,6 +76,8 @@ async function unzip(url,parse=true){const r=await fetch(dataUrl(url));if(!r.ok)
 try{await main()}catch(e){console.error(e);message.textContent='The city could not open: '+e.message;$('#loading progress').remove();}
 
 async function main(){
+ // The original dock controls which modes are offered by every city UI.
+ const walkUI=!document.querySelector('button[data-mode="walk"]').disabled;
 
  const renderer=new T.WebGLRenderer({antialias:profile.antialias,powerPreference:profile.mobile?'low-power':'high-performance'});renderer.setPixelRatio(renderPixelRatio(profile,innerWidth,innerHeight,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;renderer.shadowMap.enabled=profile.shadows;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=T.PCFSoftShadowMap;$('#world').append(renderer.domElement);phase('webgl');
 
@@ -156,7 +158,7 @@ async function main(){
 
   const u=new URL(location.href);u.searchParams.set('site',record.site.id);if(record.unlocated)u.searchParams.set('view','model');else u.searchParams.delete('view');u.searchParams.delete('district');history.replaceState(null,'',u);dirtyShadows=true;}
 
- function details(record){$('#route-to-project').hidden=Boolean(record.unlocated||record.site.kind==='district-amenity'||record.site.id==='dhyana-buddha');selected=record;updateProjectNavigation(record);showPanel('building-info');$('#info-name').textContent=record.site.name;$('#info-summary').textContent=placeDescription(record.site);$('#info-summary').hidden=!$('#info-summary').textContent;$('#info-kind').textContent=placeType(record.site).toUpperCase();$('#info-facts').replaceChildren();const documentUrl=record.site.id==='happynest'?'https://www.happynest.live/assets/img/broucher/HAPPYNEST-BROCHURE.pdf':/^agc-[dgh]-/.test(record.site.id)?'https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32':null;if(documentUrl){const a=document.createElement('a');a.href=documentUrl;a.target='_blank';a.rel='noopener';a.textContent=record.site.id==='happynest'?'HappyNest brochure':'Housing designs · APCRDA';$('#info-facts').append(a);}$('#cutaway').hidden=!record.canopy;$('#walk-here').hidden=Boolean(record.unlocated);focus(record);}
+ function details(record){$('#route-to-project').hidden=Boolean(record.unlocated||record.site.kind==='district-amenity'||record.site.id==='dhyana-buddha');selected=record;updateProjectNavigation(record);showPanel('building-info');$('#info-name').textContent=record.site.name;$('#info-summary').textContent=placeDescription(record.site);$('#info-summary').hidden=!$('#info-summary').textContent;$('#info-kind').textContent=placeType(record.site).toUpperCase();$('#info-facts').replaceChildren();const documentUrl=record.site.id==='happynest'?'https://www.happynest.live/assets/img/broucher/HAPPYNEST-BROCHURE.pdf':/^agc-[dgh]-/.test(record.site.id)?'https://crda.ap.gov.in/apcrdacommuni/media/apcrdadocs/Amaravati%20Status%20Report%20by%20Commissioner%20APCRDA.pdf#page=32':null;if(documentUrl){const a=document.createElement('a');a.href=documentUrl;a.target='_blank';a.rel='noopener';a.textContent=record.site.id==='happynest'?'HappyNest brochure':'Housing designs · APCRDA';$('#info-facts').append(a);}$('#cutaway').hidden=!record.canopy;$('#walk-here').hidden=!walkUI||Boolean(record.unlocated);focus(record);}
 
  let projectOrder=[],defaultProjectOrder=[];
  function listProjects(){
@@ -220,7 +222,7 @@ async function main(){
  const query=new URLSearchParams(location.search),requested=groups.find(r=>r.site.id===query.get('site')&&developmentFilter.allows(r))||selected,cityFallback=requested.unlocated&&query.get('view')!=='model',initial=cityFallback?assemblyModel:requested;focus(initial,true);$('#projects').hidden=true;
 
  if(cityFallback||query.get('view')==='masterplan'||(!query.has('mode')&&!query.has('site')&&!query.has('district')))masterplan();
- else if(query.get('mode')==='walk'||query.get('mode')==='fly')setMode(query.get('mode'));
+ else if((walkUI&&query.get('mode')==='walk')||query.get('mode')==='fly')setMode(query.get('mode'));
 
  let plotToolsPromise=null,resolveReportReady;const plotReportReady=new Promise(resolve=>{resolveReportReady=resolve;});
  function capturePlotImage(plot){
@@ -235,7 +237,7 @@ async function main(){
  navigation=installNavigation({scene,camera,controls,city,groups,showPanel,districts:data.districts,focusPlace:record=>focus(record,true),prepare(){setMode('orbit');showGallery(false);},loadJSON:json,loadGzip:unzip,mapData:urbanData,getTransport:()=>transport,isPlaceVisible:r=>['district','area'].includes(r.site.kind)||developmentFilter.allows(r),pickIn3D:(callback,cancelled)=>plotContext.start(callback,cancelled),onExplore:endpoint=>{if(endpoint?.rings||plotToolsPromise)ensurePlotTools().then(t=>t.select(endpoint));},carriageways:()=>unzip('./data/navigation-pavement.json.gz').then(data=>data.surfaces)});$('#route-to-project').onclick=()=>navigation.openTo(selected);plotContext=installPlotContext({T,canvas,camera,city,onInspect:point=>navigation.inspectPoint(point),enabled:()=>!gallery&&!placement.active});
  zoning=installZoneLayer({scene,city,data:urbanData,onChange:value=>{navigation.setZones(value);if(gallery)zoning.root.visible=false;}});
  installFeedback({showPanel,getContext:()=>({url:location.href,view:[camera.position.x,camera.position.y,camera.position.z].map(n=>Math.round(n)),mobile:profile.mobile}),stop:()=>navigation.stop(false)});
- cityGuide=installCityGuide({presentationViews,onView(view){showPanel.map();if(view.overview){masterplan();return}if(view.district){cityGuide.openDistrict(view.district);return}const record=architecture.models.find(r=>r.site.id===view.site);if(!record)return;focus(record);if(view.walk){setMode('walk');return}const p=record.group.position;tween={at:performance.now(),from:camera.position.clone(),to:p.clone().add(new T.Vector3(...view.offset)),fromTarget:controls.target.clone(),toTarget:p.clone().add(new T.Vector3(...view.target))};},districtViews:urbanData.layout.districtViews,initialDistrict:query.get('district'),themeVenues,details,data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
+ cityGuide=installCityGuide({presentationViews:presentationViews.filter(v=>walkUI||!v.walk),onView(view){showPanel.map();if(view.overview){masterplan();return}if(view.district){cityGuide.openDistrict(view.district);return}const record=architecture.models.find(r=>r.site.id===view.site);if(!record)return;focus(record);if(view.walk){setMode('walk');return}const p=record.group.position;tween={at:performance.now(),from:camera.position.clone(),to:p.clone().add(new T.Vector3(...view.offset)),fromTarget:controls.target.clone(),toTarget:p.clone().add(new T.Vector3(...view.target))};},districtViews:urbanData.layout.districtViews,initialDistrict:query.get('district'),themeVenues,details,data,groups,camera,controls,city,showPanel,focus,masterplan,getMode:()=>mode,setMode});
  cityGuide.setFilter(developmentFilter.allows);navigation.refreshPlaces();
  $('#confirmed-buildings-toggle').onchange=e=>{developmentFilter.set(e.target.checked);try{localStorage.setItem('amaravati-confirmed-buildings',String(developmentFilter.confirmedOnly));}catch{}const url=new URL(location.href);if(developmentFilter.confirmedOnly)url.searchParams.set('development','confirmed');else url.searchParams.set('development','all');history.replaceState(null,'',url);if(!developmentFilter.allows(selected)){selected=assemblyModel;if(gallery)masterplan();if(!$('#building-info').hidden)showPanel();}listProjects();cityGuide.setFilter(developmentFilter.allows);navigation.refreshPlaces();updateProjectNavigation(selected);labels();dirtyShadows=true;};
  mobilePanels=installMobilePanels(panelIds);if(new URLSearchParams(location.search).has('plots'))ensurePlotTools();phase('controls-and-ui');const roadDetails=buildRoadDetails(scene,city,m,roadDefinitions,{...profile,preparedGeometry:await unpackRoadGeometry(roadGeometryBytes)});phase('road-geometry');
@@ -261,7 +263,7 @@ async function main(){
 
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(renderPixelRatio(profile,innerWidth,innerHeight,devicePixelRatio,quality));renderer.setSize(innerWidth,innerHeight)});
 
- const joyride=installJoyride({restoreView:snapshot=>{focus(snapshot.selected,true);setMode(snapshot.mode);camera.position.copy(snapshot.position);controls.target.copy(snapshot.target);camera.quaternion.copy(snapshot.rotation);const restored=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');yaw=restored.y;pitch=restored.x;if(snapshot.mode==='orbit')controls.update();history.replaceState(null,'',snapshot.url);},allowWelcome:!query.has('site')&&!query.has('mode')&&!query.has('district'),showPanel,details,assemblyModel,setMode,masterplan,placement,camera,controls,getSelected:()=>selected,getMode:()=>mode,focus});
+ const joyride=installJoyride({walkUI,restoreView:snapshot=>{focus(snapshot.selected,true);setMode(snapshot.mode);camera.position.copy(snapshot.position);controls.target.copy(snapshot.target);camera.quaternion.copy(snapshot.rotation);const restored=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');yaw=restored.y;pitch=restored.x;if(snapshot.mode==='orbit')controls.update();history.replaceState(null,'',snapshot.url);},allowWelcome:!query.has('site')&&!query.has('mode')&&!query.has('district'),showPanel,details,assemblyModel,setMode,masterplan,placement,camera,controls,getSelected:()=>selected,getMode:()=>mode,focus});
  // Reveal only after a city frame has been submitted, rather than fading over shader compilation.
 
  canvas.dataset.startupMs=String(Math.round(performance.now()-startupAt));

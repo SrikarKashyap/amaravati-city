@@ -1,0 +1,11 @@
+body{--accent:#125bd3;--surface:white;--fg:#132035}
+body[data-design=land]{--accent:#146343;--fg:#192922}
+body[data-design=voyage]{--accent:#ffbd83;--surface:#1e1d20;--fg:#fffaf1}
+body[data-design=civic]{--accent:#002e5b;--fg:#002e5b}
+body[data-design] :is(.site-header,#report-toolbar){background:var(--surface);color:var(--fg);border-bottom:3px solid var(--accent)}
+body[data-design=civic] :is(.site-header,#report-toolbar){border-color:#ffad18}
+body[data-design] :is(.site-header,#report-toolbar) a{color:var(--accent)}
+body[data-design] #report-print{color:var(--surface);background:var(--accent)}
+body[data-design=voyage] h1{font-family:Georgia,serif}
+body[data-design=land] #gallery{grid-template-columns:repeat(auto-fill,minmax(min(248px,100%),1fr))}
+body[data-design=civic] h1{color:var(--fg)}
