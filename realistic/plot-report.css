@@ -17,3 +17,5 @@ body[data-layout=brief] .views{grid-template-columns:1fr 1fr}body[data-layout=br
 .report-explore:hover{background:#315b61;border-color:#315b61}
 @media(max-width:760px){.report-explore{width:100%}.comparison-intro{gap:14px}}
 @media print{.report-explore{min-height:34px;padding:8px 14px;font-size:11px;width:auto}.comparison-intro{flex-wrap:nowrap}.plot-heading .report-explore{margin-left:auto}}
+
+.satellite-tile-grid{position:absolute;inset:0;overflow:hidden}.satellite-tile{position:absolute;display:block;max-width:none}.satellite-frame>svg{z-index:1}.satellite-error{position:absolute;z-index:3;left:8px;right:8px;bottom:18px;margin:0;background:#fffffff2;padding:10px;font-size:12px}.satellite-retry{font-size:12px;padding:5px 9px;margin-left:5px}.imagery-credit{z-index:2}

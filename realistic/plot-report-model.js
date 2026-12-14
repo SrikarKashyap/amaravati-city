@@ -4,6 +4,15 @@ import {boundsOf,makeGISIndex} from './address-map.js';
 const SCALE=111320*Math.cos(16.511*Math.PI/180);
 export const gpsFor=([x,z])=>({lon:80.607+x/SCALE,lat:16.511-z/110540});
 const mercator=p=>{const {lon,lat}=gpsFor(p);return[lon*Math.PI/180*6378137,Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))*6378137];};
+export function satelliteTiles(url){
+ const bbox=new URL(url).searchParams.get('bbox')?.split(',').map(Number);if(!bbox||bbox.length!==4||!bbox.every(Number.isFinite))return[];
+ const [xmin,ymin,xmax,ymax]=bbox,w=xmax-xmin,h=ymax-ymin;if(w<=0||h<=0)return[];
+ const half=Math.PI*6378137,zoom=Math.max(1,Math.min(18,Math.floor(Math.log2(half*2/(Math.max(w/960,h/600)*256))))),span=half*2/2**zoom,tiles=[];
+ for(let x=Math.floor((xmin+half)/span);x<=Math.floor((xmax+half)/span);x++)for(let y=Math.floor((half-ymax)/span);y<=Math.floor((half-ymin)/span);y++){
+  const path='/ArcGIS/rest/services/World_Imagery/MapServer/tile/'+zoom+'/'+y+'/'+x;
+  tiles.push({url:'https://server.arcgisonline.com'+path,fallback:'https://services.arcgisonline.com'+path,left:(x*span-half-xmin)/w*100,top:(ymax-(half-y*span))/h*100,width:span/w*100,height:span/h*100});
+ }return tiles;
+}
 export function satelliteView(plot){
  const rings=plot.rings.map(r=>r.map(mercator)),points=rings.flat(),xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
  const h=Math.max(250,(Math.max(...ys)-Math.min(...ys))*3,(Math.max(...xs)-Math.min(...xs))*3/1.6),w=h*1.6,bbox=[cx-w/2,cy-h/2,cx+w/2,cy+h/2],xy=p=>[(p[0]-bbox[0])/w*960,(bbox[3]-p[1])/h*600];
