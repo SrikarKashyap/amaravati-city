@@ -1,4 +1,4 @@
-export function installJoyride({flow,navigation,ensurePlotTools,showPanel,details,assemblyModel,setMode,masterplan,camera,controls,getSelected,getMode,restoreView}){
+export function installJoyride({flow,navigation,ensurePlotTools,setConfirmedBuildings,showPanel,details,assemblyModel,setMode,masterplan,camera,controls,getSelected,getMode,restoreView}){
  const $=s=>document.querySelector(s),body=document.body;
  const root=document.createElement('div');
  root.id='joyride';root.hidden=true;
@@ -64,7 +64,7 @@ export function installJoyride({flow,navigation,ensurePlotTools,showPanel,detail
  add(()=>mobile()?'#walk-controls':'#world','Free flight',()=>mobile()?'Use the arrows to move, Rise and Lower for altitude, and drag to look around.':'Move with WASD, change altitude with Q and E, and hold Shift to speed up. Drag to look around.',()=>setMode('fly'));
  group('Address Explorer');
  add('[data-do="search"]','Address Explorer',()=>mobile()?'Search a place or plot code. You can also press and hold a plot on the map.':'Search a place or plot code. You can also right-click a plot on the map.');
- plot('#explorer-form','Find a plot','Here’s a real plot code. The pin lets you pick another spot in the current map view.',address);
+ plot('#explorer-form','Find a plot','Address Explorer hides generic buildings. Pick another spot with the pin. Home restores the full city.',address);
  plot('.gis-toolbar','Check the boundary','Switch to 2D for plot outlines. Fit centres the selection. Choose 3D to return to the city.',ctx=>{address(ctx);$('#explorer-2d').click();});
  plot('.plot-facts svg','Plot facts','Open the boundary plan for measurements, land use, surroundings and CRDA documents.',ctx=>{address(ctx);$('.plot-facts').open=true;});
  plot('.nearby-projects .plot-card, #plot-investor-details details:last-child summary','Nearby development','See travel times to nearby projects. View opens a building and Directions starts a route from this plot.',ctx=>{address(ctx);$('#plot-investor-details details:last-child').open=true;});
@@ -179,7 +179,7 @@ export function installJoyride({flow,navigation,ensurePlotTools,showPanel,detail
  }
  async function draw(){
   const token=++revision,valid=()=>revision===token,step=steps[index];
-  reset();chapter.value=step.section;
+  reset();setConfirmedBuildings(step.withPlots||session.snapshot.confirmed);chapter.value=step.section;
   $('#tour-title').textContent=step.title;$('#tour-description').textContent=typeof step.desc==='function'?step.desc():step.desc;
   $('#tour-progress').textContent=(index+1)+' / '+steps.length;
   $('.tour-track div').style.width=((index+1)/steps.length*100)+'%';
@@ -214,7 +214,7 @@ export function installJoyride({flow,navigation,ensurePlotTools,showPanel,detail
   if(session)return;
   const service=$('.service'),restore=$('#restore-start');
   const snapshot={selected:getSelected(),mode:getMode(),panel:flow.current,position:camera.position.clone(),target:controls.target.clone(),rotation:camera.quaternion.clone(),url:location.href,far:camera.far,maxDistance:controls.maxDistance,
-   map2D:navigation.mapActive,mapView:navigation.mapView,zones:$('#zones-toggle').checked,cutaway:$('#cutaway').getAttribute('aria-pressed')==='true',
+   confirmed:$('#confirmed-buildings-toggle').checked,map2D:navigation.mapActive,mapView:navigation.mapView,zones:$('#zones-toggle').checked,cutaway:$('#cutaway').getAttribute('aria-pressed')==='true',
    service:service?.hidden,restore:restore?.hidden,query:$('#project-search').value,transit:$('.transport-guide')?.open};
   const resume=flow.suspend(),focus=document.activeElement;
   navigation.stop();const nav=navigation.beginTour();
@@ -229,7 +229,7 @@ export function installJoyride({flow,navigation,ensurePlotTools,showPanel,detail
   const search=$('#project-search');search.value=s.query;search.dispatchEvent(new Event('input'));
   if($('.transport-guide'))$('.transport-guide').open=!!s.transit;
   if($('.service')){$('.service').hidden=s.service;$('#restore-start').hidden=s.restore;}
-  plots?.close();nav.close();zone(s.zones);canopy(s.cutaway);
+  plots?.close();nav.close();setConfirmedBuildings(s.confirmed);zone(s.zones);canopy(s.cutaway);
   restoreView(s);resume();navigation.restorePanel(s.panel,s.map2D,s.mapView);
   (visible(focus)&&focus!==body?focus:$('.ap-head [data-do="tour"]'))?.focus({preventScroll:true});
  }

@@ -1,7 +1,7 @@
-export function initialConfirmedBuildings(params,saved=false){
+export function initialConfirmedBuildings(params){
  const sharedPlots=(params.get('plots')||'').split(',').some(code=>/^[A-Z0-9-]{3,80}$/.test(code));
  if(sharedPlots)return true;
- const setting=params.get('development');return setting?setting==='confirmed':saved;
+ return params.get('development')==='confirmed';
 }
 
 export function isLocatedConfirmedBuilding(record){
