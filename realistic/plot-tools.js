@@ -75,9 +75,13 @@ export function installPlotTools({groups,showPanel,openExplorer,focusProject,rou
   form.onsubmit=async e=>{e.preventDefault();const q=Object.fromEntries(new FormData(form));q.corner=form.elements.corner.checked;for(const key of ['minArea','maxArea','minRoad','maxKm'])q[key]=Number(q[key])||0;if(q.maxArea&&q.minArea>q.maxArea){results.textContent='Maximum area must exceed minimum area.';return;}if(Boolean(q.destination)!==Boolean(q.maxKm)){results.textContent='Choose a destination and distance.';return;}q.destination=projects.find(p=>p.id===q.destination);if(q.destination)q.destination={name:q.destination.name,point:q.destination.point};const token=++searchToken;results.textContent='Searching plots…';form.querySelector('button').disabled=true;try{const result=await request('search',q);if(token!==searchToken||!results.isConnected)return;results.replaceChildren();const heading=document.createElement('p');heading.textContent=result.rows.length?(result.limited?'Showing first 50 matches':'Matches: '+result.rows.length):'No matching plots.';results.append(heading);const highlighted=[];for(const r of result.rows){const card=document.createElement('article');card.className='plot-card';card.innerHTML='<strong>'+esc(r.code)+'</strong><p>'+esc(r.village)+' · '+esc(area(r))+(r.roadDistance?' · '+formatTrip(r.roadDistance,r.driveTime):'')+'</p><p>'+esc(r.zone||'Zone unrecorded')+'</p>';if(r.driveTime)card.title=DRIVE_TIME_HINT;card.append(button('View plot',()=>openExplorer(r.code)),button('Save',()=>addSaved(r.code)),button('Compare',()=>addCompare(r.code)));results.append(card);highlighted.push(r);}const full=(await facts(highlighted.map(r=>r.code))).filter(Boolean);if(token===searchToken&&results.isConnected)setOverlay({plots:full,focus:true});}catch(e){results.textContent=e.message;}finally{form.querySelector('button').disabled=false;}};
  }
  async function renderRoads(){content.textContent='Loading road coverage…';try{roads??=await loadGzip('./data/transport-inventory.json.gz');if(tab!=='roads')return;content.replaceChildren();const source=document.createElement('p');source.textContent='GIS alignments · checked '+roads.checkedDate;content.append(source);const select=document.createElement('select');select.setAttribute('aria-label','Road status layer');select.innerHTML='<option value="all">All documented corridors</option><option value="partly-open">Partly open</option><option value="open">Verified fully open</option>';const list=document.createElement('div');const draw=()=>{const rows=roads.corridors.filter(r=>select.value==='all'||r.status===select.value);setOverlay({roads:rows});list.replaceChildren();if(!rows.length){list.textContent='No fully open corridors recorded in this dataset.';return;}for(const r of rows){const card=document.createElement('article');card.className='plot-card';card.innerHTML='<strong>'+esc(r.name)+'</strong><p>'+r.rowM+' m reserve · '+(r.status==='partly-open'?'Partly open':'Documented corridor')+'</p>';card.append(button('View corridor',()=>{showPanel.map();setOverlay({roads:[r],focus:true});}));list.append(card);}};select.onchange=draw;content.append(select,list,docLink('CRDA transport master plan ↗',roads.planningMap.source));draw();}catch(e){content.textContent=e.message;}}
- function share(codes,value='compare'){
+ function share(codes,value='compare',preview=false){
   const url=new URL(shareURL(location.href,codes,'report'));if(comparisonDestination&&value==='compare')url.searchParams.set('compareTo',comparisonDestination);
-  const holder=$('#plot-workspace').hidden?factsRoot:content;holder.querySelector('.plot-share')?.remove();const box=document.createElement('div');box.className='plot-share';const input=document.createElement('input');input.readOnly=true;input.value=url.href;input.setAttribute('aria-label','Shareable plot link');const copy=button('Copy link',async()=>{try{await navigator.clipboard.writeText(url.href);copy.textContent='Copied';}catch{input.focus();input.select();copy.textContent='Select link';}});box.append(input,copy,button('Close',()=>box.remove()));if(navigator.share&&matchMedia('(pointer:coarse)').matches)box.append(button('Share…',()=>navigator.share({title:'Amaravati plot report',url:url.href}).catch(error=>{if(error.name!=='AbortError')notify('Could not share. Copy the link instead.');})));holder.prepend(box);input.focus();input.select();
+  const holder=$('#plot-workspace').hidden?factsRoot:content;holder.querySelector('.plot-share')?.remove();const box=document.createElement('div');box.className='plot-share';const input=document.createElement('input');input.readOnly=true;input.value=url.href;input.setAttribute('aria-label','Shareable plot link');const copy=button('Copy link',async()=>{try{await navigator.clipboard.writeText(url.href);copy.textContent='Copied';}catch{input.focus();input.select();copy.textContent='Select link';}});box.append(input,copy);if(!preview)box.append(button('Close',()=>box.remove()));if(navigator.share&&matchMedia('(pointer:coarse)').matches)box.append(button('Share…',()=>navigator.share({title:'Amaravati plot report',url:url.href}).catch(error=>{if(error.name!=='AbortError')notify('Could not share. Copy the link instead.');})));if(preview)return box;holder.prepend(box);input.focus();input.select();
+ }
+ function makeReport(rows){
+   const url=shareURL(location.href,rows.map(r=>r.code),rows.length>1?'compare':'saved'),reportURL=new URL(shareURL(location.href,rows.map(r=>r.code),'report'));if(comparisonDestination&&rows.some(r=>routeResults[r.code]))reportURL.searchParams.set('compareTo',comparisonDestination);
+   return {reportURL:reportURL.href,version:3,createdAt:new Date().toISOString(),url,destination:projects.find(p=>p.id===comparisonDestination)?.name||'',rows:rows.map(r=>({...r,gps:gpsFor(r.point),contextSVG:contextMap(r),routeMapSVG:routeResults[r.code]?.points?contextMap(r,{route:routeResults[r.code]}):null,satellite:satelliteView(r),cityImage:capturePlot?.(r)||null,route:routeResults[r.code]||null}))};
  }
  async function printReport(rows,{sameTab=false}={}){
   if(!rows.length||rows.length>4){notify('Select one to four plots for the report.');return false;}
@@ -87,8 +91,7 @@ export function installPlotTools({groups,showPanel,openExplorer,focusProject,rou
   notify('Preparing report…');
   try{
    await new Promise(resolve=>setTimeout(resolve,0));
-   const url=shareURL(location.href,rows.map(r=>r.code),rows.length>1?'compare':'saved'),reportURL=new URL(shareURL(location.href,rows.map(r=>r.code),'report'));if(comparisonDestination&&rows.some(r=>routeResults[r.code]))reportURL.searchParams.set('compareTo',comparisonDestination);
-   const payload={reportURL:reportURL.href,version:3,createdAt:new Date().toISOString(),url,destination:projects.find(p=>p.id===comparisonDestination)?.name||'',rows:rows.map(r=>({...r,gps:gpsFor(r.point),contextSVG:contextMap(r),routeMapSVG:routeResults[r.code]?.points?contextMap(r,{route:routeResults[r.code]}):null,satellite:satelliteView(r),cityImage:capturePlot?.(r)||null,route:routeResults[r.code]||null}))};
+   const payload=makeReport(rows);
    await putReport(token,payload);notify('');if(inPlace)location.replace(address);return true;
   }catch(error){console.error('Plot report failed:',error);if(target&&!target.closed)target.close();notify(error.message||'The report could not be created.');return false;}
  }
@@ -101,5 +104,64 @@ export function installPlotTools({groups,showPanel,openExplorer,focusProject,rou
  }
  $('#close-plot-workspace').onclick=()=>showPanel();$('#clear-plot-highlights').onclick=()=>setOverlay({});$('#plot-workspace-tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>open(b.dataset.tab));updateCounts();
  const params=new URLSearchParams(location.search),shared=(params.get('plots')||'').split(',').filter(c=>/^[A-Z0-9-]{3,80}$/.test(c)).slice(0,4);if(shared.length){compare=shared;Promise.resolve().then(async()=>{await getReportReady?.();return params.get('plotTool')==='report'?sharedReport(shared):shared.length===1&&params.get('plotTool')==='saved'?openExplorer(shared[0]):open('compare',{focus:true});});}
- return{select,open,dispose(){clearTimeout(idleTimer);worker?.terminate();}};
+ // Use the same facts, results, comparison and export renderers as the regular
+ // panels. Keep the demonstration shortlist entirely in memory.
+ function beginTour(){
+  const previous={active,activeFacts,tab,renderedTab,compare,saved,comparisonDestination,routeResults,frameComparison};
+  const nodes=[...content.childNodes],details=[...factsRoot.childNodes];
+  const messages=['#plot-tools-status','#explorer-tools-status'].map(id=>[$(id),$(id).textContent]);
+  const codes=['6-344-2144-26-B2','6-352-1698-32-C5'];
+  let alive=true,rows,report,trips;
+  const to=projects.find(p=>p.id==='quantum-centre');
+  const clear=()=>{
+   ++renderToken;++searchToken;++selectedToken;++nearToken;++compareToken;
+   content.replaceChildren();factsRoot.replaceChildren();notify('');
+  };
+  clear();saved=[];compare=[];routeResults={};comparisonDestination=null;
+  const load=async()=>{
+   rows??=await facts(codes);
+   if(!rows.every(Boolean))throw Error('Sample plots unavailable');
+   return rows;
+  };
+  async function distances(){
+   trips??=request('routes',rows.map(r=>({key:r.code,from:{name:r.code,point:r.point},to:{name:to.name,point:to.point}}))).catch(e=>{trips=null;throw e;});
+   const values=await trips;
+   if(!alive)return;
+   routeResults=Object.fromEntries(values.map(r=>[r.key,r]));comparisonDestination=to.id;
+  }
+  function workspace(value){
+   tab=renderedTab=value;showPanel('plot-workspace');updateTabs();panel.scrollTop=0;
+  }
+  return {load,to,clear,
+   address(point){active=point;activeFacts=rows[0];saved=[];renderFacts();},
+   async find(){
+    workspace('find');await renderFind();
+    const form=$('#find-plots-form');
+    if(!alive||!form)return;
+    form.elements.minArea.value=250;form.elements.maxArea.value=500;
+    form.elements.village.value=rows[0].village;
+    if(!form.elements.village.value)form.elements.village.value='';
+   },
+   roads(){workspace('roads');return renderRoads();},
+   saved(){
+    workspace('saved');compare=[...codes];
+    saved=codes.map((code,i)=>({code,note:i?'':'Visit this weekend',price:null}));renderSaved(rows);
+   },
+   compare(single=false){
+    workspace('compare');saved=[];frameComparison=true;renderCompare(single?rows.slice(0,1):rows);
+    if(single)$('#compare-add-code').value=codes[1];
+   },
+   distances,
+   share(){return share(codes,'compare',true);},
+   report(){return report??=makeReport(rows);},
+   close(){
+    alive=false;clear();
+    ({active,activeFacts,tab,renderedTab,compare,saved,comparisonDestination,routeResults,frameComparison}=previous);
+    content.replaceChildren(...nodes);factsRoot.replaceChildren(...details);updateTabs();
+    for(const [el,value] of messages)el.textContent=value;
+    if(active?.rings&&!activeFacts)select(active);
+   }
+  };
+ }
+ return{beginTour,select,open,dispose(){clearTimeout(idleTimer);worker?.terminate();}};
 }

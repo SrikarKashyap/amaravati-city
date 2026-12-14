@@ -1,102 +1,256 @@
-export function installJoyride({walkUI,showPanel,details,assemblyModel,setMode,masterplan,placement,camera,controls,getSelected,getMode,focus,restoreView,allowWelcome=true}){
- const $=s=>document.querySelector(s),key='amaravati-explorer-tour-v1';
- const root=document.createElement('div');root.id='joyride';root.hidden=true;
- root.innerHTML='<div class="tour-spotlight" aria-hidden="true"></div><section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title"><div class="tour-heading"><span id="tour-progress"></span><button id="tour-close" aria-label="Close guided tour">×</button></div><h2 id="tour-title"></h2><p id="tour-description"></p><div class="tour-actions"><button id="tour-back">Back</button><button id="tour-skip">Skip tour</button><button id="tour-next" class="primary">Next</button></div></section>';
- document.body.append(root);
- const card=root.querySelector('.tour-card'),spot=root.querySelector('.tour-spotlight');
- const touchLayout=()=>innerWidth<=1100||matchMedia('(pointer:coarse)').matches;
- const reset=()=>{showPanel();masterplan();},settings=()=>showPanel('environment');
- const steps=[
-  ['#world','Welcome to Amaravati','Explore the capital and its landmarks from above.',reset],
-  ['#open-guide','Nine cities, nine identities','Open City guide to discover sports venues, cultural spaces, health campuses and the other theme cities.',reset],
-  ['.district-view','Explore a city district','Choose a district for an overview. Its venue buttons take you straight to stadiums, temples, campuses and public spaces.',()=>showPanel('city-guide')],
-  ['.transport-guide','Roads and transit','Explore road corridors, highlight reserved bus lanes and view the MRT masterplan.',()=>{showPanel('city-guide');const section=$('.transport-guide');if(section)section.open=true;}],
-  ['.guide-documents','Planning and investment','Find the official city master plans, development presentation and university investment prospectus here.',()=>showPanel('city-guide')],
-  ['#open-projects','Every destination in one place','Projects lists the landmarks, campuses and district venues, grouped for easy browsing.',reset],
-  ['#confirmed-buildings-toggle','Confirmed buildings','Show located confirmed projects and clear illustrative infill from undeveloped plots.',()=>showPanel('projects')],
-  ['#project-search','Find your next stop','Search by building, campus or venue name to narrow the list.',()=>showPanel('projects')],
-  ['#building-info','Get to know a destination','Select a place to frame its model and open its details.',()=>details(assemblyModel)],
-  ['.project-pagination','Keep exploring','Use Previous and Next to move between destinations. Left and right arrow keys work while this panel is open.',()=>details(assemblyModel)],
-  ...(walkUI?[['#walk-here','Arrive at the entrance','Walk here takes you to the selected building’s public approach.',()=>details(assemblyModel)]]:[]),
-  ['#cutaway','Look inside the Assembly','Reveal interior lifts the Assembly canopy so you can explore the chambers and public spaces.',()=>details(assemblyModel)],
-  ['[data-mode="orbit"]','Explore from above','Drag to orbit, scroll or pinch to zoom, and use two fingers to pan on a phone.',reset],
-  ...(walkUI?[['#landing-prompt','Choose where to land','Tap Walk, then point at a street or clear ground. A ground marker shows where you can land.',()=>{reset();placement.start();}],
-  [()=>touchLayout()?'#walk-controls':'#world','Walk through the city','Use the movement buttons on a phone, or WASD and arrow keys on a keyboard. Drag the view to look around.',()=>{showPanel();setMode('walk');}]]:[]),
-  ['[data-mode="fly"]','Take to the sky','Fly lets you move freely above the streets and buildings.',()=>{placement.cancel();reset();setMode('fly');}],
-  [()=>touchLayout()?'#altitude-controls':'#world','Rise, lower and move','Use Rise and Lower on a phone, or Q and E on a keyboard. WASD moves you forward and sideways; Shift boosts speed.',()=>setMode('fly')],
-  ['#open-navigation','Directions','Road routes between plots and places, with Fly and Drive journeys.',reset],
-  ['#open-address-explorer','Address Explorer','Find a plot, building or area in 3D or 2D.',reset],
-  ['#open-feedback','Feedback','Report a map issue or suggest a change.',reset],
-  ['#home','Return to the capital’s heart','Choose Government core to return to the opening view.',reset],
-  ['#open-settings','Make the city your own','Settings brings the lighting, graphics and scene controls together.',reset],
-  ['#time','Change the light','Move the time slider to see the city from morning through sunset and evening.',settings],
-  ['#quality','Choose your graphics','Battery saver keeps the view lighter. Balanced and High detail offer more detail on capable devices.',settings],
-  ['#environment','Control the scene','Switch moving traffic, pedestrians, vegetation and building labels on or off.',settings],
-  [()=>getComputedStyle($('.mobile-maker')).display!=='none'?'.mobile-maker':'#maker-credit','More places to explore','Created by Srikar Kashyap. Isometric Amaravati opens the regional map.',reset],
-  ['#start-tour','You’re ready to explore','Choose a district or explore a landmark. You can restart this tour whenever you like.',reset]
- ];
- let index=0,active=false,welcomeOpen=false,snapshot=null,returnFocus=null,target=null;
- const remember=()=>{try{localStorage.setItem(key,'seen');}catch{}};
- function draw(){
-  const step=steps[index];step[3]?.();
-  const selector=typeof step[0]==='function'?step[0]():step[0];target=$(selector);
-  if(document.body.dataset.design==='civic'&&selector.startsWith('[data-mode=')){
-   target=$(selector.includes('fly')&&touchLayout()?'#walk-controls':'#world');
-  }
-  if(document.body.dataset.design==='civic'&&!target?.getClientRects().length){
-   const key=({'#open-guide':'guide','#open-projects':'places','#open-navigation':'route','#open-address-explorer':'search','#home':'home','#open-settings':'tune','#maker-credit':'credit','.mobile-maker':'credit'})[selector];
-   const control=key==='credit'?$('.signature a'):key&&$('#design-ui [data-do="'+key+'"]');
-   target=control?.getClientRects().length?control:$('#design-ui [data-do="menu"]');
-  }
-  if(!target?.getClientRects().length)target=$('#world');
-  target.scrollIntoView({block:'nearest',inline:'nearest'});
-  $('#tour-progress').textContent=(index+1)+' of '+steps.length;$('#tour-title').textContent=step[1];$('#tour-description').textContent=step[2];$('#tour-back').disabled=index===0;$('#tour-next').textContent=index===steps.length-1?'Finish':'Next';$('#tour-skip').hidden=false;$('#tour-skip').textContent='Skip tour';$('#tour-back').hidden=false;
-  requestAnimationFrame(position);$('#tour-next').focus({preventScroll:true});
+export function installJoyride({flow,navigation,ensurePlotTools,showPanel,details,assemblyModel,setMode,masterplan,camera,controls,getSelected,getMode,restoreView}){
+ const $=s=>document.querySelector(s),body=document.body;
+ const root=document.createElement('div');
+ root.id='joyride';root.hidden=true;
+ root.innerHTML=`
+  <div class="tour-spotlight" aria-hidden="true"></div>
+  <section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-title" aria-describedby="tour-description">
+   <div class="tour-heading"><select id="tour-section" aria-label="Jump to a chapter"></select><span id="tour-progress"></span><button id="tour-close" aria-label="Close guided tour">×</button></div>
+   <div class="tour-track"><div></div></div>
+   <div aria-live="polite" aria-atomic="true"><h2 id="tour-title"></h2><p id="tour-description"></p></div>
+   <div class="tour-actions"><button id="tour-back">Back</button><button id="tour-action" hidden></button><button id="tour-next" class="primary">Next</button></div>
+  </section>`;
+ body.append(root);
+ const card=$('.tour-card'),spot=$('.tour-spotlight'),chapter=$('#tour-section'),next=$('#tour-next'),action=$('#tour-action');
+ const steps=[],mobile=()=>matchMedia('(max-width:960px),(max-width:1100px) and (pointer:coarse),(max-width:1100px) and (max-height:600px)').matches;
+ let index=0,session=null,revision=0,target=null,frame=null,dialog=null,queued=0;
+ const panel=id=>{showPanel(id);$('#'+id).scrollTop=0;};
+ const menu=()=>{dialog=$('#all-tools');dialog?.show();};
+ const layers=()=>{
+  dialog=$('#display');
+  if(!dialog)return panel('environment');
+  for(const input of dialog.querySelectorAll('[data-from]'))input.checked=$('#'+input.dataset.from).checked;
+  dialog.show();
+ };
+ function zone(value){const el=$('#zones-toggle');if(el.checked!==value)el.click();}
+ function canopy(value){const el=$('#cutaway');if((el.getAttribute('aria-pressed')==='true')!==value)el.click();}
+ function group(name){chapter.add(new Option(name,steps.length));}
+ function add(selector,title,desc,prepare,withPlots=false){
+  steps.push({selector,title,desc,prepare,withPlots,section:chapter.options[chapter.length-1].value});
  }
+ function plot(...args){add(...args,true);}
+ function extra(label,fn){action.textContent=label;action.hidden=false;action.onclick=fn;}
+ const project=()=>details(assemblyModel);
+ const guide=()=>panel('city-guide');
+ const settings=()=>panel('environment');
+ const address=({plots,nav,point})=>{nav.address(point);plots.address(point);};
+ const route=async({nav,point,plots,valid},mode)=>{
+  const ok=await nav.directions(point,plots.to.record,mode==='inputs');
+  if(!valid()||mode==='inputs')return;
+  if(!ok)throw Error('Route unavailable');
+  if(mode==='steps')$('#route-directions').open=true;
+  if(mode==='drive'||mode==='fly'){
+   $(mode==='drive'?'#route-car':'#route-aerial').click();
+   $('#journey-pause').click();const slider=$('#journey-progress');slider.value=25;slider.dispatchEvent(new Event('input'));
+  }
+ };
+ async function comparison({plots,valid},mode){
+  await plots.distances();if(!valid())return;
+  plots.compare();
+  if(mode==='distance')$('#compare-destination').closest('details').open=true;
+  else $('#plot-workspace-content details:last-child').open=true;
+  if(mode==='map'){const rows=await plots.load();if(valid()){showPanel.map();navigation.setToolsOverlay({plots:rows,focus:true});}}
+  if(mode==='share')$('.tour-actions').before(plots.share());
+  if(mode==='report'){
+   frame=document.createElement('iframe');frame.title='Sample plot comparison report';frame.id='tour-report';
+   frame.tourReport=plots.report();frame.src=new URL('../plot-report.html#tour',import.meta.url).href;
+   root.prepend(frame);
+  }
+ }
+ group('Map basics');
+ add('.ap-head [data-do="home"],#home','Government core','Home returns to the opening view and clears directions.');
+ add('.service-grid','Map services',()=>mobile()?'Drag to orbit. Pinch to zoom and use two fingers to pan. Collapse Map services for more space.':'Drag to orbit, scroll to zoom and right-drag to pan. Minimise Map services for more space.');
+ add('#all-tools [data-do="fly"]','Explore or fly','Menu switches between the orbit view and free flight. Exit returns to Explore.',menu);
+ add(()=>mobile()?'#walk-controls':'#world','Free flight',()=>mobile()?'Use the arrows to move, Rise and Lower for altitude, and drag to look around.':'Move with WASD, change altitude with Q and E, and hold Shift to speed up. Drag to look around.',()=>setMode('fly'));
+ group('Address Explorer');
+ add('[data-do="search"]','Address Explorer',()=>mobile()?'Search a place or plot code. You can also press and hold a plot on the map.':'Search a place or plot code. You can also right-click a plot on the map.');
+ plot('#explorer-form','Find a plot','Here’s a real plot code. The pin lets you pick another spot in the current map view.',address);
+ plot('.gis-toolbar','Check the boundary','Switch to 2D for plot outlines. Fit centres the selection. Choose 3D to return to the city.',ctx=>{address(ctx);$('#explorer-2d').click();});
+ plot('.plot-facts svg','Plot facts','Open the boundary plan for measurements, land use, surroundings and CRDA documents.',ctx=>{address(ctx);$('.plot-facts').open=true;});
+ plot('.nearby-projects .plot-card, #plot-investor-details details:last-child summary','Nearby development','See travel times to nearby projects. View opens a building and Directions starts a route from this plot.',ctx=>{address(ctx);$('#plot-investor-details details:last-child').open=true;});
+ plot('#plot-investor-details>.plot-actions','Keep or share a plot','Save plot adds it to this device. Compare starts a shortlist. Share / PDF offers a link or a single-plot report.',async ctx=>{address(ctx);await Promise.resolve();const more=$('.exports');if(more)more.open=true;});
+ group('Find & save plots');
+ plot('#find-plots-form .plot-fields','Find plots','This search covers 250–500 sq yd. Narrow it by village and mapped use.',ctx=>ctx.plots.find());
+ plot('#find-plots-form details .plot-fields','Filter by access','Filter by road width, facing or corner. Pair a destination with a distance to search within reach.',async ctx=>{await ctx.plots.find();if(ctx.valid()){const form=$('#find-plots-form');if(form.querySelector('details'))form.querySelector('details').open=true;form.elements.facing.value='E';form.elements.minRoad.value=12;}});
+ plot('#plot-search-results article','Search results','View a match, save it or add it to a comparison. Clear highlights removes the outlines.',async ctx=>{await ctx.plots.find();if(ctx.valid())await $('#find-plots-form').onsubmit({preventDefault(){}});});
+ plot('#plot-workspace-content .plot-card','Saved plots','Keep asking prices and private notes on this device. Tick plots to compare, share or print together.',ctx=>ctx.plots.saved());
+ group('Compare plots');
+ plot('.compare-add-form','Add a second plot','Choose Compare on a plot, then enter another code or pick a saved plot. Compare up to four.',ctx=>ctx.plots.compare(true));
+ plot('.plot-comparison table','Side by side','Compare area, dimensions, zoning and road access. Select a code to inspect it or × to remove it.',ctx=>ctx.plots.compare());
+ plot('.compare-road-results','One destination','Distances shows the road distance and estimated time from each plot to the Quantum Computing Centre.',ctx=>comparison(ctx,'distance'));
+ plot('#flow-map-return','Show on map','More → Show on map frames both plots. Back to comparison returns to the table.',ctx=>comparison(ctx,'map'));
+ group('Reports & sharing');
+ plot('#plot-workspace-content details:last-child .plot-actions','Generate a report','In Compare, open More → Report / PDF. Next shows the report for these two plots.',ctx=>comparison(ctx,'more'));
+ plot('#tour-report','Your sample report','Scroll past the comparison for GPS, satellite, boundary, 3D and route views. Print / Save PDF exports it. Explore these plots returns to the map.',ctx=>comparison(ctx,'report'));
+ plot('#plot-workspace-content details:last-child .plot-actions','Share a report','Share includes both plots and the destination. Notes and prices stay private.',ctx=>comparison(ctx,'share'));
+ group('Directions');
+ plot('.route-inputs','From plot to project','Directions from here fills the start. Search or pin either end, swap with the arrows, then choose Find route.',ctx=>route(ctx,'inputs'));
+ plot('#route-result','Follow the route','Overview fits the whole route. Switch between 2D and 3D or choose Fly or Drive. Reset clears both ends.',ctx=>route(ctx,'result'));
+ plot('#route-directions','Turn by turn','Steps lists turns and distances. Plot details shows the selected parcel at each end.',ctx=>route(ctx,'steps'));
+ plot('#journey-controls','Fly along the route','Fly follows the route from above at 2×. Drag the progress bar to jump to any junction.',ctx=>route(ctx,'fly'));
+ plot('#journey-controls','Drive the route','Drive starts at 8×. Change speed, pause or replay. Stop returns to Directions.',ctx=>route(ctx,'drive'));
+ group('Projects & models');
+ add('#project-search','Find a project','Search by name or browse the categories. Map labels open the same building details.',()=>{panel('projects');const e=$('#project-search');e.value='Assembly';e.dispatchEvent(new Event('input'));});
+ add('#confirmed-buildings-toggle','Confirmed buildings','Hide generic buildings to see open plots around confirmed projects.',()=>{const e=$('#project-search');e.value='';e.dispatchEvent(new Event('input'));panel('projects');});
+ add('.project-pagination','Building details','View frames the model. Directions sets a destination. Browse with Previous and Next.',project);
+ add('#cutaway','Inside the Assembly','Reveal interior lifts the canopy. Restore canopy returns to the exterior.',()=>{project();canopy(true);});
+ add(()=>mobile()?'#all-tools [data-do="book"]':'.ap-nav [data-do="book"]','Model library','Search by name or filter by type and With references. Open a model to rotate, zoom, reset or browse designs. View in city shows the neighbourhood.',()=>{if(mobile())menu();extra('Open library',()=>window.open(new URL('../model-library.html',import.meta.url),'_blank','noopener'));});
+ group('City guide & roads');
+ add('.presentation-views','Featured views','City guide opens curated views of the capital and its landmarks.',guide);
+ add('.district-card','Nine theme cities','Choose a district for its overview or a destination for a closer look.',guide);
+ add('.transport-options','Roads & transit','Choose a corridor, highlight reserved bus lanes or open the MRT masterplan.',()=>{guide();const el=$('.transport-guide');if(el)el.open=true;});
+ plot('#plot-workspace-content select','Road status','Roads filters documented corridors by opening status. View corridor highlights its alignment.',ctx=>ctx.plots.roads());
+ add('.guide-documents','Planning & investment','Open the master plans, city presentation and university investment prospectus.',guide);
+ group('Layers & settings');
+ add('#display','Map layers','Switch zones, building labels, traffic, people, trees and sky activity on or off.',layers);
+ add('#zone-legend','Land use','Filter to one zone or open Legend for the colour key. Close Zones to return to the normal map.',()=>zone(true));
+ add('#time','Light & time','In Settings, choose a lighting preset or move the slider from morning to evening.',settings);
+ add('#city-textures','Textures & graphics','Choose a surface style and graphics quality. Battery saver reduces the load on phones. Credits lists the sources.',settings);
+ add('#feedback-form','Send feedback','Choose a topic and describe the issue or idea. Include map view attaches your current location in the city.',()=>panel('feedback'));
+ add('#all-tools .related','Beyond the city','Open Isometric Amaravati from Menu. The name below the logo links to the creator’s website.',menu);
+ add('.ap-head [data-do="tour"],#start-tour','Explore at your pace','Restart from Guided tour and jump to any chapter. Finish returns to your previous view.');
+ const visible=el=>el?.getClientRects().length;
  function position(){
-  if(root.hidden)return;const width=Math.min(350,innerWidth-24);card.style.width=width+'px';
-  if(welcomeOpen){spot.hidden=true;card.style.left=Math.max(12,innerWidth-width-16)+'px';card.style.top=Math.max(8,innerHeight-card.offsetHeight-(innerHeight<520?16:92))+'px';return;}
-  const current=target?.getClientRects().length?target:$('#world');
-  const raw=current.getBoundingClientRect(),panel=current.closest('.panel')?.getBoundingClientRect();
-  const r=raw?{left:Math.max(6,raw.left,panel?.left||0),right:Math.min(innerWidth-6,raw.right,panel?.right||innerWidth),top:Math.max(6,raw.top,panel?.top||0),bottom:Math.min(innerHeight-6,raw.bottom,panel?.bottom||innerHeight)}:{left:12,right:innerWidth-12,top:70,bottom:130};
-  spot.hidden=false;Object.assign(spot.style,{left:(r.left-5)+'px',top:(r.top-5)+'px',width:Math.max(8,r.right-r.left+10)+'px',height:Math.max(8,r.bottom-r.top+10)+'px'});
+  if(root.hidden)return;
+  const w=innerWidth,h=innerHeight,land=w>h&&h<=600,wide=w>=840||land;
+  const safe=parseFloat(getComputedStyle(body).getPropertyValue('--top'))||0;
+  const raw=visible(target)?target.getBoundingClientRect():null;
+  const host=target?.closest('.panel,dialog,.service,#journey-controls,#zone-legend');
+  const box=host?.getBoundingClientRect()||raw;
+  const leftEdge=Math.max(10,parseFloat(getComputedStyle(body).getPropertyValue('--left'))||0);
+  let width=Math.min(352,w-2*leftEdge);
+  if(land)width=Math.min(width,Math.max(238,w*.46));
+  card.style.width=width+'px';
   const height=card.offsetHeight;
-  if(innerHeight<=520&&innerWidth>innerHeight&&innerWidth<=1100){
-   card.style.width=Math.min(320,Math.floor(innerWidth*.47),panel?panel.left-18:Infinity)+'px';
-   card.style.left=r.left>innerWidth*.35?'10px':(innerWidth-card.offsetWidth-10)+'px';
-   card.style.top=Math.max(8,innerHeight-card.offsetHeight-24)+'px';return;
+  let left=leftEdge,top=h-height-18;
+  if(frame){
+   if(wide){left=w-width-leftEdge;top=(h-height)/2;}
+   else{left=(w-width)/2;top=h-height-16;}
+   Object.assign(frame.style,{left:leftEdge+'px',top:(safe+10)+'px',width:(wide?left-leftEdge-10:w-2*leftEdge)+'px',height:(wide?h-safe-22:top-safe-22)+'px'});
+   spot.hidden=true;
+  }else{
+   spot.hidden=!raw||target.id==='world';
+   if(raw){
+    const head=host?.querySelector('.panel-head,.navigation-head,.row');
+    const x=Math.max(5,raw.left,box.left),y=Math.max(5,raw.top,box.top,head&&!head.contains(target)&&target!==host?head.getBoundingClientRect().bottom:0);
+    const right=Math.min(w-5,raw.right,box.right),bottom=Math.min(h-5,raw.bottom,box.bottom);
+    if(bottom<=y||right<=x)spot.hidden=true;
+    Object.assign(spot.style,{left:x-4+'px',top:y-4+'px',width:right-x+8+'px',height:bottom-y+8+'px'});
+   }
+   if(!wide)left=(w-width)/2;
+   if(box&&target.id!=='world'){
+    if(box.left>width+leftEdge+12&&wide){top=land?(h-height)/2:Math.min(h-height-18,Math.max(98,box.top));}
+    else if(box.right+width+24<w&&wide){left=w-width-leftEdge;top=land?(h-height)/2:Math.min(h-height-18,Math.max(98,box.top));}
+    else if(!wide&&box.top>height+100)top=Math.max(safe+8,($('.ap-head')?.getBoundingClientRect().bottom||0)+8);
+    else if(box.top>height+16)top=box.top-height-12;
+    else if(box.bottom+height+24<h)top=box.bottom+12;
+    else if(raw.top>height+20)top=raw.top-height-12;
+    else top=h-height-12;
+   }
   }
-  let left=Math.min(innerWidth-width-12,Math.max(12,(r.left+r.right-width)/2)),top;
-  if(panel&&innerHeight>=innerWidth&&panel.top>height+16)top=panel.top-height-8;
-  else if(r.top>height+85)top=r.top-height-18;
-  else if(innerHeight-r.bottom>height+24)top=r.bottom+18;
-  else if(r.left>width+24){left=r.left-width-18;top=Math.max(82,r.top);}
-  else top=innerHeight-height-88;
-  if(r.bottom-r.top>innerHeight*.75){left=innerWidth-width-16;top=innerHeight-height-88;}
-  Object.assign(card.style,{left:Math.max(12,Math.min(left,innerWidth-width-12))+'px',top:Math.max(70,Math.min(top,innerHeight-height-14))+'px'});
+  card.style.left=left+'px';card.style.top=Math.max(safe+6,Math.min(top,h-height-10))+'px';
  }
- function close(){
-  root.hidden=true;welcomeOpen=false;remember();document.body.classList.remove('tour-running');
-  if(active&&snapshot){showPanel();restoreView(snapshot);}
-  active=false;returnFocus?.focus({preventScroll:true});
+ function schedule(){
+  cancelAnimationFrame(queued);
+  if(!session)return;
+  queued=requestAnimationFrame(position);
+ }
+ function reveal(){
+  if(!target){position();return;}
+  const host=target.closest('.panel,dialog');
+  if(host&&host!==target){
+   target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
+   const header=host.querySelector('.panel-head,.navigation-head,.row');
+   if(header&&!header.contains(target)){
+    const delta=target.getBoundingClientRect().top-header.getBoundingClientRect().bottom;
+    if(delta<6)host.scrollTop+=delta-6;
+   }
+  }
+  position();schedule();
+ }
+ const resize=new ResizeObserver(schedule);
+ function reset(){
+  resize.disconnect();target=null;spot.hidden=true;
+  dialog?.close();dialog=null;frame?.remove();frame=null;
+  session.plots?.clear();session.nav.clear();
+  $('#route-directions').open=false;$('#plot-details').open=false;
+  showPanel();canopy(false);masterplan();zone(false);
+  card.querySelector('.plot-share')?.remove();action.hidden=true;action.onclick=null;card.scrollTop=0;
+ }
+ async function draw(){
+  const token=++revision,valid=()=>revision===token,step=steps[index];
+  reset();chapter.value=step.section;
+  $('#tour-title').textContent=step.title;$('#tour-description').textContent=typeof step.desc==='function'?step.desc():step.desc;
+  $('#tour-progress').textContent=(index+1)+' / '+steps.length;
+  $('.tour-track div').style.width=((index+1)/steps.length*100)+'%';
+  $('#tour-back').disabled=index===0;next.textContent=index===steps.length-1?'Finish':'Next';
+  next.focus({preventScroll:true});position();
+  card.setAttribute('aria-busy','true');
+  try{
+   const ctx={valid,nav:session.nav};
+   if(step.withPlots){
+    const tools=await ensurePlotTools();if(!valid())return;
+    const plots=session.plots??=tools.beginTour();ctx.plots=plots;
+    const [row]=await plots.load();if(!valid())return;
+    ctx.point={...row,name:row.code};
+   }
+   await step.prepare?.(ctx);
+   if(!valid())return;
+   if(!root.contains(document.activeElement))next.focus({preventScroll:true});
+   const selector=typeof step.selector==='function'?step.selector():step.selector;
+   target=[...document.querySelectorAll(selector)].find(visible);
+   if(!target)target=$('.panel:not([hidden])')||$('#world');
+   if(target){resize.observe(target);const panel=target.closest('.panel,dialog');if(panel)resize.observe(panel);}
+   resize.observe(card);reveal();
+  }catch(error){
+   if(!valid())return;
+   target=null;spot.hidden=true;
+   console.warn('Guided tour',step.title,error);
+   $('#tour-description').textContent='The example couldn’t load. Retry or continue to the next step.';
+   extra('Retry',draw);position();
+  }finally{if(valid())card.setAttribute('aria-busy','false');}
  }
  function start(){
-  welcomeOpen=false;returnFocus=document.activeElement;snapshot={selected:getSelected(),mode:getMode(),position:camera.position.clone(),target:controls.target.clone(),rotation:camera.quaternion.clone(),url:location.href};active=true;root.hidden=false;document.body.classList.add('tour-running');index=0;remember();draw();
+  if(session)return;
+  const service=$('.service'),restore=$('#restore-start');
+  const snapshot={selected:getSelected(),mode:getMode(),panel:flow.current,position:camera.position.clone(),target:controls.target.clone(),rotation:camera.quaternion.clone(),url:location.href,far:camera.far,maxDistance:controls.maxDistance,
+   map2D:navigation.mapActive,mapView:navigation.mapView,zones:$('#zones-toggle').checked,cutaway:$('#cutaway').getAttribute('aria-pressed')==='true',
+   service:service?.hidden,restore:restore?.hidden,query:$('#project-search').value,transit:$('.transport-guide')?.open};
+  const resume=flow.suspend(),focus=document.activeElement;
+  navigation.stop();const nav=navigation.beginTour();
+  session={snapshot,resume,focus,nav};
+  if(service){service.hidden=false;restore.hidden=true;}
+  root.hidden=false;body.classList.add('tour-running');index=0;draw();
+ }
+ function close(){
+  if(!session)return;
+  ++revision;reset();const {snapshot:s,resume,focus,nav,plots}=session;session=null;
+  root.hidden=true;body.classList.remove('tour-running');
+  const search=$('#project-search');search.value=s.query;search.dispatchEvent(new Event('input'));
+  if($('.transport-guide'))$('.transport-guide').open=!!s.transit;
+  if($('.service')){$('.service').hidden=s.service;$('#restore-start').hidden=s.restore;}
+  plots?.close();nav.close();zone(s.zones);canopy(s.cutaway);
+  restoreView(s);resume();navigation.restorePanel(s.panel,s.map2D,s.mapView);
+  (visible(focus)&&focus!==body?focus:$('.ap-head [data-do="tour"]'))?.focus({preventScroll:true});
  }
  $('#start-tour').onclick=start;$('#restart-tour')?.addEventListener('click',start);
- $('#tour-close').onclick=close;$('#tour-skip').onclick=close;$('#tour-back').onclick=()=>{if(index>0){index--;draw();}};
- $('#tour-next').onclick=()=>{if(welcomeOpen){start();return;}if(index===steps.length-1)close();else{index++;draw();}};
+ $('#tour-close').onclick=close;chapter.onchange=()=>{index=Number(chapter.value);draw();};
+ $('#tour-back').onclick=()=>{if(index>0){index--;draw();}};
+ next.onclick=()=>{if(index===steps.length-1)close();else{index++;draw();}};
  document.addEventListener('keydown',e=>{
-  if(root.hidden)return;
+  if(!session)return;
   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return;}
-  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
-  if(active&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();if(e.key==='ArrowLeft'){if(index>0){index--;draw();}}else $('#tour-next').click();}
-  if(e.key==='Tab'){const buttons=[...card.querySelectorAll('button')].filter(b=>!b.hidden&&!b.disabled),first=buttons[0],last=buttons.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+  if(e.key==='Tab'){
+   const list=[...root.querySelectorAll('select,button,iframe,input')].filter(el=>!el.disabled&&visible(el));
+   const first=list[0],last=list.at(-1);
+   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+   else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+  if(e.target===chapter||e.target.matches('input'))return;
+  if(['w','a','s','d','e','q','ArrowUp','ArrowDown'].includes(e.key))e.stopPropagation();
+  if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();(e.key==='ArrowLeft'?$('#tour-back'):next).click();}
  },true);
- addEventListener('resize',()=>{
-  if(root.hidden)return;
-  if(active)target?.scrollIntoView({block:'nearest',inline:'nearest'});
-  requestAnimationFrame(position);
- });document.addEventListener('scroll',position,true);
- return{start,welcome(){let seen=false;try{seen=Boolean(localStorage.getItem(key));}catch{}if(seen||!allowWelcome)return;welcomeOpen=true;root.hidden=false;returnFocus=$('#start-tour');$('#tour-progress').textContent='WELCOME TO THE CAPITAL';$('#tour-title').textContent='Find your way around';$('#tour-description').textContent='Take a quick guided tour of the cities, buildings and settings.';$('#tour-back').hidden=true;$('#tour-skip').textContent='Explore on my own';$('#tour-next').textContent='Show me around';position();$('#tour-next').focus({preventScroll:true});}};
+ addEventListener('resize',()=>{if(session)requestAnimationFrame(reveal);});
+ document.addEventListener('scroll',schedule,true);
+ return{start};
 }

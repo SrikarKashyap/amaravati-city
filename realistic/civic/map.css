@@ -608,3 +608,86 @@ body[data-design=civic] .panel .compare-secondary[open]>summary{padding-inline:8
  #plot-workspace .plot-comparison[data-columns="2"] thead th:first-child{display:none}
  #plot-workspace .plot-comparison[data-columns="2"] thead th{width:auto}
 }
+
+/* Always expose the two map shortcuts, even with the services sheet closed. */
+body[data-design=civic] .ap-nav [data-do=tour]{color:var(--gold)}
+.tour-short{display:none}
+.ap-head :focus-visible{outline:2px solid white;outline-offset:-3px}
+@media(max-width:960px),(max-width:1100px) and (pointer:coarse),(max-height:600px) and (max-width:1100px){
+ body[data-design=civic] .ap-head .ap-nav{display:flex;align-items:center;margin-left:auto;gap:1px;height:auto}
+ body[data-design=civic] .ap-head>.ap-nav button{display:none}
+ body[data-design=civic] .ap-head>.ap-nav :is([data-do=home],[data-do=tour]){
+  display:flex;min-width:44px;height:44px;padding:0;border-radius:5px;gap:5px
+ }
+ .ap-head [data-do=home] span{display:none}
+ body[data-design=civic] .ap-head>.ap-nav [data-do=tour]{padding:0 8px}
+ .ap-head .tour-long{display:none}
+ .ap-head .tour-short{display:inline;font-size:13px}
+ body[data-design=civic] .ap-head{gap:4px}
+ body[data-design=civic] .ap-head>button{margin-left:0}
+}
+@media(max-width:379px){body[data-design=civic] .ap-head .ap-name{display:none}}
+/* Keep immersive views clear of the full masthead. */
+@media(max-width:1100px){
+ body[data-design=civic]:is(.immersive,.choosing-plot,.gis-picking,.route-journey,.keyboard-open) #design-ui{display:block!important}
+ body[data-design=civic]:is(.immersive,.choosing-plot,.gis-picking,.route-journey,.keyboard-open) #design-ui .ap-head{
+  display:flex!important;inset:calc(var(--top,0px) + 6px) auto auto var(--left,10px);height:44px;padding:0;
+  border:0;border-radius:7px;background:#002e5bee
+ }
+ body:is(.immersive,.choosing-plot,.gis-picking,.route-journey,.keyboard-open) #design-ui .ap-head>:not(.ap-nav),
+ body:is(.immersive,.choosing-plot,.gis-picking,.route-journey,.keyboard-open) #design-ui .ap-head .ap-nav button:not([data-do=home]){display:none}
+ body:is(.immersive,.choosing-plot,.gis-picking,.route-journey,.keyboard-open) #design-ui .ap-head .ap-nav [data-do=home]{min-width:44px;width:44px;padding:0}
+ body:is(.immersive,.choosing-plot,.gis-picking,.route-journey,.keyboard-open) #design-ui .ap-head [data-do=home] span{display:none}
+}
+body.tour-running #joyride{pointer-events:auto;overscroll-behavior:contain}
+body.tour-running #joyride:has(#tour-report){background:#001931c9}
+#tour-report{position:fixed;border:0;background:white;border-radius:10px;box-shadow:var(--shadow)}
+body.tour-running :is(#display,#all-tools)[open]{position:fixed;z-index:39;inset:92px 18px auto auto;margin:0;max-height:calc(100dvh - 110px)}
+body.tour-running:not([data-flow-parent=plot-workspace]) #flow-map-return{display:none}
+#joyride .tour-spotlight{border:2px solid var(--gold);box-shadow:0 0 0 100vmax #00172f78;transition:none}
+#joyride .tour-card{box-sizing:border-box;border-radius:12px;box-shadow:0 6px 28px #001b3c38;padding:10px 16px 14px}
+#joyride .tour-heading{gap:10px;margin:-4px -7px 0}
+#joyride #tour-section{border:0;background:var(--wash);color:var(--ink);font-size:13px;min-width:0;font-weight:650;border-radius:5px;padding:6px;min-height:36px;margin-left:5px;max-width:65%}
+#joyride #tour-progress{margin-left:auto;letter-spacing:.02em;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+#joyride #tour-close{font-size:23px}
+#joyride .tour-track{height:3px;margin:6px 0 11px;background:var(--wash)}
+#joyride .tour-track div{height:100%;background:var(--gold)}
+#joyride h2{font:650 21px/1.16 'Segoe UI',system-ui,sans-serif;letter-spacing:-.45px;margin:0}
+#joyride p{margin:6px 0 12px;line-height:1.42;font-size:14px}
+#joyride .tour-actions button{font-size:14px;padding:7px 14px;min-height:42px;touch-action:manipulation}
+#joyride .tour-actions button:not(.primary){color:var(--accent);background:var(--wash)}
+#joyride #tour-next{min-width:84px}
+#joyride .tour-card[aria-busy=true] .tour-track div{background:var(--accent)}
+@media(max-width:760px),(max-width:1100px) and (pointer:coarse){
+ body.tour-running :is(#display,#all-tools)[open]{inset:auto var(--right) var(--safe) var(--left);max-height:52dvh;width:auto}
+}
+@media(max-height:700px),(max-width:400px){
+ #joyride .tour-card{padding:7px 12px 10px}
+ #joyride h2{font-size:18px}
+ #joyride p{font-size:13px;margin:4px 0 8px;line-height:1.35}
+ #joyride .tour-track{margin:2px 0 7px}
+ #joyride .tour-actions button{font-size:13px;padding:6px 10px}
+ #joyride .tour-heading{gap:4px}
+}
+@media(max-height:600px) and (orientation:landscape){
+ body.tour-running :is(#display,#all-tools)[open]{inset:calc(var(--top,0px) + 12px) var(--right,10px) auto auto;width:45vw;max-height:calc(100dvh - var(--top,0px) - 24px)}
+ #joyride #tour-section{max-width:57%}
+ #joyride .tour-actions button{padding:5px 8px}
+ #joyride #tour-next{min-width:60px}
+}
+
+.panel .parcel-diagram text{fill:var(--ink)}
+.panel .parcel-diagram path{stroke:var(--accent);fill:var(--wash)}
+@media(max-width:1100px){
+ body.gis-picking .gis-toolbar{left:calc(var(--left,10px) + 52px);max-width:calc(100vw - 76px)}
+ body.choosing-plot #plot-pick-prompt{max-width:calc(100vw - 116px)}
+}
+
+#joyride .plot-share{display:flex;gap:6px;flex-wrap:wrap;padding:0 0 10px}
+#joyride .plot-share input{min-width:0;width:100%;border:1px solid var(--line);background:white;color:var(--ink);padding:8px}
+#joyride .plot-share button{background:var(--wash);color:var(--accent);min-height:40px}
+@media(max-height:600px){
+ #joyride .plot-share{padding-bottom:5px}
+ #joyride .plot-share input{flex:1 1 64px}
+ #joyride .plot-share button{padding:5px}
+}

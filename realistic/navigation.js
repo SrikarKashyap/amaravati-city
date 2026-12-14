@@ -45,7 +45,7 @@ export function installNavigation({scene,camera,controls,city,groups,showPanel,p
  }
  function explorerView(){if(!explorerEndpoint)return;if(gis.active){gis.set([explorerEndpoint],null);gis.focus(explorerEndpoint);}else if(explorerEndpoint.record?.group&&focusPlace)focusPlace(explorerEndpoint.record);else frameEndpoint(explorerEndpoint);}
  function explorerMode(value){exploring=value;if(routeGroup)routeGroup.visible=!value;for(const i of[0,1])if(drawn[i])drawn[i].visible=!value;if(drawn[2])drawn[2].visible=value;$('#clear-route').hidden=value||!(route||lookups.some(Boolean));}
- function applyExplorer(endpoint){$('#explorer-address').setAttribute('aria-busy','false');explorerEndpoint=endpoint;onExplore?.(endpoint);$('#explorer-address').value=endpoint.name;$('#explorer-status').textContent='';drawEndpoint(endpoint,2);$('#clear-route').hidden=true;const details=$('#explorer-details');details.replaceChildren();if(endpoint.rings){const p=document.createElement('p');p.textContent=[endpoint.village,endpoint.category,endpoint.area?Math.round(endpoint.area)+' m²':''].filter(Boolean).join(' · ');details.append(p);}$('#explorer-directions').hidden=false;$('#explorer-form button[type=submit]').hidden=true;explorerView();}
+ function applyExplorer(endpoint,preview=false){$('#explorer-address').setAttribute('aria-busy','false');explorerEndpoint=endpoint;if(!preview)onExplore?.(endpoint);$('#explorer-address').value=endpoint.name;$('#explorer-status').textContent='';drawEndpoint(endpoint,2);$('#clear-route').hidden=true;const details=$('#explorer-details');details.replaceChildren();if(endpoint.rings){const p=document.createElement('p');p.textContent=[endpoint.village,endpoint.category,endpoint.area?Math.round(endpoint.area)+' m²':''].filter(Boolean).join(' · ');details.append(p);}$('#explorer-directions').hidden=false;$('#explorer-form button[type=submit]').hidden=true;explorerView();}
  async function handleMapPick(i,endpoint){
   showPanel.back?.();if(i===2){await inspectPoint(endpoint.point,true);return;}
   const id=++requestIds[i];status('Finding plot…');try{const result=endpoint.rings?endpoint:await endpointAt(endpoint.point);if(id!==requestIds[i])return;applyPicked(i,result);status('');framePicked(result);}catch{if(id===requestIds[i])status('Plot lookup unavailable. Try again.',true);}
@@ -163,7 +163,7 @@ export function installNavigation({scene,camera,controls,city,groups,showPanel,p
  $('#close-explorer').onclick=()=>{explorerToken++;clearTimeout(explorerTimer);$('#explorer-address').setAttribute('aria-busy','false');gis.show(false);showPanel();};$('#explorer-2d').onclick=()=>{gis.set(explorerEndpoint?[explorerEndpoint]:[],null);gis.show();if(explorerEndpoint)gis.focus(explorerEndpoint);};$('#explorer-3d').onclick=()=>{gis.cancelPick();gis.show(false);explorerView();};$('#explorer-pick').onclick=()=>pickInView(2);$('#explorer-form').onsubmit=e=>{e.preventDefault();lookupExplorer();};$('#explorer-address').oninput=()=>{onExplore?.(null);$('#explorer-address').setAttribute('aria-busy','false');explorerEndpoint=null;if(gis.active)gis.set([],null);remove(drawn[2]);drawn[2]=null;$('#explorer-details').replaceChildren();$('#explorer-directions').hidden=true;$('#explorer-form button[type=submit]').hidden=false;clearTimeout(explorerTimer);explorerToken++;explorerTimer=setTimeout(()=>lookupExplorer(true),350);};
  $('#explorer-directions').onclick=()=>{if(!explorerEndpoint)return;showPanel('navigation');gis.show(false);explorerMode(false);const origin=explorerEndpoint.record?.group?destination(explorerEndpoint.record):explorerEndpoint;clearEndpoint(0);lookups[0]=origin;endpoints[0].input.value=origin.name;resolvedValues[0]=origin.name;drawEndpoint(origin,0);renderEndpoint(origin,0);readiness();showPanel('navigation');};
  $('#swap-route').onclick=()=>{stop();const values=endpoints.map(e=>e.input.value);endpoints[0].input.value=values[1];endpoints[1].input.value=values[0];for(let i=0;i<2;i++)clearEndpoint(i);Promise.all([lookup(0),lookup(1)]);};
- for(const selector of ['button[data-mode]','#home','#open-projects','#open-guide','#start-tour'])for(const button of document.querySelectorAll(selector))button.addEventListener('click',()=>{stop();gis.show(false);});
+ for(const selector of ['button[data-mode]','#home','#open-projects','#open-guide'])for(const button of document.querySelectorAll(selector))button.addEventListener('click',()=>{stop();gis.show(false);});
  let toolsRoot=null,toolsOverlay={};
  function setToolsOverlay(value={}){toolsOverlay=value;
   if(toolsRoot){remove(toolsRoot);toolsRoot=null;}gis.setToolsOverlay(value);
@@ -197,6 +197,55 @@ export function installNavigation({scene,camera,controls,city,groups,showPanel,p
   if(id&&id!=='address-explorer'){explorerToken++;clearTimeout(explorerTimer);$('#explorer-address').setAttribute('aria-busy','false');if($('#explorer-status').textContent==='Searching…'||$('#explorer-status').textContent==='Finding plot…')$('#explorer-status').textContent='';}
  }
  function restorePanel(id,map2D,mapView){syncPanel(id);gis.cancelPick();if(map2D&&['navigation','address-explorer','plot-workspace'].includes(id))gis.restore(mapView);else gis.show(false);if(id==='address-explorer'&&!explorerEndpoint&&$('#explorer-address').value.trim())lookupExplorer();}
- return{setZones:value=>gis.setZones(value),update,inspectPoint,openExplorer,routeBetween,setToolsOverlay,syncPanel,restorePanel,endJourney,hideMap(){gis.show(false);},get toolsOverlay(){return toolsOverlay;},refreshPlaces(){$('#route-places').replaceChildren();for(const r of searchable.filter(isPlaceVisible)){const option=document.createElement('option');option.value=r.site.name;$('#route-places').append(option);}},get mapActive(){return gis.active;},get mapView(){return gis.view;},get active(){return !!journey;},stop,openTo(record){if(!eligible.includes(record))return;explorerMode(false);gis.show(false);stop();endpoints[1].input.value=record.site.name;lookup(1);showPanel('navigation');},dispose(){removeEventListener('resize',refitSelection);cancelAnimationFrame(refitFrame);stop();remove(root);}};
+ // Keep the real route meshes and form values offscreen during the example.
+ function beginTour(){
+  const previous={route,routeGroup,drawn,lookups,explorerEndpoint,exploring,toolsOverlay};
+  const values=[...resolvedValues],issues=[...errors],retry=pending.map((p,i)=>p||!!timers[i]&&!lookups[i]&&!errors[i]);
+  const fields=[...document.querySelectorAll('#navigation input,#explorer-address,#journey-speed,#journey-progress')].map(el=>[el,el.value]);
+  const buttons=[...document.querySelectorAll('#navigation button,#address-explorer button,#clear-route,#navigation details,#route-result')].map(el=>[el,el.hidden,el.disabled,el.open,el.onclick]);
+  const text=['#route-status','#road-access','#road-distance','#road-route-names','#directions-list','#route-from-result','#route-to-result','#explorer-details','#explorer-status'].map(id=>[$(id),[...$(id).childNodes]]);
+  const scroll=$('#route-extra').scrollTop;
+  const originalStatus=$('#route-status').className,routePending=$('#route-status').textContent==='Routing…';
+  for(const mesh of [...drawn,routeGroup])if(mesh)root.remove(mesh);
+  lookups=[null,null];drawn=[null,null];routeGroup=route=null;explorerEndpoint=null;
+  explorerToken++;clearTimeout(explorerTimer);cancelAnimationFrame(refitFrame);
+  for(let i=0;i<2;i++)clearEndpoint(i);
+  setToolsOverlay({});explorerMode(false);
+  function clear(){
+   routeToken++;stop(false);gis.show(false);setToolsOverlay({});explorerMode(false);
+   for(const mesh of drawn)if(mesh)mesh.visible=false;
+   if(routeGroup)routeGroup.visible=false;
+   $('#clear-route').hidden=true;
+  }
+  return {
+   clear,
+   address(point){
+    showPanel('address-explorer');explorerMode(true);applyExplorer(point,true);
+   },
+   async directions(point,record,preview){
+    showPanel('navigation');explorerMode(false);
+    applyPicked(0,point);applyPicked(1,destination(record));
+    if(!preview)await calculate();
+    return !!route;
+   },
+   close(){
+    clear();cancelAnimationFrame(refitFrame);
+    for(const mesh of [...drawn,routeGroup])remove(mesh);
+    ({route,routeGroup,drawn,lookups,explorerEndpoint,exploring}=previous);
+    for(const mesh of [...drawn,routeGroup])if(mesh)root.add(mesh);
+    for(const [el,value] of fields)el.value=value;
+    for(const [el,hidden,disabled,open,handler] of buttons){
+     el.hidden=hidden;el.disabled=disabled;if(open!==undefined)el.open=open;el.onclick=handler;
+    }
+    for(const [el,nodes] of text)el.replaceChildren(...nodes);
+    $('#route-extra').scrollTop=scroll;$('#route-status').className=originalStatus;
+    if(routePending)calculate();
+    for(let i=0;i<2;i++){resolvedValues[i]=values[i];errors[i]=issues[i];if(retry[i])lookup(i,{quiet:true});}
+    setToolsOverlay({...previous.toolsOverlay,focus:false});
+    gis.set(exploring?[explorerEndpoint].filter(Boolean):lookups,exploring?null:route);
+   }
+  };
+ }
+ return{beginTour,setZones:value=>gis.setZones(value),update,inspectPoint,openExplorer,routeBetween,setToolsOverlay,syncPanel,restorePanel,endJourney,hideMap(){gis.show(false);},get toolsOverlay(){return toolsOverlay;},refreshPlaces(){$('#route-places').replaceChildren();for(const r of searchable.filter(isPlaceVisible)){const option=document.createElement('option');option.value=r.site.name;$('#route-places').append(option);}},get mapActive(){return gis.active;},get mapView(){return gis.view;},get active(){return !!journey;},stop,openTo(record){if(!eligible.includes(record))return;explorerMode(false);gis.show(false);stop();endpoints[1].input.value=record.site.name;lookup(1);showPanel('navigation');},dispose(){removeEventListener('resize',refitSelection);cancelAnimationFrame(refitFrame);stop();remove(root);}};
  function makeCar(){const car=new T.Group(),paint=new T.MeshStandardMaterial({color:0xe8bb58,roughness:.35,metalness:.25}),glass=new T.MeshStandardMaterial({color:0x203b47,roughness:.2}),rubber=new T.MeshStandardMaterial({color:0x181d21});function box(w,h,d,x,y,z,mat){const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),mat);mesh.position.set(x,y,z);mesh.renderOrder=110;car.add(mesh);}box(1.85,.55,4.3,0,.65,0,paint);box(1.65,.65,2.3,0,1.22,-.18,glass);box(1.7,.12,2.35,0,1.58,-.18,paint);for(const x of[-.93,.93])for(const z of[-1.35,1.35]){const wheel=new T.Mesh(new T.CylinderGeometry(.34,.34,.2,12),rubber);wheel.renderOrder=110;wheel.rotation.z=Math.PI/2;wheel.position.set(x,.35,z);car.add(wheel);}return car;}
 }

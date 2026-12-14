@@ -1,5 +1,5 @@
 import {installZoneLayer} from './zone-layer.js';
-import {installFlowNavigation} from './flow-navigation.js?v=dfdf1c5c7d';
+import {installFlowNavigation} from './flow-navigation.js?v=844588ac3f';
 import {installPlotContext} from './plot-inspect.js';
 import {createDevelopmentFilter,initialConfirmedBuildings} from './development-filter.js';
 import {installTransportGuide} from './transport-guide.js';
@@ -10,10 +10,10 @@ import {unpackArchitecture} from './architecture-cache.js?v=d8e673660f';
 import {installFeedback} from './feedback.js?v=8fbead1c5d';
 import {buildRoadDetails,unpackRoadGeometry} from './road-details.js?v=b303144cc3';
 import {buildParkAmenities} from './park-amenities.js?v=34221f25d6';
-import {installNavigation} from './navigation.js?v=dfdf1c5c7d';
+import {installNavigation} from './navigation.js?v=844588ac3f';
 import {makeNaturalWaterMask} from './water-mask.js?v=4dd1858498';
 import {buildThemeVenues} from './theme-venues.js?v=388b182362';
-import {installJoyride} from './joyride.js?v=aca542a8bf';
+import {installJoyride} from './joyride.js?v=f382942342';
 import {getRenderProfile,renderPixelRatio} from './profile.js?v=e1536e9f2a';
 import {unpackTerrain} from './packed-terrain.js?v=2825cf706a';
 import {installWalkPlacement} from './walk-placement.js?v=996988d27f';
@@ -263,7 +263,9 @@ async function main(){
 
  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(renderPixelRatio(profile,innerWidth,innerHeight,devicePixelRatio,quality));renderer.setSize(innerWidth,innerHeight)});
 
- const joyride=installJoyride({walkUI,restoreView:snapshot=>{focus(snapshot.selected,true);setMode(snapshot.mode);camera.position.copy(snapshot.position);controls.target.copy(snapshot.target);camera.quaternion.copy(snapshot.rotation);const restored=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');yaw=restored.y;pitch=restored.x;if(snapshot.mode==='orbit')controls.update();history.replaceState(null,'',snapshot.url);},allowWelcome:!query.has('site')&&!query.has('mode')&&!query.has('district'),showPanel,details,assemblyModel,setMode,masterplan,placement,camera,controls,getSelected:()=>selected,getMode:()=>mode,focus});
+ installJoyride({flow,navigation,ensurePlotTools,restoreView:snapshot=>{
+  if(snapshot.panel==='building-info')details(snapshot.selected);
+  focus(snapshot.selected,true);setMode(snapshot.mode);camera.far=snapshot.far;camera.updateProjectionMatrix();controls.maxDistance=snapshot.maxDistance;camera.position.copy(snapshot.position);controls.target.copy(snapshot.target);camera.quaternion.copy(snapshot.rotation);const restored=new T.Euler().setFromQuaternion(camera.quaternion,'YXZ');yaw=restored.y;pitch=restored.x;if(snapshot.mode==='orbit')controls.update();history.replaceState(null,'',snapshot.url);},showPanel,details,assemblyModel,setMode,masterplan,camera,controls,getSelected:()=>selected,getMode:()=>mode});
  // Reveal only after a city frame has been submitted, rather than fading over shader compilation.
 
  canvas.dataset.startupMs=String(Math.round(performance.now()-startupAt));

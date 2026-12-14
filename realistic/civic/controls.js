@@ -24,8 +24,9 @@ const commands={
  plot:['Find plots','open-find-plots'],save:['Saved plots','open-saved-plots'],compare:['Compare'],road:['Roads'],layers:['Layers'],tune:['Settings','open-settings'],tour:['Guided tour','start-tour'],feedback:['Feedback','open-feedback'],
  home:['Government core','home'],walk:['Walk'],fly:['Fly'],orbit:['Explore'],book:['Model library'],menu:['Menu'],close:['Close'],prev:['Previous landmark'],next:['Next landmark'],down:['Minimise'],up:['Expand']
 };
-function action(id,label=commands[id][0],cls=''){
+function action(id,label=commands[id][0],cls='',short=''){
  const title=label||commands[id][0];
+ if(short)label='<span class="tour-long">'+label+'</span><span class="tour-short">'+short+'</span>';
  return '<button type="button" class="'+cls+'" data-do="'+id+'" aria-label="'+title+'" title="'+title+'">'+svg(id)+(label?'<span>'+label+'</span>':'')+'</button>';
 }
 const blank=id=>action(id,''),bar=ids=>ids.split(' ').filter(k=>k!=='walk'||!$('button[data-mode="walk"]').disabled).map(k=>action(k)).join('');
@@ -67,7 +68,7 @@ function render(id){
  voyage:'<div class="voy-head">'+identity+'<div>'+blank('search')+action('places')+top+'</div></div>'+
  '<section class="voy-deck start" aria-label="Landmarks"><div class="voy-line"><span>Landmarks</span>'+blank('down')+'</div><div class="film"></div><div class="voy-foot">'+blank('prev')+'<div class="stops"></div>'+blank('next')+'</div></section>'+
  '<div class="voy-camera resting">'+bar('walk fly')+'</div>',
- civic:'<div class="ap-head">'+identity+'<div class="ap-name"><b lang="te">అమరావతి</b><span>Andhra Pradesh</span></div><div class="ap-nav">'+bar('home book tune')+'</div>'+top+'</div>'+
+ civic:'<div class="ap-head">'+identity+'<div class="ap-name"><b lang="te">అమరావతి</b><span>Andhra Pradesh</span></div><div class="ap-nav">'+action('home')+action('tour',undefined,'','Tour')+bar('book tune')+'</div>'+top+'</div>'+
  '<section class="service start"><div class="row"><b>Map services</b>'+blank('down')+'</div><div class="service-grid">'+bar('search route plot compare places layers')+'</div><div class="service-foot">'+bar('save guide')+'</div></section>'
  };
  root.innerHTML=views[theme]+'<button id="restore-start" hidden>'+svg('up')+({land:'Plot finder',civic:'Map services',voyage:'Landmarks',go:'Search'})[theme]+'</button>'+
@@ -151,6 +152,13 @@ function area(n){
  });
 }
 function run(k,button){
+ if(k==='tour'&&!ready&&$('#loading')){
+  // An early tap should launch the tour as soon as the first city frame is ready.
+  const loaded=new MutationObserver(()=>{
+   if(!$('#loading')){loaded.disconnect();run(k,button);}
+  });
+  if(body)loaded.observe(body,{childList:true});return;
+ }
  if(k==='menu'){menu.showModal();return}
  menu.close();layers.close();
  if(k==='close')return;

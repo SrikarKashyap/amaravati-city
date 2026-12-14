@@ -3,8 +3,11 @@ import {formatTrip,DRIVE_TIME_HINT} from './drive-time.js?v=ad6f989cb8';
 import {comparisonTable,satelliteTiles} from './plot-report-model.js?v=bc40cf089a';
 import {SQYD,escapeHTML as esc,parcelSVG,routeSVG,dimensions,shareURL} from './plot-tools-core.js?v=9db4282a83';
 const token=location.hash.slice(1);let payload=null;
-if(/^[a-z0-9]+$/.test(token)){try{payload=await waitForReport(token);}catch(error){document.querySelector('#report-content').textContent=error.message;}}else document.querySelector('#report-content').textContent='Open a report from Plot tools.';
-if(payload?.reportURL){try{const address=new URL(payload.reportURL);if(address.origin===location.origin)history.replaceState(null,'',address);}catch{}}
+if(token==='tour'&&window.frameElement?.tourReport){
+ payload=window.frameElement.tourReport;
+ document.querySelector('base')?.setAttribute('target','_blank');
+}else if(/^[a-z0-9]+$/.test(token)){try{payload=await waitForReport(token);}catch(error){document.querySelector('#report-content').textContent=error.message;}}else document.querySelector('#report-content').textContent='Open a report from Plot tools.';
+if(payload?.reportURL&&token!=='tour'){try{const address=new URL(payload.reportURL);if(address.origin===location.origin)history.replaceState(null,'',address);}catch{}}
 if(payload?.url)document.querySelector('#report-return').href=payload.url;
 const root=document.querySelector('#report-content');document.body.dataset.layout='brief';
 function figure(title,body,cls,caption=''){return '<figure class="view '+cls+'"><figcaption><span>'+title+'</span>'+caption+'</figcaption><div class="view-body">'+body+'</div></figure>';}
